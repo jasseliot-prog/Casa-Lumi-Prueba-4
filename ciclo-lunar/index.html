@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#190f26">
+<title>Mi ciclo lunar | Casa Lumi</title>
+
+<style>
+:root{
+ --fondo:#190f26;
+ --panel:#291638;
+ --texto:#e8c9f5;
+ --borde:#a36bce;
+ --rosa:#b94f80;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(
+ ellipse at top,#38204e,#190f26 70%);
+ color:var(--texto);
+ font-family:Arial,sans-serif;
+}
+
+main{
+ max-width:650px;
+ margin:auto;
+ padding:16px;
+}
+
+h1,h2,h3{
+ font-family:Georgia,serif;
+ color:#e8c1fa;
+}
+
+h1{text-align:center}
+
+.panel{
+ background:linear-gradient(
+ 145deg,#2d183e,#21112e);
+ border:1px solid var(--borde);
+ border-radius:24px;
+ padding:18px;
+ margin:18px 0;
+}
+
+.estrellas{
+ text-align:center;
+ letter-spacing:10px;
+ font-size:24px;
+ color:#c997ef;
+}
+
+button,.boton{
+ background:linear-gradient(
+ 135deg,#542778,#30163f);
+ border:1px solid #b980df;
+ border-radius:15px;
+ color:#f8eaff;
+ padding:12px 16px;
+ font-size:15px;
+ cursor:pointer;
+ text-decoration:none;
+}
+
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border-radius:13px;
+ border:1px solid #9060b5;
+ background:#1c1029;
+ color:var(--texto);
+ font-size:16px;
+ color-scheme:dark;
+}
+
+label{
+ display:block;
+ margin:14px 0 7px;
+}
+  .calendario{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+}
+
+.mes{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:18px;
+}
+
+#nombreMes{
+ text-transform:capitalize;
+ font-family:Georgia,serif;
+ font-size:20px;
+ text-align:center;
+}
+
+.semana{
+ text-align:center;
+ padding:8px 0;
+ color:#cba5e5;
+ font-size:13px;
+}
+
+.dia{
+ padding:0;
+ min-width:0;
+ aspect-ratio:1;
+ border-radius:12px;
+ background:#1c1029;
+ border:1px solid #62437d;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.dia.periodo{
+ background:#a33e70;
+ border-color:#f1a2c7;
+}
+
+.dia.estimado{
+ background:#514080;
+ border:1px dashed #c6b2ff;
+}
+
+.dia.hoy{
+ box-shadow:inset 0 0 0 2px #e4c6ff;
+}
+
+.dia.seleccionado{
+ outline:2px solid #ffffff;
+}
+
+.leyenda{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ font-size:12px;
+ margin-top:16px;
+}
+
+.portada{
+ text-align:center;
+ overflow:hidden;
+ box-shadow:0 0 25px #9b59b633;
+}
+
+.luna{
+ font-size:65px;
+ color:#dfb8ff;
+ text-shadow:0 0 25px #b478ef;
+}
+
+.aviso{
+ font-size:12px;
+ line-height:1.6;
+ color:#c5add8;
+}
+
+.completo{
+ width:100%;
+ margin-top:15px;
+}
+
+#resumen{
+ text-align:center;
+ line-height:1.8;
+}
+
+</style>
+</head>
+
+<body>
+<main>
+
+<a class="boton" href="../index.html">
+ ♡ Volver a Casa Lumi
+</a>
+
+<header class="panel portada">
+
+ <div class="estrellas">✦ ✧ ✦</div>
+
+ <div class="luna">☾</div>
+
+ <h1>Mi ciclo lunar</h1>
+
+ <p>Mi espacio de bienestar y autocuidado</p>
+
+ <div class="estrellas">✧ ✦ ✧</div>
+
+</header>
+
+<section class="panel">
+
+ <h2>☾ Mi próximo período</h2>
+
+ <div id="resumen">
+  Aún no hay registros suficientes.
+ </div>
+
+</section>
+
+<section class="panel">
+
+ <h2>✧ Calendario lunar</h2>
+
+ <div class="mes">
+
+  <button id="anterior">❮</button>
+
+  <strong id="nombreMes"></strong>
+
+  <button id="siguiente">❯</button>
+
+ </div>
+
+ <div id="calendario" class="calendario"></div>
+
+ <div class="leyenda">
+
+  <span style="color:#f1a2c7">
+   ● Menstruación
+  </span>
+
+  <span style="color:#b9a0ff">
+   ● Período estimado
+  </span>
+
+ </div>
+
+ <p class="aviso">
+  Selecciona un día para registrar tu bienestar.
+ </p>
+
+</section>
+<section class="panel">
+
+ <h2>♡ Mi registro diario</h2>
+
+ <label for="fecha">Fecha del registro</label>
+ <input type="date" id="fecha">
+
+ <label for="flujo">Menstruación</label>
+
+ <select id="flujo">
+  <option value="">Sin registrar</option>
+  <option>Sin menstruación</option>
+  <option>Inicio del período</option>
+  <option>Flujo leve</option>
+  <option>Flujo moderado</option>
+  <option>Flujo abundante</option>
+  <option>Último día del período</option>
+ </select>
+
+ <h3>✧ ¿Cómo se siente mi cuerpo?</h3>
+
+ <div id="sintomas" class="opciones">
+
+  <label><input type="checkbox" value="Cólicos"> Cólicos</label>
+
+  <label><input type="checkbox" value="Dolor de cabeza"> Dolor de cabeza</label>
+
+  <label><input type="checkbox" value="Cansancio"> Cansancio</label>
+
+  <label><input type="checkbox" value="Hinchazón"> Hinchazón</label>
+
+  <label><input type="checkbox" value="Dolor de espalda"> Dolor de espalda</label>
+
+  <label><input type="checkbox" value="Náuseas"> Náuseas</label>
+
+  <label><input type="checkbox" value="Sensibilidad"> Sensibilidad</label>
+
+  <label><input type="checkbox" value="Acné"> Acné</label>
+
+ </div>
+
+ <h3>☾ Mis emociones</h3>
+
+ <select id="emocion">
+  <option value="">Seleccionar emoción</option>
+  <option>😊 Feliz</option>
+  <option>😌 Tranquila</option>
+  <option>😢 Triste</option>
+  <option>😠 Enojada</option>
+  <option>😴 Cansada</option>
+  <option>😟 Ansiosa</option>
+  <option>🥺 Sensible</option>
+  <option>💜 Motivada</option>
+ </select>
+
+ <h3>✦ Mi energía</h3>
+
+ <select id="energia">
+  <option value="">Sin registrar</option>
+  <option>Muy baja</option>
+  <option>Baja</option>
+  <option>Normal</option>
+  <option>Alta</option>
+ </select>
+
+ <h3>♡ Mi diario lunar</h3>
+
+ <textarea id="notas" rows="5"
+ placeholder="¿Cómo me he sentido hoy?"></textarea>
+
+ <button id="guardar" class="completo">
+  ✦ Guardar mi registro
+ </button>
+
+ <p id="mensaje" role="status"></p>
+
+</section>
+
+<style>
+.opciones{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+.opciones label{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:12px;
+ margin:0;
+ background:#1c1029;
+ border:1px solid #62437d;
+ border-radius:14px;
+ font-size:13px;
+}
+
+.opciones input{
+ width:auto;
+ accent-color:#b980df;
+}
+
+textarea{
+ resize:vertical;
+ font-family:inherit;
+}
+
+#mensaje{
+ text-align:center;
+ color:#dfb8ff;
+ font-size:14px;
+}
+
+@media(max-width:340px){
+ .opciones{
+  grid-template-columns:1fr;
+ }
+}
+</style>
+<section class="panel">
+
+ <h2>☾ Mi historial lunar</h2>
+
+ <div id="historial"></div>
+
+ <button id="eliminarDia" class="completo">
+  Eliminar registro seleccionado
+ </button>
+
+</section>
+
+<section class="panel">
+
+ <h2>🔒 Mi privacidad</h2>
+
+ <p class="aviso">
+  Mis registros se guardan únicamente
+  en este navegador y dispositivo.
+  No se envían a servidores.
+  No están cifrados y pueden perderse
+  al borrar los datos del navegador.
+ </p>
+
+ <button id="borrarTodo" class="completo">
+  Eliminar todos mis registros
+ </button>
+
+</section>
+
+<footer style="text-align:center;padding:20px">
+ ✦ Casa Lumi · Mi ciclo lunar ✦
+</footer>
+
+</main>
+
+<script>
+const CLAVE="casaLumi.cicloLunar.v1";
+const $=id=>document.getElementById(id);
+
+let registros={};
+
+try{
+ registros=JSON.parse(
+  localStorage.getItem(CLAVE)||"{}"
+ )||{};
+}catch(e){
+ registros={};
+}
+
+function fechaLocal(d){
+ return d.getFullYear()+"-"+
+ String(d.getMonth()+1).padStart(2,"0")+"-"+
+ String(d.getDate()).padStart(2,"0");
+}
+
+function convertir(f){
+ return new Date(f+"T12:00:00");
+}
+
+const hoy=fechaLocal(new Date());
+
+let seleccion=hoy;
+let mes=convertir(hoy);
+
+function guardarDatos(){
+ try{
+  localStorage.setItem(
+   CLAVE,JSON.stringify(registros)
+  );
+  return true;
+ }catch(e){
+  $("mensaje").textContent=
+   "No se pudieron guardar los datos.";
+  return false;
+ }
+}
+
+function esPeriodo(r){
+ return r&&r.flujo&&
+ r.flujo!=="Sin menstruación";
+}
+
+function estimacion(){
+
+ const inicios=Object.keys(registros)
+ .filter(f=>f<=hoy&&
+ registros[f].flujo==="Inicio del período")
+ .sort();
+
+ if(inicios.length<3)return null;
+
+ const intervalos=[];
+
+ for(let i=1;i<inicios.length;i++){
+
+  const dias=Math.round(
+   (convertir(inicios[i])-
+    convertir(inicios[i-1]))/86400000
+  );
+
+  if(dias>0)intervalos.push(dias);
+ }
+
+ if(intervalos.length<2)return null;
+
+ const promedio=Math.round(
+  intervalos.reduce((a,b)=>a+b,0)/
+  intervalos.length
+ );
+
+ const siguiente=convertir(
+  inicios[inicios.length-1]
+ );
+
+ siguiente.setDate(
+  siguiente.getDate()+promedio
+ );
+
+ return fechaLocal(siguiente);
+}
+
+function dibujarCalendario(){
+
+ const calendario=$("calendario");
+
+ calendario.replaceChildren();
+
+ $("nombreMes").textContent=
+ mes.toLocaleDateString("es-CL",{
+  month:"long",year:"numeric"
+ });
+
+ const semana=[
+  "L","M","M","J","V","S","D"
+ ];
+
+ semana.forEach(letra=>{
+  const elemento=document.createElement("div");
+  elemento.className="semana";
+  elemento.textContent=letra;
+  calendario.append(elemento);
+ });
+
+ const y=mes.getFullYear();
+ const m=mes.getMonth();
+
+ const primero=new Date(y,m,1);
+ const espacios=(primero.getDay()+6)%7;
+
+ for(let i=0;i<espacios;i++){
+  calendario.append(
+   document.createElement("div")
+  );
+ }
+
+ const total=new Date(y,m+1,0).getDate();
+ const estimado=estimacion();
+
+ for(let dia=1;dia<=total;dia++){
+
+  const f=fechaLocal(new Date(y,m,dia));
+  const boton=document.createElement("button");
+
+  boton.className="dia";
+  boton.textContent=dia;
+
+  if(esPeriodo(registros[f])){
+   boton.classList.add("periodo");
+  }else if(f===estimado&&!registros[f]){
+   boton.classList.add("estimado");
+  }
+
+  if(f===hoy)boton.classList.add("hoy");
+
+  if(f===seleccion){
+   boton.classList.add("seleccionado");
+  }
+
+  boton.onclick=()=>cargarDia(f);
+
+  calendario.append(boton);
+ }
+
+ $("resumen").textContent=estimado
+ ? "Próximo inicio estimado: "+
+ convertir(estimado).toLocaleDateString("es-CL")+
+ ". Es una orientación, no una certeza."
+ : "Registra al menos tres inicios de período para obtener una estimación.";
+}
+
+function cargarDia(f){
+
+ if(!f)return;
+
+ seleccion=f;
+
+ $("fecha").value=f;
+
+ const r=registros[f]||{};
+
+ $("flujo").value=r.flujo||"";
+ $("emocion").value=r.emocion||"";
+ $("energia").value=r.energia||"";
+ $("notas").value=r.notas||"";
+
+ document.querySelectorAll(
+  "#sintomas input"
+ ).forEach(c=>{
+  c.checked=(r.sintomas||[]).includes(c.value);
+ });
+
+ $("mensaje").textContent="";
+
+ mes=convertir(f);
+
+ dibujarCalendario();
+}
+
+function mostrarHistorial(){
+
+ const caja=$("historial");
+
+ caja.replaceChildren();
+
+ const fechas=Object.keys(registros)
+ .sort().reverse();
+
+ if(!fechas.length){
+  caja.textContent="Aún no hay registros.";
+  return;
+ }
+
+ fechas.forEach(f=>{
+
+  const r=registros[f];
+
+  const tarjeta=document.createElement("div");
+
+  tarjeta.style.cssText=
+   "background:#1c1029;border:1px solid #62437d;"+
+   "padding:14px;border-radius:14px;margin:10px 0;"+
+   "overflow-wrap:anywhere";
+
+  const titulo=document.createElement("strong");
+
+  titulo.textContent=
+   convertir(f).toLocaleDateString("es-CL");
+
+  const detalle=document.createElement("p");
+
+  detalle.textContent=[
+   r.flujo,
+   r.emocion,
+   r.energia,
+   ...(r.sintomas||[]),
+   r.notas
+  ].filter(Boolean).join(" · ");
+
+  const editar=document.createElement("button");
+
+  editar.textContent="Ver / Editar";
+
+  editar.onclick=()=>{
+   cargarDia(f);
+   $("fecha").scrollIntoView({
+    behavior:"smooth"
+   });
+  };
+
+  tarjeta.append(titulo,detalle,editar);
+  caja.append(tarjeta);
+
+ });
+}
+
+$("fecha").max=hoy;
+
+$("fecha").onchange=()=>{
+ cargarDia($("fecha").value);
+};
+
+$("guardar").onclick=()=>{
+
+ const f=$("fecha").value;
+
+ if(!f||f>hoy){
+  $("mensaje").textContent=
+   "Selecciona una fecha válida.";
+  return;
+ }
+
+ registros[f]={
+  flujo:$("flujo").value,
+  emocion:$("emocion").value,
+  energia:$("energia").value,
+  notas:$("notas").value,
+  sintomas:Array.from(
+   document.querySelectorAll(
+    "#sintomas input:checked"
+   )
+  ).map(c=>c.value)
+ };
+
+ if(guardarDatos()){
+  cargarDia(f);
+  mostrarHistorial();
+
+  $("mensaje").textContent=
+   "✦ Registro guardado correctamente";
+ }
+};
+
+$("anterior").onclick=()=>{
+
+ mes=new Date(
+  mes.getFullYear(),mes.getMonth()-1,1
+ );
+
+ dibujarCalendario();
+};
+
+$("siguiente").onclick=()=>{
+
+ mes=new Date(
+  mes.getFullYear(),mes.getMonth()+1,1
+ );
+
+ dibujarCalendario();
+};
+
+$("eliminarDia").onclick=()=>{
+
+ if(!registros[seleccion])return;
+
+ if(!confirm("¿Eliminar este registro?"))return;
+
+ delete registros[seleccion];
+
+ if(guardarDatos()){
+  cargarDia(seleccion);
+  mostrarHistorial();
+ }
+};
+
+$("borrarTodo").onclick=()=>{
+
+ if(!confirm(
+  "¿Eliminar todos los registros? Esta acción no se puede deshacer."
+ ))return;
+
+ registros={};
+
+ if(guardarDatos()){
+  cargarDia(hoy);
+  mostrarHistorial();
+ }
+};
+
+cargarDia(hoy);
+mostrarHistorial();
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
