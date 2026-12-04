@@ -1,51 +1,77 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#160b25">
-<title>Mi Sala de Música | Casa-Lumi</title>
+<title>Sala de estar lunar | Casa-Lumi</title>
 
 <style>
+:root{
+ --fondo:#100719;
+ --violeta:#b96aff;
+ --texto:#f9eaff;
+ --borde:#ad66e3;
+}
+
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 
+html{scroll-behavior:smooth}
+
 body{
  margin:0;
- color:#f9eeff;
- background:radial-gradient(ellipse at top,#54236e,transparent 65%),#100719;
- font-family:Arial,sans-serif;
- min-height:100vh
+ min-height:100vh;
+ color:var(--texto);
+ font-family:Georgia,serif;
+ background:
+ radial-gradient(ellipse at top,#54236e,transparent 65%),
+ var(--fondo);
 }
 
-main{max-width:950px;margin:auto;padding:20px 14px 60px}
-h1,h2,h3{font-family:Georgia,serif;color:#ebc6ff}
-h1,h2,.estrellas{text-align:center}
-h1{text-shadow:0 0 18px #b66aff}
-a{color:#e9caff}
-p{line-height:1.5}
+main{
+ max-width:950px;
+ margin:auto;
+ padding:16px 14px 40px;
+}
+
+h1,h2,h3{
+ color:#ebc6ff;
+ text-align:center;
+}
+
+h1{
+ font-size:clamp(28px,6vw,42px);
+ text-shadow:0 0 18px #b66aff;
+}
+
+p{line-height:1.6}
+
+.estrellas{
+ text-align:center;
+ color:#d7a2ff;
+ letter-spacing:8px;
+ padding:12px;
+}
 
 .panel{
  background:linear-gradient(145deg,#2d163e,#1b0c29);
- border:1px solid #a765d9;
+ border:2px solid var(--borde);
  border-radius:24px;
- padding:18px;
+ padding:16px;
  margin:16px 0;
- box-shadow:0 0 20px #a855f733
+ box-shadow:0 0 20px #a855f744;
 }
-
-.estrellas{color:#d7a2ff;letter-spacing:8px}
 
 .escena{
  position:relative;
  aspect-ratio:16/9;
  overflow:hidden;
- border:1px solid #bc7bff;
+ border:2px solid #bc7bff;
  border-radius:18px;
  background:#241032;
  display:grid;
- place-items:center
+ place-items:center;
 }
 
 .escena img{
@@ -53,68 +79,106 @@ p{line-height:1.5}
  inset:0;
  width:100%;
  height:100%;
- object-fit:contain
+ object-fit:contain;
+}
+
+#fondo{z-index:1}
+#lumi{z-index:2}
+
+#aviso{
+ padding:15px;
+ text-align:center;
 }
 
 .grid{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:15px
+ gap:12px;
 }
 
-label{display:block;margin:12px 0}
-
-input,select{
- display:block;
- width:100%;
+.estado{
  padding:12px;
- margin-top:7px;
- background:#150b20;
- color:white;
- border:1px solid #9368b5;
- border-radius:12px
+ text-align:center;
+ color:#e5c2ff;
 }
 
-button{
- padding:12px;
- margin:5px 4px 5px 0;
- background:linear-gradient(135deg,#542477,#321344);
+.boton,button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:13px;
  border:1px solid #bb8cde;
- border-radius:13px;
- color:white;
- cursor:pointer
+ border-radius:16px;
+ background:linear-gradient(135deg,#542477,#321344);
+ color:#f9eaff;
+ text-decoration:none;
+ font:inherit;
+ cursor:pointer;
 }
 
-button:disabled{opacity:.5;cursor:not-allowed}
-
-button:focus-visible,input:focus-visible,select:focus-visible{
- outline:3px solid #efbfff
+.boton:hover,button:hover{
+ background:#78469b;
+ box-shadow:0 0 12px #b96aff77;
+}
+.boton-lunar{
+ display:block;
+ padding:22px;
+ text-align:center;
+ text-decoration:none;
+ color:#f9eaff;
+ border:2px solid #d4a0ff;
+ border-radius:20px;
+ background:linear-gradient(145deg,#643680,#301343);
+ box-shadow:0 0 18px #b96aff55;
 }
 
-.plataforma{
- background:#1b0c29;
- border:1px solid #9255bc;
- border-radius:18px;
- padding:16px;
- margin:14px 0
+.boton-lunar strong{
+ display:block;
+ font-size:23px;
+ margin-bottom:8px;
 }
 
-.magico{width:100%;box-shadow:0 0 12px #a855f744}
-.listas{display:grid;gap:6px}
-.listas button{text-align:left;overflow-wrap:anywhere}
-.estado{color:#e5c2ff;min-height:24px}
+.boton-lunar small{
+ color:#e2c3f5;
+}
 
-iframe{
+.actividad{
+ min-height:55px;
  width:100%;
- aspect-ratio:16/9;
- border:0;
- border-radius:14px
 }
 
-.nota{font-size:12px;color:#d4bde1}
+.actividad.activa{
+ background:#80509c;
+ box-shadow:0 0 15px #b96aff88;
+}
+
+.diario{
+ text-align:center;
+ padding:16px;
+ border:1px solid #a765d9;
+ border-radius:18px;
+ background:#4c286477;
+}
+
+.navegacion{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+ margin:20px 0;
+}
+
+.pie{
+ text-align:center;
+ font-size:12px;
+ color:#d4bde1;
+ padding:15px;
+}
 
 @media(max-width:700px){
- .grid{grid-template-columns:1fr}
+ main{padding:12px}
+ .panel{padding:12px}
+ .actividad{font-size:12px}
 }
 </style>
 </head>
@@ -122,1414 +186,576 @@ iframe{
 <body>
 <main>
 
-<a href="../index.html">← Volver a Casa-Lumi</a>
+<a class="boton" href="../index.html">
+ 🏠 Volver a casa
+</a>
 
 <div class="estrellas">✦ ⋆ ☾ ⋆ ✦</div>
 
-<h1>Mi Sala de Música 🎶</h1>
+<h1>🌙 Sala de estar lunar</h1>
 
 <p style="text-align:center">
-Un poquito de música y un universo de magia.
+ Un rincón de tranquilidad, magia y autocuidado.
 </p>
 
 <section class="panel">
 
-<h2>☾ Lumi escuchando música ☽</h2>
+<h2>☾ Mi refugio lunar ☽</h2>
 
 <div class="escena">
- <div id="aviso">Cargando sala mágica…</div>
- <img id="fondo" alt="Sala de estar" hidden>
- <img id="lumi" alt="Lumi escuchando música" hidden>
+
+ <div id="aviso">
+  Cargando sala mágica…
+ </div>
+
+ <img id="fondo" alt="Sala de estar lunar" hidden>
+
+ <img id="lumi" alt="Lumi en su sala lunar" hidden>
+
 </div>
 
-<p id="estadoLumi" class="estado"></p>
-
-<label>Ambiente
-<select id="ambiente">
- <option value="auto">Automático</option>
- <option value="dia">Día</option>
- <option value="tarde">Tarde</option>
- <option value="noche">Noche</option>
-</select>
-</label>
-
-<label>Vestuario
-<select id="ropa">
- <option value="auto">Elegido por Lumi</option>
-</select>
-</label>
-
-<button id="escuchar">🎧 Lumi: escuchar música</button>
-
-</section>
-
-<section class="panel">
-
-<div class="estrellas">✦ ☾ ♫ ☽ ✦</div>
-
-<h2>Mi rincón musical</h2>
-
-<!-- YOUTUBE -->
-
-<div class="plataforma">
-
-<h3>🔴 Mi YouTube ♡</h3>
-
-<button class="magico" id="conectarYT">
-✧ Conectar mi YouTube ✧
-</button>
-
-<p id="estadoYT" class="estado" aria-live="polite">
-Cuenta desconectada
+<p id="estadoLumi" class="estado">
+ Habitación tranquila
 </p>
-
-<button id="listasYT" disabled>♫ Mis listas</button>
-<button id="salirYT" disabled>Desconectar</button>
-
-<label>Buscar canciones o artistas
-<input id="buscarTextoYT" type="search"
-placeholder="Nombre de canción o artista">
-</label>
-
-<button id="buscarYT" disabled>🔎 Buscar música</button>
-
-<div class="listas" id="resultadoYT"></div>
-
-</div>
-
-<!-- SPOTIFY -->
-
-<div class="plataforma">
-
-<h3>🟢 Mi Spotify ♡</h3>
-
-<button class="magico" id="conectarSP">
-✧ Conectar mi Spotify ✧
-</button>
-
-<p id="estadoSP" class="estado" aria-live="polite">
-Cuenta desconectada
-</p>
-
-<button id="listasSP" disabled>♫ Mis listas</button>
-<button id="salirSP" disabled>Desconectar</button>
-
-<div class="listas" id="resultadoSP"></div>
-
-</div>
-
-</section>
 
 <div class="grid">
 
-<section class="panel">
+ <div class="estado">
+  🌤️ Ambiente
+  <p id="ambiente">Automático</p>
+ </div>
 
-<h2>♡ Mi reproductor</h2>
+ <div class="estado">
+  👗 Vestuario
+  <p id="vestuario">Automático</p>
+ </div>
 
-<label>Plataforma
-<select id="servicio">
- <option value="youtube">YouTube</option>
- <option value="spotify">Spotify</option>
-</select>
-</label>
-
-<label>Enlace de canción o lista
-<input id="enlace" type="url"
-placeholder="Pega tu enlace musical">
-</label>
-
-<button id="cargar">▶ Cargar música</button>
-<button id="guardar">♡ Favorito</button>
-<button id="detener">■ Detener</button>
-
-<p id="mensaje" class="estado" aria-live="polite"></p>
-
-<div id="reproductor">
-Tu reproductor aparecerá aquí.
 </div>
-
-<h3>♡ Mis favoritos</h3>
-
-<div id="favoritos"></div>
 
 </section>
 
 <section class="panel">
 
-<h2>☾ Música de Lumi ☽</h2>
+<div class="estrellas">✦ 🌘 ✦</div>
 
-<label>Actividad
-<select id="actividad">
- <option value="leer">📖 Leer</option>
- <option value="descansar">🌙 Descansar</option>
- <option value="dibujar">🎨 Dibujar</option>
- <option value="escuchar">🎧 Escuchar música</option>
-</select>
-</label>
+<a class="boton-lunar" href="../ciclo-lunar/index.html">
 
-<button id="elegir">
-✧ Elegir ambiente musical
-</button>
+ <strong>🌙 Mi ciclo lunar</strong>
 
-<p id="eleccionLumi" class="estado">
-Lumi todavía no ha elegido música.
-</p>
+ <small>
+  Calendario y registro personal
+ </small>
 
-<p class="nota">
-Lumi sugiere ambientes musicales; el usuario inicia la reproducción.
+</a>
+
+</section> 
+ <section class="panel">
+
+<h2>✧ Mis actividades lunares ✧</h2>
+
+<div class="grid">
+
+ <button class="actividad" data-id="descansar">
+  🌙 Descansar en el sillón
+ </button>
+
+ <button class="actividad" data-id="leer">
+  📖 Leer un libro
+ </button>
+
+ <button class="actividad" data-id="infusion">
+  🍵 Tomar una infusión
+ </button>
+
+ <button class="actividad" data-id="manta">
+  🧸 Acurrucarse con una manta
+ </button>
+
+ <button class="actividad" data-id="musica">
+  🎧 Escuchar música
+ </button>
+
+ <button class="actividad" data-id="escribir">
+  ✍️ Escribir en su diario
+ </button>
+
+ <button class="actividad" data-id="autocuidado">
+  💜 Momento de autocuidado
+ </button>
+
+ <button class="actividad" data-id="calendario">
+  🌘 Consultar su calendario
+ </button>
+
+</div>
+
+<p class="estado">
+ Lumi podrá elegir sus propias actividades.
 </p>
 
 </section>
 
+<section class="panel" id="diario-panel">
+
+<h2>💌 Mi pequeño diario lunar</h2>
+
+<div class="diario">
+
+ <p id="mensaje-lumi">
+  Mi refugio lunar es un lugar para descansar,
+  disfrutar y dedicarme un poquito de tiempo. 💜
+ </p>
+
+ <div class="estrellas">✧ 🌙 ✧</div>
+
 </div>
 
-<p class="nota">
-Los reproductores oficiales pueden restringir algunas canciones o listas privadas.
-Los favoritos se guardan en este navegador.
-</p>
+</section>
+
+<section class="panel">
+
+<h2>☾ Mi estado actual ☽</h2>
+
+<div class="estado">
+ 💜 Emoción
+ <p id="emocion">Tranquila</p>
+</div>
+
+<div class="estado">
+ ✨ Actividad
+ <p id="actividad">Habitación vacía</p>
+</div>
+
+<div class="estado">
+ 🕒 Hora
+ <p id="hora">--:--</p>
+ <p id="fecha"></p>
+</div>
+
+</section>
+
+<nav class="navegacion">
+
+ <a class="boton" href="../index.html">
+  🏠 Volver a casa
+ </a>
+
+ <button id="encontrar" type="button">
+  📍 Encontrar a Lumi
+ </button>
+
+ <button id="ver-diario" type="button">
+  📖 Mi diario
+ </button>
+
+</nav>
+
+<footer class="pie">
+ ☾ Casa-Lumi · Mi refugio bajo las estrellas 💜
+</footer>
 
 </main>
-
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-
 <script>
-'use strict';
+"use strict";
 
-(()=>{
+const $ = id => document.getElementById(id);
 
-const $=id=>document.getElementById(id);
-const KEY='casaLumi.musica.v1';
-
-let d={
- favoritos:[],
- escuchando:false,
- actividad:'leer'
+const actividades = {
+ descansar: {
+  nombre: "Descansar en el sillón",
+  mensaje: "Disfrutando de un momento de tranquilidad."
+ },
+ leer: {
+  nombre: "Leer un libro",
+  mensaje: "Un libro y un rincón mágico. 💜"
+ },
+ infusion: {
+  nombre: "Tomar una infusión",
+  mensaje: "Disfrutando de una bebida calentita."
+ },
+ manta: {
+  nombre: "Acurrucarse con una manta",
+  mensaje: "Qué agradable estar cómoda y abrigada."
+ },
+ musica: {
+  nombre: "Escuchar música",
+  mensaje: "Disfrutando de mis melodías favoritas."
+ },
+ escribir: {
+  nombre: "Escribir en su diario",
+  mensaje: "Guardando mis pensamientos del día."
+ },
+ autocuidado: {
+  nombre: "Momento de autocuidado",
+  mensaje: "Dedicarme tiempo también es importante."
+ },
+ calendario: {
+  nombre: "Consultar su calendario",
+  mensaje: "Organizando mis días bajo la luna."
+ }
 };
 
-try{
- Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'))
-}catch{}
+let actividadActual = "";
+let fondoAnterior = "";
 
-if(!Array.isArray(d.favoritos))d.favoritos=[];
+function obtenerAmbiente(){
 
-const save=()=>{
- try{
-  localStorage.setItem(KEY,JSON.stringify(d))
- }catch{}
-};
+ const hora = new Date().getHours();
 
-/* =================================
-   VESTUARIO Y AMBIENTE DE LUMI
-================================= */
-
-const ropa={
- primavera:'Primavera',
- verano:'Verano',
- otono:'Otoño',
- invierno:'Invierno',
- pijama:'Pijama',
- navidad:'Navidad',
- 'ano-nuevo':'Año Nuevo',
- 'san-valentin':'San Valentín',
- 'fiestas-patrias':'Fiestas Patrias',
- halloween:'Halloween',
- cotidiano:'Cotidiano',
- especial:'Especial'
-};
-
-for(const [k,v] of Object.entries(ropa)){
- $('ropa').add(new Option(v,k))
-}
-
-function outfit(){
-
- if($('ropa').value!=='auto'){
-  return $('ropa').value
+ if(hora >= 6 && hora < 12){
+  return "dia";
  }
 
+ if(hora >= 12 && hora < 20){
+  return "tarde";
+ }
+
+ return "noche";
+}
+
+function obtenerVestuario(){
+
  try{
 
-  const x=JSON.parse(
-   localStorage.getItem('casaLumi.v1')||'{}'
-  ).outfit;
+  const estado = JSON.parse(
+   localStorage.getItem("casaLumi4.autonomia") || "{}"
+  );
 
-  const m={
-   spring:'primavera',
-   summer:'verano',
-   autumn:'otono',
-   winter:'invierno',
-   sleep:'pijama',
-   christmas:'navidad',
-   newyear:'ano-nuevo',
-   valentine:'san-valentin',
-   patrias:'fiestas-patrias',
-   everyday:'cotidiano'
+  return {
+   traje: estado.vestuario || "primavera",
+   nombre: estado.nombreVestuario || "Primavera"
   };
-
-  return m[x]||(Object.hasOwn(ropa,x)?x:'cotidiano')
 
  }catch{
-  return 'cotidiano'
- }
 
-}
-
-let escenaAnterior='';
-
-function escena(){
-
- const h=new Date().getHours();
-
- const a=$('ambiente').value==='auto'
- ?(h>=7&&h<13?'dia':h>=13&&h<20?'tarde':'noche')
- :$('ambiente').value;
-
- const r=outfit();
-
- const k=[a,r,d.escuchando].join('/');
-
- if(k===escenaAnterior)return;
-
- escenaAnterior=k;
-
- const f=$('fondo');
- const l=$('lumi');
-
- f.hidden=true;
- l.hidden=true;
-
- $('aviso').hidden=false;
-
- f.onload=()=>{
-  f.hidden=false;
-  $('aviso').hidden=true
- };
-
- f.onerror=()=>{
-  $('aviso').textContent='Fondo pendiente: '+a
- };
-
- f.src='../assets/sala/sala-vacia-'+a+'.png';
-
- if(d.escuchando){
-
-  l.onload=()=>{
-   if(d.escuchando){
-    l.hidden=false;
-    $('aviso').hidden=true
-   }
+  return {
+   traje: "primavera",
+   nombre: "Primavera"
   };
 
-  l.onerror=()=>{
-   l.hidden=true;
-   $('estadoLumi').textContent=
-   'Imagen de actividad pendiente: '+r+' / '+a
-  };
-
-  l.src='../assets/sala/escuchando-musica-'+r+'-'+a+'.png';
-
- }else{
-
-  l.onload=null;
-  l.removeAttribute('src')
-
  }
 
- $('estadoLumi').textContent=d.escuchando
- ?'Lumi está escuchando música 🎧'
- :'Lumi está descansando.';
+}
 
- $('escuchar').textContent=d.escuchando
- ?'🎧 Lumi: dejar de escuchar'
- :'🎧 Lumi: escuchar música';
+function actualizarFondo(){
+
+ const ambiente = obtenerAmbiente();
+
+ $("ambiente").textContent = {
+  dia: "Día",
+  tarde: "Tarde",
+  noche: "Noche"
+ }[ambiente];
+
+ const ruta =
+  "../assets/sala/sala-vacia-" +
+  ambiente + ".png";
+
+ if(fondoAnterior === ruta)return;
+
+ fondoAnterior = ruta;
+
+ $("fondo").onload = () => {
+  $("fondo").hidden = false;
+  $("aviso").hidden = true;
+ };
+
+ $("fondo").onerror = () => {
+  $("fondo").hidden = true;
+  $("aviso").hidden = false;
+  $("aviso").textContent =
+   "Fondo pendiente de conectar.";
+ };
+
+ $("fondo").src = ruta;
 
 }
 
-$('escuchar').onclick=()=>{
- d.escuchando=!d.escuchando;
- save();
- escena()
-};
+function mostrarActividad(id){
 
-$('ropa').onchange=$('ambiente').onchange=escena;
+ const datos = actividades[id];
 
-window.addEventListener('storage',escena);
+ if(!datos)return;
 
-setInterval(escena,30000);
+ actividadActual = id;
 
-/* =================================
-   REPRODUCTORES
-================================= */
+ $("actividad").textContent = datos.nombre;
 
-function medio(s){
+ $("estadoLumi").textContent =
+  "Lumi: " + datos.nombre;
 
- try{
+ $("mensaje-lumi").textContent =
+  datos.mensaje + " 🌙";
 
-  const u=new URL(s);
-  const h=u.hostname;
-  const p=u.pathname.split('/').filter(Boolean);
+ document.querySelectorAll("[data-id]")
+ .forEach(boton => {
 
-  if(u.protocol!=='https:')return null;
-
-  if([
-   'youtube.com',
-   'www.youtube.com',
-   'm.youtube.com',
-   'youtu.be',
-   'www.youtube-nocookie.com',
-   'music.youtube.com'
-  ].includes(h)){
-
-   const l=u.searchParams.get('list');
-
-   const v=h==='youtu.be'
-   ?p[0]
-   :u.searchParams.get('v')||
-   (['shorts','embed','live'].includes(p[0])?p[1]:null);
-
-   if(l&&/^[\w-]{8,80}$/.test(l)){
-    return [
-     'youtube',
-     'https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(l)
-    ]
-   }
-
-   if(v&&/^[\w-]{11}$/.test(v)){
-    return [
-     'youtube',
-     'https://www.youtube.com/embed/'+v
-    ]
-   }
-
-  }
-
-  if(h==='open.spotify.com'){
-
-   const i=p[0]?.startsWith('intl-')?1:0;
-
-   if(
-    ['track','playlist','album','episode','show'].includes(p[i])
-    &&/^[A-Za-z0-9]{10,40}$/.test(p[i+1]||'')
-   ){
-    return [
-     'spotify',
-     'https://open.spotify.com/embed/'+p[i]+'/'+p[i+1]
-    ]
-   }
-
-  }
-
- }catch{}
-
- return null
-
-}
-
-function play(s){
-
- const m=medio(s);
-
- if(!m){
-  $('mensaje').textContent='Enlace no compatible.';
-  return
- }
-
- const f=document.createElement('iframe');
-
- f.src=m[1]+(
-  m[0]==='youtube'
-  ?(m[1].includes('?')?'&':'?')+'autoplay=1&playsinline=1'
-  :''
- );
-
- f.title='Reproductor musical';
-
- f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-
- f.allowFullscreen=true;
-
- $('reproductor').replaceChildren(f);
- $('servicio').value=m[0];
- $('enlace').value=s;
-
- $('mensaje').textContent=
- 'Si no comienza automáticamente, presiona ▶ en el reproductor.';
-
- d.ultimoEnlace=s;
-
- save()
-
-}
-
-function stop(){
-
- $('reproductor').textContent='Reproductor detenido.';
- $('mensaje').textContent='Música detenida.'
-
-}
-
-function btn(t,fn){
-
- const b=document.createElement('button');
-
- b.textContent=t;
- b.onclick=fn;
-
- return b
-
-}
-
-/* =================================
-   FAVORITOS
-================================= */
-
-function favoritos(){
-
- const c=$('favoritos');
-
- c.replaceChildren();
-
- if(!d.favoritos.length){
-  c.textContent='Aún no tienes favoritos.'
- }
-
- d.favoritos.forEach((s,i)=>{
-
-  const f=document.createElement('div');
-
-  f.append(
-   btn('▶ Favorito '+(i+1),()=>play(s)),
-   btn('Eliminar',()=>{
-    d.favoritos.splice(i,1);
-    save();
-    favoritos()
-   })
+  boton.classList.toggle(
+   "activa",
+   boton.dataset.id === id
   );
-
-  c.append(f)
-
- })
-
-}
-
-$('cargar').onclick=()=>play($('enlace').value.trim());
-
-$('detener').onclick=stop;
-
-$('guardar').onclick=()=>{
-
- const s=$('enlace').value.trim();
-
- if(!medio(s)){
-  $('mensaje').textContent='Enlace no compatible.';
-  return
- }
-
- if(!d.favoritos.includes(s)){
-  d.favoritos.push(s)
- }
-
- save();
- favoritos();
-
- $('mensaje').textContent='Favorito guardado 💜'
-
-};
-
-$('elegir').onclick=()=>{
-
- d.actividad=$('actividad').value;
-
- $('eleccionLumi').textContent='Lumi eligió: '+({
-  leer:'Música instrumental suave',
-  descansar:'Música tranquila',
-  dibujar:'Música creativa',
-  escuchar:'Una lista favorita'
- }[d.actividad]);
-
- save()
-
-};
-
-$('actividad').value=d.actividad;
-$('enlace').value=d.ultimoEnlace||'';
-
-favoritos();
-escena();
-
-/* =================================
-   CONFIGURACIÓN OFICIAL
-   YOUTUBE + SPOTIFY
-================================= */
-
-const YT='1095622759655-7t96mbgqg6i38dvnddv0457hjah13tgd.apps.googleusercontent.com';
-
-const SP='038db72384f14c3d926bde4b8fd33d8c';
-
-const REDIRECT='https://jasseliot-prog.github.io/Casa-Lumi-Prueba-4/musica/index.html';
-
-let yt=null;
-let sp=null;
-let consultaYT=0;
-
-function estado(p,on,msg){
-
- $('listas'+p).disabled=!on;
-
- if(p==='YT'){
-  $('buscarYT').disabled=!on
- }
-
- $('salir'+p).disabled=!on;
-
- $('estado'+p).textContent=msg||
- (on?'Cuenta conectada 💜':'Cuenta desconectada');
-
- $('conectar'+p).textContent=on
- ?'✧ Cambiar cuenta ✧'
- :'✧ Conectar mi '+(p==='YT'?'YouTube':'Spotify')+' ✧'
-
-}
-
-function lista(c,n,url){
-
- c.append(btn('♫ '+n,()=>play(url)))
-
-}
-
-/* =================================
-   CONEXIÓN YOUTUBE
-================================= */
-
-$('conectarYT').onclick=()=>{
-
- if(!window.google?.accounts?.oauth2){
-
-  estado(
-   'YT',
-   !!yt,
-   'Google no está disponible. Recarga la página.'
-  );
-
-  return
-
- }
-
- const cliente=google.accounts.oauth2.initTokenClient({
-
-  client_id:YT,
-
-  scope:'https://www.googleapis.com/auth/youtube.readonly',
-
-  callback:r=>{
-
-   if(r.error||!r.access_token){
-
-    estado('YT',!!yt,'Autorización no completada.');
-
-    return
-
-   }
-
-   yt=r.access_token;
-
-   estado('YT',true);
-
-   consultarYT()
-
-  },
-
-  error_callback:()=>estado(
-   'YT',
-   !!yt,
-   'Ventana cancelada o bloqueada.'
-  )
 
  });
 
- cliente.requestAccessToken({
-  prompt:yt?'select_account':''
- })
-
-};
-
-async function consultarYT(){
-
- const t=yt;
- const c=$('resultadoYT');
- const q=++consultaYT;
-
- if(!t)return;
-
- c.textContent='Buscando listas…';
-
- try{
-
-  let page='';
-  let items=[];
-
-  do{
-
-   const u=new URL(
-    'https://www.googleapis.com/youtube/v3/playlists'
-   );
-
-   u.search=new URLSearchParams({
-    part:'snippet',
-    mine:'true',
-    maxResults:'50',
-    ...(page?{pageToken:page}:{})
-   });
-
-   const r=await fetch(u,{
-    headers:{Authorization:'Bearer '+t}
-   });
-
-   if(!r.ok)throw Error(r.status);
-
-   const j=await r.json();
-
-   items.push(...(j.items||[]));
-
-   page=j.nextPageToken||'';
-
-  }while(page&&yt===t&&q===consultaYT);
-
-  if(yt!==t||q!==consultaYT)return;
-
-  c.replaceChildren();
-
-  for(const i of items){
-
-   c.append(
-    btn('♫ '+i.snippet.title,
-    ()=>cancionesYT(i.id,i.snippet.title))
-   )
-
-  }
-
-  if(!items.length){
-   c.textContent='No encontramos listas.'
-  }
-
- }catch(e){
-
-  if(yt!==t||q!==consultaYT)return;
-
-  if(e.message==='401'){
-
-   yt=null;
-
-   estado('YT',false,'Sesión vencida. Reconecta.')
-
-  }
-
-  c.textContent='No se pudieron consultar las listas.'
-
- }
+ actualizarImagen();
 
 }
 
-async function videosYT(tipo,params,t){
+function actualizarImagen(){
 
- let page='';
- let items=[];
+ const imagen = $("lumi");
 
- do{
+ imagen.hidden = true;
 
-  const u=new URL(
-   'https://www.googleapis.com/youtube/v3/'+tipo
-  );
-
-  u.search=new URLSearchParams({
-   ...params,
-   maxResults:'50',
-   ...(page?{pageToken:page}:{})
-  });
-
-  const r=await fetch(u,{
-   headers:{Authorization:'Bearer '+t}
-  });
-
-  if(!r.ok)throw Error(r.status);
-
-  const j=await r.json();
-
-  items.push(...(j.items||[]));
-
-  page=tipo==='search'?'':j.nextPageToken||'';
-
- }while(page&&yt===t);
-
- return items
-
-}
-
-function mostrarVideosYT(c,items,titulo){
-
- c.replaceChildren();
-
- const h=document.createElement('h3');
-
- h.textContent=titulo;
-
- c.append(h,btn('← Mis listas',consultarYT));
-
- let n=0;
-
- for(const i of items){
-
-  const id=i.snippet?.resourceId?.videoId||i.id?.videoId;
-
-  if(!/^[\w-]{11}$/.test(id||''))continue;
-
-  if([
-   'Private video',
-   'Deleted video'
-  ].includes(i.snippet?.title))continue;
-
-  n++;
-
-  c.append(
-   btn('▶ '+(i.snippet?.title||'Canción'),()=>{
-
-    play('https://www.youtube.com/watch?v='+id);
-
-    $('reproductor').scrollIntoView({
-     behavior:'smooth',
-     block:'center'
-    })
-
-   })
-  )
-
- }
-
- if(!n){
-
-  c.append(
-   document.createTextNode('No hay canciones disponibles.')
-  )
-
- }
-
-}
-
-async function cancionesYT(id,titulo){
-
- const t=yt;
- const q=++consultaYT;
- const c=$('resultadoYT');
-
- if(!t)return;
-
- c.textContent='Cargando canciones…';
-
- try{
-
-  const items=await videosYT(
-   'playlistItems',
-   {
-    part:'snippet',
-    playlistId:id
-   },
-   t
-  );
-
-  if(yt===t&&q===consultaYT){
-   mostrarVideosYT(c,items,titulo)
-  }
-
- }catch(e){
-
-  errorVideosYT(e,t,q,c)
-
- }
-
-}
-
-function errorVideosYT(e,t,q,c){
-
- if(yt!==t||q!==consultaYT)return;
-
- if(e.message==='401'){
-
-  yt=null;
-
-  estado('YT',false,'Sesión vencida. Reconecta.')
-
- }
-
- c.textContent=e.message==='403'
- ?'YouTube rechazó la consulta. Revisa permisos o cuota.'
- :'No se pudieron cargar las canciones.';
-
- if(yt)c.append(btn('← Mis listas',consultarYT))
-
-}
-
-async function buscarMusicaYT(){
-
- const t=yt;
- const term=$('buscarTextoYT').value.trim();
- const c=$('resultadoYT');
-
- if(!t||!term)return;
-
- const q=++consultaYT;
-
- c.textContent='Buscando música…';
-
- try{
-
-  const items=await videosYT(
-   'search',
-   {
-    part:'snippet',
-    type:'video',
-    q:term,
-    videoCategoryId:'10',
-    videoEmbeddable:'true',
-    safeSearch:'strict'
-   },
-   t
-  );
-
-  if(yt===t&&q===consultaYT){
-
-   mostrarVideosYT(c,items,'Resultados de búsqueda')
-
-  }
-
- }catch(e){
-
-  errorVideosYT(e,t,q,c)
-
- }
-
-}
-
-$('buscarYT').onclick=buscarMusicaYT;
-
-$('buscarTextoYT').addEventListener('keydown',e=>{
-
- if(e.key==='Enter')buscarMusicaYT()
-
-});
-
-$('listasYT').onclick=consultarYT;
-
-$('salirYT').onclick=()=>{
-
- const t=yt;
-
- yt=null;
-
- $('resultadoYT').replaceChildren();
-
- estado('YT',false);
-
- stop();
-
- if(t){
-
-  window.google?.accounts?.oauth2?.revoke(t,()=>{})
-
- }
-
-};
-
-/* =================================
-   SPOTIFY - AUTORIZACIÓN PKCE
-================================= */
-
-const b64=a=>btoa(
- String.fromCharCode(...a)
-)
-.replace(/\+/g,'-')
-.replace(/\//g,'_')
-.replace(/=+$/,'');
-
-const rand=()=>b64(
- crypto.getRandomValues(new Uint8Array(48))
-);
-
-$('conectarSP').onclick=async()=>{
-
- if(!SP){
-
-  $('estadoSP').textContent=
-  'Falta configurar el ID de Spotify.';
-
-  return
-
- }
-
- try{
-
-  const v=rand();
-  const s=rand();
-
-  const challenge=b64(
-   new Uint8Array(
-    await crypto.subtle.digest(
-     'SHA-256',
-     new TextEncoder().encode(v)
-    )
-   )
-  );
-
-  sessionStorage.setItem(
-   'lumi.sp.pkce',
-   JSON.stringify({v,s})
-  );
-
-  const u=new URL(
-   'https://accounts.spotify.com/authorize'
-  );
-
-  u.search=new URLSearchParams({
-
-   client_id:SP,
-
-   response_type:'code',
-
-   redirect_uri:REDIRECT,
-
-   scope:'playlist-read-private playlist-read-collaborative',
-
-   code_challenge_method:'S256',
-
-   code_challenge:challenge,
-
-   state:s,
-
-   show_dialog:'true'
-
-  });
-
-  location.assign(u)
-
- }catch{
-
-  $('estadoSP').textContent=
-  'No se pudo iniciar Spotify.'
-
- }
-
-};
-
-/* =================================
-   RECIBIR AUTORIZACIÓN SPOTIFY
-================================= */
-
-async function recibirSP(){
-
- if(!SP)return;
-
- const p=new URLSearchParams(location.search);
-
- if(!p.has('code')&&!p.has('error'))return;
-
- let k;
-
- try{
-
-  k=JSON.parse(
-   sessionStorage.getItem('lumi.sp.pkce')||'null'
-  )
-
- }catch{}
-
- sessionStorage.removeItem('lumi.sp.pkce');
-
- history.replaceState({},'',location.pathname);
-
- if(!k||p.get('state')!==k.s||!p.get('code')){
-
-  estado(
-   'SP',
-   false,
-   'Autorización cancelada o inválida.'
-  );
-
-  return
-
- }
-
- try{
-
-  const r=await fetch(
-   'https://accounts.spotify.com/api/token',
-   {
-    method:'POST',
-
-    headers:{
-     'Content-Type':'application/x-www-form-urlencoded'
-    },
-
-    body:new URLSearchParams({
-
-     client_id:SP,
-
-     grant_type:'authorization_code',
-
-     code:p.get('code'),
-
-     redirect_uri:REDIRECT,
-
-     code_verifier:k.v
-
-    })
-
-   }
-  );
-
-  if(!r.ok)throw Error(r.status);
-
-  const j=await r.json();
-
-  sp=j.access_token;
-
-  if(!sp)throw Error();
-
-  estado('SP',true);
-
-  consultarSP()
-
- }catch{
-
-  estado(
-   'SP',
-   false,
-   'No se pudo conectar Spotify.'
-  )
-
- }
-
-}
-
-/* =================================
-   LISTAS PERSONALES DE SPOTIFY
-================================= */
-
-async function consultarSP(){
-
- const t=sp;
- const c=$('resultadoSP');
-
- if(!t)return;
-
- c.textContent='Buscando listas…';
-
- try{
-
-  let u='https://api.spotify.com/v1/me/playlists?limit=50';
-
-  let items=[];
-
-  while(u&&sp===t){
-
-   const r=await fetch(u,{
-
-    headers:{
-     Authorization:'Bearer '+t
-    }
-
-   });
-
-   if(!r.ok)throw Error(r.status);
-
-   const j=await r.json();
-
-   items.push(...(j.items||[]));
-
-   u=j.next;
-
-   if(u&&new URL(u).origin!=='https://api.spotify.com'){
-
-    throw Error()
-
-   }
-
-  }
-
-  if(sp!==t)return;
-
-   c.replaceChildren();
-
-  for(const i of items){
-
-   if(!i)continue;
-
-   const url=i.external_urls?.spotify;
-
-   if(url){
-    lista(c,i.name,url);
-   }
-
-  }
-
-  if(!items.length){
-   c.textContent='No encontramos listas.';
-  }
-
- }catch(e){
-
-  if(sp!==t)return;
-
-  if(e.message==='401'){
-   sp=null;
-   estado('SP',false,'Sesión vencida. Reconecta.');
-  }
-
-  c.textContent='No se pudieron cargar las listas de Spotify.';
-
- }
-
-}
-
-$('listasSP').onclick=consultarSP;
-
-$('salirSP').onclick=()=>{
-
- sp=null;
-
- $('resultadoSP').replaceChildren();
-
- estado('SP',false);
-
- stop();
-
-};
-
-/* =================================
-   BUSCADOR DE SPOTIFY
-================================= */
-
-const buscadorSP = document.createElement('div');
-
-buscadorSP.innerHTML = `
-<label>Buscar canciones o artistas
-<input id="buscarTextoSP" type="search"
-placeholder="Nombre de canción o artista">
-</label>
-
-<button id="buscarSP">
-🔎 Buscar música
-</button>
-
-<div id="busquedaSP" class="listas"
-aria-live="polite"></div>
-`;
-
-$('resultadoSP').before(buscadorSP);
-
-let numeroBusquedaSP = 0;
-
-async function buscarMusicaSP(){
-
- const t = sp;
- const texto = $('buscarTextoSP').value.trim();
- const c = $('busquedaSP');
- const q = ++numeroBusquedaSP;
-
- if(!t){
-  c.textContent = 'Primero conecta tu Spotify.';
+ if(actividadActual !== "musica"){
+  imagen.removeAttribute("src");
   return;
  }
 
- if(!texto){
-  c.textContent = 'Escribe una canción o artista.';
-  return;
- }
+ const ropa = obtenerVestuario().traje;
+ const ambiente = obtenerAmbiente();
 
- c.textContent = 'Buscando música…';
+ imagen.onload = () => {
 
- try{
+  if(actividadActual === "musica"){
+   imagen.hidden = false;
+  }
 
-  const u = new URL(
-   'https://api.spotify.com/v1/search'
-  );
+ };
 
-  u.search = new URLSearchParams({
-   q: texto,
-   type: 'track,artist',
-   limit: '10'
+ imagen.onerror = () => {
+  imagen.hidden = true;
+ };
+
+ imagen.src =
+  "../assets/sala/escuchando-musica-" +
+  ropa + "-" + ambiente + ".png";
+
+}
+
+function actualizarReloj(){
+
+ const ahora = new Date();
+
+ $("hora").textContent =
+  ahora.toLocaleTimeString("es-CL",{
+   hour:"2-digit",
+   minute:"2-digit",
+   hour12:false
   });
 
-  const r = await fetch(u,{
-   headers:{
-    Authorization: 'Bearer '+t
-   }
+ $("fecha").textContent =
+  ahora.toLocaleDateString("es-CL",{
+   weekday:"long",
+   day:"numeric",
+   month:"long"
   });
 
-  if(!r.ok)throw Error(r.status);
+}
 
-  const j = await r.json();
+function actualizarTodo(){
 
-  if(sp !== t || q !== numeroBusquedaSP)return;
+ actualizarReloj();
+ actualizarFondo();
 
-  c.replaceChildren();
-
-  const artistas = j.artists?.items || [];
-  const canciones = j.tracks?.items || [];
-
-  if(artistas.length){
-
-   const h = document.createElement('h3');
-   h.textContent = '♡ Artistas';
-   c.append(h);
-
-   for(const a of artistas){
-
-    if(!a)continue;
-
-    c.append(btn('🎤 '+a.name,()=>{
-
-     $('buscarTextoSP').value =
-      'artist:"'+a.name.replace(/"/g,'')+'"';
-
-     buscarMusicaSP();
-
-    }));
-
-   }
-
-  }
-
-  if(canciones.length){
-
-   const h = document.createElement('h3');
-   h.textContent = '♫ Canciones';
-   c.append(h);
-
-   for(const i of canciones){
-
-    if(!i?.external_urls?.spotify)continue;
-
-    const nombre = i.name+' — '+
-     (i.artists || []).map(a=>a.name).join(', ');
-
-    c.append(btn('▶ '+nombre,()=>{
-
-     play(i.external_urls.spotify);
-
-     $('reproductor').scrollIntoView({
-      behavior:'smooth',
-      block:'center'
-     });
-
-    }));
-
-   }
-
-  }
-
-  if(!artistas.length && !canciones.length){
-   c.textContent = 'No encontramos resultados.';
-  }
-
- }catch(e){
-
-  if(sp !== t || q !== numeroBusquedaSP)return;
-
-  if(e.message === '401'){
-
-   sp = null;
-
-   estado('SP',false,
-    'Sesión vencida. Reconecta Spotify.');
-
-   c.textContent = 'Vuelve a conectar tu cuenta.';
-
-  }else if(e.message === '403'){
-
-   c.textContent =
-    'Spotify no autorizó la búsqueda. Revisa los permisos.';
-
-  }else if(e.message === '429'){
-
-   c.textContent =
-    'Demasiadas consultas. Intenta más tarde.';
-
-  }else{
-
-   c.textContent =
-    'No se pudo realizar la búsqueda.';
-
-  }
-
- }
+ $("vestuario").textContent =
+  obtenerVestuario().nombre;
 
 }
 
-$('buscarSP').onclick = buscarMusicaSP;
+document.querySelectorAll("[data-id]")
+.forEach(boton => {
 
-$('buscarTextoSP').addEventListener('keydown',e=>{
- if(e.key === 'Enter')buscarMusicaSP();
+ boton.addEventListener("click",()=>{
+
+  mostrarActividad(boton.dataset.id);
+
+ });
+
 });
 
-$('salirSP').addEventListener('click',()=>{
- numeroBusquedaSP++;
- $('busquedaSP').replaceChildren();
- $('buscarTextoSP').value = '';
+$("encontrar").onclick = () => {
+
+ document.querySelector(".escena")
+ .scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+};
+
+$("ver-diario").onclick = () => {
+
+ $("diario-panel").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+};
+
+actualizarTodo();
+
+setInterval(actualizarTodo,30000);
+
+window.addEventListener("storage",()=>{
+ actualizarTodo();
+ actualizarImagen();
 });
 
-/* SELECCIÓN AUTOMÁTICA DE PLATAFORMA */
-
-function actualizarPlataforma(){
-
- const m = medio($('enlace').value.trim());
-
- if(m){
-  $('servicio').value = m[0];
- }
-
-}
-
-$('enlace').addEventListener(
- 'input',actualizarPlataforma
-);
-
-actualizarPlataforma();
-
-/* IDENTIDAD MULTIMEDIA CASA-LUMI */
-
-if ('mediaSession' in navigator &&
-    'MediaMetadata' in window) {
-
-  try {
-    navigator.mediaSession.metadata =
-      new MediaMetadata({
-        title: 'Mi Sala de Música',
-        artist: 'Casa-Lumi',
-        album: 'Mi pequeño universo mágico',
-        artwork: [
-          {
-            src: 'https://jasseliot-prog.github.io/Casa-Lumi-Prueba-4/assets/portadas/icono-192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: 'https://jasseliot-prog.github.io/Casa-Lumi-Prueba-4/assets/portadas/icono-512.png',
-            sizes: '512x512',
-            type: 'image/png'
-          }
-        ]
-      });
-  } catch (error) {
-    console.error('MediaSession:', error);
-  }
-}
-
-
-
-/* RESTAURAR CONEXIÓN */
-
-recibirSP();
-})();
 </script>
 
 </body>
 </html>
+<script src="../app.js"></script>
+
+<script>
+(() => {
+ "use strict";
+
+ const rutas = {
+  dormitorio: "../dormitorio/index.html",
+  bano: "../bano/index.html",
+  cocina: "../cocina/index.html",
+  patio: "../patio/index.html",
+  lavanderia: "../lavanderia/index.html",
+  escritorio: "../escritorio/index.html",
+  sala: "../musica/index.html",
+  musica: "../musica/index.html"
+ };
+
+ const acciones = {
+  "Descansar en sillón": "descansar",
+  "Descansar en el sillón": "descansar",
+  "Leer un libro": "leer",
+  "Tomar una infusión": "infusion",
+  "Acurrucarse con una manta": "manta",
+  "Escuchar música": "musica",
+  "Escribir en su diario": "escribir",
+  "Momento de autocuidado": "autocuidado",
+  "Consultar su calendario": "calendario"
+ };
+
+ function sincronizar(estado){
+
+  if(!estado)return;
+
+  const aqui =
+   estado.habitacion === "sala" ||
+   estado.habitacion === "musica";
+
+  $("emocion").textContent =
+   estado.emocion || "Tranquila";
+
+  $("vestuario").textContent =
+   estado.nombreVestuario || "Primavera";
+
+  if(!aqui){
+
+   actividadActual = "";
+
+   $("lumi").hidden = true;
+   $("lumi").removeAttribute("src");
+
+   $("actividad").textContent =
+    "Habitación vacía";
+
+   $("estadoLumi").textContent =
+    "Lumi está en otra habitación.";
+
+   $("mensaje-lumi").textContent =
+    "Puedes encontrarme en otro rincón de casa. 💜";
+
+   document.querySelectorAll("[data-id]")
+   .forEach(boton=>{
+    boton.classList.remove("activa");
+   });
+
+   return;
+
+  }
+
+  const id = acciones[estado.actividad];
+
+  if(id){
+
+   mostrarActividad(id);
+
+  }else{
+
+   actividadActual = "";
+
+   $("lumi").hidden = true;
+   $("lumi").removeAttribute("src");
+
+   $("actividad").textContent =
+    estado.actividad;
+
+   $("estadoLumi").textContent =
+    "Lumi está en su sala lunar.";
+
+  }
+
+ }
+
+ window.addEventListener(
+  "casaLumi:estado",
+  evento => sincronizar(evento.detail)
+ );
+
+ $("encontrar").onclick = () => {
+
+  const estado =
+   window.CasaLumi?.obtenerEstado();
+
+  if(!estado){
+
+   alert("Autonomía pendiente de conectar.");
+   return;
+
+  }
+
+  if(
+   estado.habitacion === "sala" ||
+   estado.habitacion === "musica"
+  ){
+
+   document.querySelector(".escena")
+   .scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+   });
+
+   return;
+
+  }
+
+  const ruta = rutas[estado.habitacion];
+
+  if(ruta){
+
+   window.location.href = ruta;
+
+  }
+
+ };
+
+ document.querySelectorAll("[data-id]")
+ .forEach(boton=>{
+
+  boton.disabled = true;
+
+  boton.title =
+   "Lumi elige sus actividades autónomamente.";
+
+ });
+
+ if(window.CasaLumi){
+
+  sincronizar(
+   window.CasaLumi.obtenerEstado()
+  );
+
+ }
+
+})();
+   </script>
