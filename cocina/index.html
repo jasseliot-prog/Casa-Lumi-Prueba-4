@@ -662,6 +662,105 @@ document.getElementById("diario")
     });
 });
 </script>
+<script src="../app.js"></script>
 
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  const rutas = {
+    dormitorio: "../dormitorio/index.html",
+    bano: "../bano/index.html",
+    cocina: "../cocina/index.html",
+    patio: "../patio/index.html",
+    lavanderia: "../lavanderia/index.html",
+    escritorio: "../escritorio/index.html",
+    sala: "../musica/index.html",
+    musica: "../musica/index.html"
+  };
+
+  function sincronizar(estado){
+
+    if(!estado)return;
+
+    $("emocion").textContent =
+      estado.emocion || "Tranquila";
+
+    $("vestuario").textContent =
+      estado.nombreVestuario || "Primavera";
+
+    if(estado.habitacion === "cocina"){
+
+      $("actividad").textContent =
+        estado.actividad;
+
+      $("mensaje-lumi").textContent =
+        estado.diario;
+
+    }else{
+
+      $("actividad").textContent =
+        "Habitación vacía";
+
+      $("mensaje-lumi").textContent =
+        "Lumi está en otra habitación de casa. 💜";
+
+    }
+
+  }
+
+  window.addEventListener(
+    "casaLumi:estado",
+    evento => sincronizar(evento.detail)
+  );
+
+  const anterior = $("encontrar");
+  const nuevo = anterior.cloneNode(true);
+
+  anterior.replaceWith(nuevo);
+
+  nuevo.onclick = () => {
+
+    const estado =
+      window.CasaLumi?.obtenerEstado();
+
+    if(!estado){
+
+      alert("No se pudo conectar la autonomía.");
+      return;
+
+    }
+
+    if(estado.habitacion === "cocina"){
+
+      $("escenario").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+
+      return;
+
+    }
+
+    const ruta = rutas[estado.habitacion];
+
+    if(ruta){
+      window.location.href = ruta;
+    }
+
+  };
+
+  if(window.CasaLumi){
+
+    sincronizar(
+      window.CasaLumi.obtenerEstado()
+    );
+
+  }
+
+})();
+</script>
 </body>
 </html>
