@@ -262,16 +262,14 @@
   }
 
   function buscarEscena(habitacion) {
-    if (habitacion === "portada") {
-      return document.querySelector(
-        ".portada-escena"
-      );
-    }
-
-    return document.querySelector(
-      "[data-escena-decorable]"
-    );
+  if (habitacion === "portada") {
+    return document.querySelector(".portada-escena");
   }
+
+  return document.querySelector(
+    "[data-escena-decorable], .escena, .escena-habitacion, #escena, .room-scene"
+  );
+}
     function crearCapa(escena) {
     let capa = escena.querySelector(
       ".decoracion-magica"
