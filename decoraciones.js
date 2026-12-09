@@ -267,7 +267,7 @@
   }
 
   return document.querySelector(
-    "[data-escena-decorable], .escena, .escena-habitacion, #escena, .room-scene"
+  "[data-escena-decorable], #escenario, .escena-interior, .escena, .escena-habitacion, #escena, .room-scene"
   );
 }
     function crearCapa(escena) {
