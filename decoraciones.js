@@ -13,7 +13,7 @@
     },
     "san-valentin": {
       nombre: "San Valentín",
-      emoji: "💗"
+      emoji: "💜"
     },
     "pascua": {
       nombre: "Pascua",
@@ -44,7 +44,7 @@
       emoji: "🎄"
     }
   };
-    function calcularPascua(anio) {
+  function calcularPascua(anio) {
     const a = anio % 19;
     const b = Math.floor(anio / 100);
     const c = anio % 100;
@@ -65,10 +65,10 @@
 
   function segundoDomingoAgosto(anio) {
     const fecha = new Date(anio, 7, 1);
-    const domingo = 1 + (7-fecha.getDay())%7;
-    return domingo + 7;
+    return 8 + (7-fecha.getDay())%7;
   }
-    function celebracionActual() {
+
+  function celebracionActual() {
     const hoy = new Date();
     const anio = hoy.getFullYear();
     const mes = hoy.getMonth() + 1;
@@ -76,13 +76,16 @@
 
     const pascua = calcularPascua(anio);
     const inicioPascua = new Date(pascua);
-    inicioPascua.setDate(pascua.getDate() - 7);
+    inicioPascua.setDate(pascua.getDate()-7);
 
-    const fecha = new Date(anio, mes - 1, dia);
+    const fecha = new Date(anio, mes-1, dia);
 
     if ((mes === 12 && dia >= 30) ||
-        (mes === 1 && dia <= 3))
+        (mes === 1 && dia <= 2))
       return "ano-nuevo";
+
+    if (mes === 12 && dia <= 25)
+      return "navidad";
 
     if (mes === 2 && dia >= 7 && dia <= 14)
       return "san-valentin";
@@ -93,12 +96,13 @@
     if (mes === 5 && dia >= 18 && dia <= 21)
       return "glorias-navales";
 
-    if (mes === 6 && dia >= 20 && dia <= 21)
+    if (mes === 6 && dia >= 20 && dia <= 24)
       return "pueblos-indigenas";
 
-    if (mes === 8 &&
-        dia >= segundoDomingoAgosto(anio) - 6 &&
-        dia <= segundoDomingoAgosto(anio))
+    const diaNinez = segundoDomingoAgosto(anio);
+
+    if (mes === 8 && dia >= diaNinez-6 &&
+        dia <= diaNinez)
       return "dia-ninez";
 
     if (mes === 9 && dia >= 1 && dia <= 19)
@@ -107,11 +111,167 @@
     if (mes === 10 && dia >= 1)
       return "halloween";
 
-    if (mes === 12 && dia <= 25)
-      return "navidad";
-
     return null;
+  }
+    const archivos = {
+    "ano-nuevo": [
+      "bola-disco", "botella", "calendario",
+      "cartel", "confeti", "copas",
+      "fuegos-artificiales", "globos",
+      "gorro", "guirnalda", "regalos",
+      "reloj-arena", "reloj", "vela"
+    ],
+
+    "san-valentin": [
+      "bebida", "calendario", "carta",
+      "chocolates", "corazones", "foto",
+      "globos", "guirnalda", "lampara",
+      "pastel", "peluche", "regalo",
+      "rosas", "vela"
+    ],
+
+    "pascua": [
+      "calendario", "cartel", "cesta",
+      "chocolates", "conejo", "corona",
+      "flores", "gato", "globos",
+      "huevo", "peluche", "pintura",
+      "pollito", "regalo", "velas"
+    ],
+
+    "glorias-navales": [
+      "ancla", "arturo-prat", "bandera",
+      "barco", "binoculares", "calendario",
+      "canon", "carta", "corona",
+      "faro", "farol", "flores",
+      "gorra", "marinera", "timon"
+    ],
+
+    "pueblos-indigenas": [
+      "ceramica", "chakana", "copihue",
+      "cosecha", "fauna", "fogon",
+      "kultrun", "llama", "machi",
+      "mate", "moai", "tejido",
+      "territorio", "totora", "wiphala"
+    ],
+
+    "dia-ninez": [
+      "bloques", "caballito", "cuentos",
+      "deporte", "dibujo", "dulces",
+      "globos", "guirnalda", "juegos",
+      "lumi", "peluche", "popcorn",
+      "regalo", "videojuego", "volantin"
+    ],
+
+    "fiestas-patrias": [
+      "anticucho", "bandera", "copihue",
+      "empanadas", "escarapela", "espuela",
+      "fonda", "guitarra", "huaso",
+      "lumi", "mote", "terremoto",
+      "tonel", "volantin"
+    ],
+
+    "halloween": [
+      "calabaza", "caldero",
+      "casa-embrujada", "cesta-dulces",
+      "cupcake", "dulces", "escoba",
+      "fantasma", "farol", "gato",
+      "lapida", "lumi", "murcielago",
+      "telarana", "velas"
+    ],
+
+    "navidad": [
+      "acebo", "arbol", "bola-nieve",
+      "calcetines", "corona", "esferas",
+      "estrella", "farol", "flor",
+      "guirnalda", "muneco-nieve",
+      "regalos", "velas"
+    ]
+  };
+
+  function rutaPegatina(evento, nombre) {
+    const sinPrefijo =
+      evento === "navidad" ||
+      evento === "ano-nuevo";
+
+    const archivo = sinPrefijo
+      ? nombre + ".png"
+      : evento + "-" + nombre + ".png";
+
+    return new URL(
+      evento + "/" + archivo,
+      BASE
+    ).href;
+  }  const distribucion = {
+    portada: [
+      [2, 3, 18],
+      [79, 3, 18],
+      [2, 72, 20],
+      [78, 72, 20]
+    ],
+
+    dormitorio: [
+      [3, 5, 15],
+      [80, 5, 16],
+      [78, 72, 18]
+    ],
+
+    bano: [
+      [3, 5, 12],
+      [83, 5, 12]
+    ],
+
+    cocina: [
+      [2, 5, 14],
+      [82, 5, 14],
+      [78, 73, 18]
+    ],
+
+    patio: [
+      [3, 5, 18],
+      [78, 5, 18],
+      [2, 72, 20],
+      [78, 72, 20]
+    ],
+
+    lavanderia: [
+      [3, 5, 13],
+      [82, 5, 13]
+    ],
+
+    musica: [
+      [3, 5, 16],
+      [80, 5, 16],
+      [78, 72, 18]
+    ],
+
+    escritorio: [
+      [3, 5, 13],
+      [82, 5, 13],
+      [80, 73, 15]
+    ]
+  };
+
+  function habitacionActual() {
+    const partes = location.pathname
+      .split("/")
+      .filter(Boolean);
+
+    return Object.keys(distribucion)
+      .find(nombre => partes.includes(nombre))
+      || "portada";
+  }
+
+  function buscarEscena(habitacion) {
+    if (habitacion === "portada") {
+      return document.querySelector(
+        ".portada-escena"
+      );
     }
+
+    return document.querySelector(
+      "[data-escena-decorable]"
+    );
+  }
     function crearCapa(escena) {
     let capa = escena.querySelector(
       ".decoracion-magica"
@@ -130,33 +290,30 @@
     Object.assign(capa.style, {
       position: "absolute",
       inset: "0",
-      pointerEvents: "none",
       overflow: "hidden",
+      pointerEvents: "none",
       zIndex: "3"
     });
 
     escena.appendChild(capa);
 
     return capa;
-    }
-    function colocarPegatina(
-    capa, fiesta, archivo, x, y, ancho
+  }
+
+  function colocarPegatina(
+    capa, evento, nombre, posicion
   ) {
     const imagen = document.createElement("img");
 
-    imagen.src = new URL(
-      fiesta + "/" + archivo + ".png",
-      BASE
-    ).href;
-
+    imagen.src = rutaPegatina(evento, nombre);
     imagen.alt = "";
     imagen.draggable = false;
 
     Object.assign(imagen.style, {
       position: "absolute",
-      left: x + "%",
-      top: y + "%",
-      width: ancho + "%",
+      left: posicion[0] + "%",
+      top: posicion[1] + "%",
+      width: posicion[2] + "%",
       height: "auto",
       objectFit: "contain",
       pointerEvents: "none",
@@ -164,173 +321,59 @@
     });
 
     imagen.addEventListener("error", () => {
+      console.warn(
+        "Decoración no encontrada:",
+        imagen.src
+      );
+
       imagen.remove();
     });
 
     capa.appendChild(imagen);
-    }
-    const distribucion = {
-    portada: [
-      [2, 3, 18],
-      [79, 3, 18],
-      [2, 72, 20],
-      [78, 72, 20]
-    ],
-
-    dormitorio: [
-      [3, 5, 16],
-      [80, 5, 16],
-      [78, 72, 18]
-    ],
-
-    bano: [
-      [3, 5, 13],
-      [82, 5, 13]
-    ],
-
-    cocina: [
-      [2, 5, 15],
-      [82, 5, 15],
-      [78, 73, 18]
-    ],
-
-    patio: [
-      [3, 5, 18],
-      [78, 5, 18],
-      [2, 72, 20],
-      [78, 72, 20]
-    ],
-
-    lavanderia: [
-      [3, 5, 14],
-      [82, 5, 14]
-    ],
-
-    musica: [
-      [3, 5, 18],
-      [78, 5, 18],
-      [78, 72, 20]
-    ],
-
-    escritorio: [
-      [3, 5, 14],
-      [82, 5, 14]
-    ]
-  };
-    const pegatinas = {
-    "dia-ninez": [
-      "dia-ninez-globos",
-      "dia-ninez-guirnalda",
-      "dia-ninez-peluche",
-      "dia-ninez-regalo",
-      "dia-ninez-bloques",
-      "dia-ninez-dulces",
-      "dia-ninez-caballito",
-      "dia-ninez-videojuego"
-    ],
-
-    "fiestas-patrias": [
-      "fiestas-patrias-bandera",
-      "fiestas-patrias-volantin",
-      "fiestas-patrias-copihue",
-      "fiestas-patrias-empanadas",
-      "fiestas-patrias-guitarra",
-      "fiestas-patrias-panuelo",
-      "fiestas-patrias-fonda",
-      "fiestas-patrias-escarapela"
-    ],
-
-    "halloween": [
-      "halloween-murcielago",
-      "halloween-telarana",
-      "halloween-calabaza",
-      "halloween-fantasma",
-      "halloween-gato",
-      "halloween-caldero",
-      "halloween-velas",
-      "halloween-dulces",
-      "halloween-farol",
-      "halloween-escoba"
-    ]
-  };
-    const pegatinas = {
-    "ano-nuevo": [],
-    "san-valentin": [],
-    "pascua": [],
-    "glorias-navales": [],
-    "pueblos-indigenas": [],
-
-    "dia-ninez": [
-      "dia-ninez-globos",
-      "dia-ninez-regalo",
-      "dia-ninez-peluche",
-      "dia-ninez-guirnalda"
-    ],
-
-    "fiestas-patrias": [
-      "fiestas-patrias-bandera",
-      "fiestas-patrias-volantin",
-      "fiestas-patrias-copihue",
-      "fiestas-patrias-guitarra"
-    ],
-
-    "halloween": [
-      "halloween-murcielago",
-      "halloween-telarana",
-      "halloween-calabaza",
-      "halloween-fantasma",
-      "halloween-gato",
-      "halloween-velas",
-      "halloween-farol",
-      "halloween-caldero",
-      "halloween-dulces",
-      "halloween-escoba",
-      "halloween-cupcake",
-      "halloween-casa-embrujada",
-      "halloween-lapida",
-      "halloween-cesta-dulces",
-      "halloween-lumi"
-    ],
-
-    "navidad": []
-  };
-    function habitacionActual() {
-    const ruta = window.location.pathname;
-    const partes = ruta.split("/").filter(Boolean);
-
-    const habitaciones = [
-      "dormitorio",
-      "bano",
-      "cocina",
-      "patio",
-      "lavanderia",
-      "musica",
-      "escritorio"
-    ];
-
-    return habitaciones.find(
-      nombre => partes.includes(nombre)
-    ) || "portada";
   }
+    function actualizarDecoraciones() {
+    const evento = celebracionActual();
+    const habitacion = habitacionActual();
+    const escena = buscarEscena(habitacion);
 
-  function buscarEscena(habitacion) {
-    if (habitacion === "portada") {
-      return document.querySelector(
-        ".portada-escena"
+    if (!escena) return;
+
+    const capa = crearCapa(escena);
+    const estado = evento || "normal";
+
+    if (capa.dataset.evento === estado) return;
+
+    capa.replaceChildren();
+    capa.dataset.evento = estado;
+
+    if (!evento) return;
+
+    const lista = archivos[evento] || [];
+    const posiciones = distribucion[habitacion] || [];
+
+    if (!lista.length) return;
+
+    const habitaciones = Object.keys(distribucion);
+    const inicio = habitaciones.indexOf(habitacion) * 3;
+
+    posiciones.forEach((posicion, indice) => {
+      const nombre = lista[
+        (inicio + indice) % lista.length
+      ];
+
+      colocarPegatina(
+        capa,
+        evento,
+        nombre,
+        posicion
       );
-    }
-
-    return document.querySelector(
-      "[data-escena-decorable]"
-    );
+    });
   }
-    function iniciarDecoraciones() {
+
+  function iniciarDecoraciones() {
     actualizarDecoraciones();
 
-    setInterval(
-      actualizarDecoraciones,
-      60000
-    );
+    setInterval(actualizarDecoraciones, 60000);
 
     document.addEventListener(
       "visibilitychange",
