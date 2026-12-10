@@ -6,7 +6,7 @@
 "use strict";
 
 const BUZON_URL = new URL(
-  "buzon/index.html",
+  "buzon-v2/index.html",
   self.location.href
 ).href;
 
