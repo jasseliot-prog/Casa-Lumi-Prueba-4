@@ -1,5 +1,7 @@
 /* CASA-LUMI · SERVICE WORKER */
 
+importScripts("./firebase-messaging-sw.js");
+
 self.addEventListener('install', () => {
   self.skipWaiting();
 });
