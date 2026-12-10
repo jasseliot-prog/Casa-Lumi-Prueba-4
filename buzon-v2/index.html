@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160b25">
+<title>Buzón Mágico | Casa-Lumi</title>
+
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+<main>
+
+<a href="../index.html" class="volver">
+ ← Volver a Casa-Lumi
+</a>
+
+<header class="cabecera">
+ <div class="corazon">💌</div>
+ <h1>☾ Buzón Mágico ✦</h1>
+ <p>Un espacio para expresar lo que sentimos.</p>
+ <p id="aviso" aria-live="polite"></p>
+</header>
+
+<section id="acceso" class="panel">
+ <h2>🔐 Entrada privada</h2>
+
+ <form id="login">
+
+  <input id="correo" type="email"
+   placeholder="Correo electrónico"
+   autocomplete="username" required>
+
+  <input id="clave" type="password"
+   placeholder="Contraseña"
+   autocomplete="current-password" required>
+
+  <button type="submit">
+   Entrar al buzón
+  </button>
+
+ </form>
+</section>
+
+<div id="privado" hidden>
+
+<section class="panel">
+ <p id="usuario"></p>
+
+ <button id="salir" type="button">
+  Cerrar sesión
+ </button>
+</section>
+
+<section class="panel">
+
+ <h2>💌 Escribir una carta</h2>
+
+ <form id="nueva-carta">
+
+  <label for="destinatario">Destinatario</label>
+
+  <select id="destinatario" required>
+   <option value="">¿Para quién es?</option>
+   <option value="Cony">Cony</option>
+   <option value="Yarin">Yarin</option>
+  </select>
+
+  <label for="importancia">Importancia</label>
+
+  <select id="importancia">
+   <option value="normal">
+    🟢 Cuando puedas
+   </option>
+   <option value="media">
+    🟡 Ando mal
+   </option>
+   <option value="urgente">
+    🔴 Muy urgente
+   </option>
+  </select>
+
+  <input id="titulo"
+   maxlength="100"
+   placeholder="Título de la carta"
+   required>
+
+  <div class="personalizacion">
+
+   <label for="fuente">Tipo de letra</label>
+
+   <select id="fuente">
+    <option value="Georgia">Clásica</option>
+    <option value="Arial">Moderna</option>
+    <option value="cursive">Manuscrita</option>
+    <option value="Verdana">Suave</option>
+    <option value="monospace">Máquina de escribir</option>
+   </select>
+
+   <label for="color">Color de letra</label>
+
+   <select id="color">
+    <option value="#f9eaff">Blanco lunar</option>
+    <option value="#d9a7ff">Violeta</option>
+    <option value="#ffb5d0">Rosado</option>
+    <option value="#a8d8ff">Celeste</option>
+    <option value="#b7e7b0">Verde pastel</option>
+    <option value="#ffe0a3">Dorado</option>
+   </select>
+
+  </div>
+
+  <textarea id="mensaje"
+   maxlength="5000"
+   placeholder="Escribe lo que sientes..."
+   required></textarea>
+
+  <div id="pegatinas"></div>
+
+  <div class="acciones">
+
+   <button id="guardar-borrador" type="button">
+    📝 Guardar borrador
+   </button>
+
+   <button type="submit">
+    💌 Enviar carta
+   </button>
+
+  </div>
+
+ </form>
+
+ <p class="nota">
+  Si necesitas ayuda inmediata, contacta
+  directamente a una persona de confianza.
+  En una emergencia llama al 131.
+  No esperes una respuesta del buzón.
+ </p>
+
+</section>
+
+<section class="panel">
+
+ <h2>📝 Mis borradores</h2>
+
+ <div id="borradores"></div>
+
+</section>
+
+<section class="panel">
+
+ <h2>📬 Nuestras cartas</h2>
+
+ <p id="contador" aria-live="polite"></p>
+
+ <div class="acciones">
+
+  <button id="ver-pendientes" type="button">
+   Pendientes
+  </button>
+
+  <button id="ver-recibidas" type="button">
+   Recibidas
+  </button>
+
+  <button id="ver-enviadas" type="button">
+   Enviadas
+  </button>
+
+  <button id="ver-archivo" type="button">
+   Respondidas
+  </button>
+
+  <button id="ver-todas" type="button">
+   Historial
+  </button>
+
+ </div>
+
+ <div id="cartas"></div>
+
+</section>
+
+<section class="panel">
+
+ <h2>🔔 Mis notificaciones</h2>
+
+ <label for="preferencia-avisos">
+  ¿Qué avisos quieres recibir?
+ </label>
+
+ <select id="preferencia-avisos">
+
+  <option value="todas">
+   Todas las cartas
+  </option>
+
+  <option value="importantes">
+   Importantes y urgentes
+  </option>
+
+  <option value="urgentes">
+   Solo muy urgentes
+  </option>
+
+  <option value="ninguna">
+   Ninguna
+  </option>
+
+ </select>
+
+ <button id="activar-notificaciones" type="button">
+  🔔 Activar avisos
+ </button>
+
+ <button id="guardar-preferencias" type="button">
+  💾 Guardar preferencias
+ </button>
+
+ <p id="estado-notificaciones"
+  class="nota" aria-live="polite"></p>
+
+ <p class="nota">
+  Las notificaciones no mostrarán
+  el contenido privado de las cartas.
+ </p>
+
+</section>
+
+</div>
+
+<p id="estado" role="status">
+ Conectando...
+</p>
+
+<footer>
+ <p>☾ Casa-Lumi · Buzón Mágico 2.0</p>
+ <p>Un espacio para comunicarnos mejor. 💜</p>
+</footer>
+
+</main>
+
+<script type="module" src="cartas.js"></script>
+<script type="module" src="borradores.js"></script>
+<script type="module" src="notificaciones.js"></script>
+<script type="module" src="pegatinas.js"></script>
+
+</body>
+</html>
