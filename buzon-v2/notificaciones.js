@@ -363,7 +363,7 @@ async function activarNotificaciones(){
 
   const rutaSW=new URL(
 
-   "firebase-messaging-sw.js",
+   "sw.js",
 
    raiz
 
