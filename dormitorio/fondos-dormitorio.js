@@ -162,19 +162,32 @@
     return null;
   }
 
-  function obtenerHorario(fecha = new Date()) {
-    const hora = fecha.getHours();
+  
+function obtenerHorario(fecha = new Date()) {
+  const mes = fecha.getMonth() + 1;
+  const horaActual =
+    fecha.getHours() * 60 + fecha.getMinutes();
 
-    if (hora >= 7 && hora < 18) {
-      return "dia";
-    }
+  // Horarios aproximados para Antofagasta
+  const verano = mes >= 9 || mes <= 3;
 
-    if (hora >= 18 && hora < 21) {
-      return "tarde";
-    }
+  const inicioDia = verano ? 405 : 420;
+  const inicioTarde = 720;
+  const inicioNoche = verano ? 1230 : 1095;
 
-    return "noche";
+  if (horaActual >= inicioDia &&
+      horaActual < inicioTarde) {
+    return "dia";
   }
+
+  if (horaActual >= inicioTarde &&
+      horaActual < inicioNoche) {
+    return "tarde";
+  }
+
+  return "noche";
+}
+  
 
   function ruta(nombre) {
     return new URL(nombre, CARPETA).href;
