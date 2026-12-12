@@ -5,757 +5,295 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#160b25">
 <title>Sala de estar lunar | Casa-Lumi</title>
-
 <style>
-:root{
- --fondo:#100719;
- --violeta:#b96aff;
- --texto:#f9eaff;
- --borde:#ad66e3;
-}
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-
-html{scroll-behavior:smooth}
-
-body{
- margin:0;
- min-height:100vh;
- color:var(--texto);
- font-family:Georgia,serif;
- background:
- radial-gradient(ellipse at top,#54236e,transparent 65%),
- var(--fondo);
-}
-
-main{
- max-width:950px;
- margin:auto;
- padding:16px 14px 40px;
-}
-
-h1,h2,h3{
- color:#ebc6ff;
- text-align:center;
-}
-
-h1{
- font-size:clamp(28px,6vw,42px);
- text-shadow:0 0 18px #b66aff;
-}
-
-p{line-height:1.6}
-
-.estrellas{
- text-align:center;
- color:#d7a2ff;
- letter-spacing:8px;
- padding:12px;
-}
-
-.panel{
- background:linear-gradient(145deg,#2d163e,#1b0c29);
- border:2px solid var(--borde);
- border-radius:24px;
- padding:16px;
- margin:16px 0;
- box-shadow:0 0 20px #a855f744;
-}
-
-.escena{
- position:relative;
- aspect-ratio:16/9;
- overflow:hidden;
- border:2px solid #bc7bff;
- border-radius:18px;
- background:#241032;
- display:grid;
- place-items:center;
-}
-
-.escena img{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- object-fit:contain;
-}
-
-#fondo{z-index:1}
-#lumi{z-index:2}
-
-#aviso{
- padding:15px;
- text-align:center;
-}
-
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-
-.estado{
- padding:12px;
- text-align:center;
- color:#e5c2ff;
-}
-
-.boton,button{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- padding:13px;
- border:1px solid #bb8cde;
- border-radius:16px;
- background:linear-gradient(135deg,#542477,#321344);
- color:#f9eaff;
- text-decoration:none;
- font:inherit;
- cursor:pointer;
-}
-
-.boton:hover,button:hover{
- background:#78469b;
- box-shadow:0 0 12px #b96aff77;
-}
-.boton-lunar{
- display:block;
- padding:22px;
- text-align:center;
- text-decoration:none;
- color:#f9eaff;
- border:2px solid #d4a0ff;
- border-radius:20px;
- background:linear-gradient(145deg,#643680,#301343);
- box-shadow:0 0 18px #b96aff55;
-}
-
-.boton-lunar strong{
- display:block;
- font-size:23px;
- margin-bottom:8px;
-}
-
-.boton-lunar small{
- color:#e2c3f5;
-}
-
-.actividad{
- min-height:55px;
- width:100%;
-}
-
-.actividad.activa{
- background:#80509c;
- box-shadow:0 0 15px #b96aff88;
-}
-
-.diario{
- text-align:center;
- padding:16px;
- border:1px solid #a765d9;
- border-radius:18px;
- background:#4c286477;
-}
-
-.navegacion{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:10px;
- margin:20px 0;
-}
-
-.pie{
- text-align:center;
- font-size:12px;
- color:#d4bde1;
- padding:15px;
-}
-
-@media(max-width:700px){
- main{padding:12px}
- .panel{padding:12px}
- .actividad{font-size:12px}
-}
+:root{--fondo:#100719;--violeta:#b96aff;--texto:#f9eaff;--borde:#ad66e3}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--texto);font-family:Georgia,serif;background:radial-gradient(ellipse at top,#54236e,transparent 65%),var(--fondo)}
+main{max-width:950px;margin:auto;padding:16px 14px 40px}
+h1,h2,h3{color:#ebc6ff;text-align:center}h1{font-size:clamp(28px,6vw,42px);text-shadow:0 0 18px #b66aff}p{line-height:1.6}
+.estrellas{text-align:center;color:#d7a2ff;letter-spacing:8px;padding:12px}
+.panel{background:linear-gradient(145deg,#2d163e,#1b0c29);border:2px solid var(--borde);border-radius:24px;padding:16px;margin:16px 0;box-shadow:0 0 20px #a855f744}
+.escena{position:relative;aspect-ratio:16/9;overflow:hidden;border:2px solid #bc7bff;border-radius:18px;background:#241032;display:grid;place-items:center}
+.escena img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#fondo{z-index:1}#lumi{z-index:2}#aviso{padding:15px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.estado{padding:12px;text-align:center;color:#e5c2ff}
+.boton,button{display:inline-flex;align-items:center;justify-content:center;padding:13px;border:1px solid #bb8cde;border-radius:16px;background:linear-gradient(135deg,#542477,#321344);color:#f9eaff;text-decoration:none;font:inherit;cursor:pointer}
+.boton:hover,button:hover{background:#78469b;box-shadow:0 0 12px #b96aff77}
+.boton-lunar{display:block;padding:22px;text-align:center;text-decoration:none;color:#f9eaff;border:2px solid #d4a0ff;border-radius:20px;background:linear-gradient(145deg,#643680,#301343);box-shadow:0 0 18px #b96aff55}
+.boton-lunar strong{display:block;font-size:23px;margin-bottom:8px}.boton-lunar small{color:#e2c3f5}
+.actividad{min-height:55px;width:100%}.actividad.activa{background:#80509c;box-shadow:0 0 15px #b96aff88}
+.diario{text-align:center;padding:16px;border:1px solid #a765d9;border-radius:18px;background:#4c286477}
+.navegacion{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0}
+.pie{text-align:center;font-size:12px;color:#d4bde1;padding:15px}
+@media(max-width:700px){main{padding:12px}.panel{padding:12px}.actividad{font-size:12px}}
 </style>
 </head>
-
 <body>
 <main>
-
-<a class="boton" href="../index.html">
- 🏠 Volver a casa
-</a>
-
+<a class="boton" href="../index.html">🏠 Volver a casa</a>
 <div class="estrellas">✦ ⋆ ☾ ⋆ ✦</div>
-
 <h1>🌙 Sala de estar lunar</h1>
-
-<p style="text-align:center">
- Un rincón de tranquilidad, magia y autocuidado.
-</p>
-
+<p style="text-align:center">Un rincón de tranquilidad, magia y autocuidado.</p>
 <section class="panel">
-
 <h2>☾ Mi refugio lunar ☽</h2>
-
 <div class="escena">
-
- <div id="aviso">
-  Cargando sala mágica…
- </div>
-
- <img id="fondo" alt="Sala de estar lunar" hidden>
-
- <img id="lumi" alt="Lumi en su sala lunar" hidden>
-
+<div id="aviso">Cargando sala mágica…</div>
+<img id="fondo" alt="Sala de estar lunar" hidden>
+<img id="lumi" alt="Lumi en su sala lunar" hidden>
 </div>
-
-<p id="estadoLumi" class="estado">
- Habitación tranquila
-</p>
-
+<p id="estadoLumi" class="estado">Habitación tranquila</p>
 <div class="grid">
-
- <div class="estado">
-  🌤️ Ambiente
-  <p id="ambiente">Automático</p>
- </div>
-
- <div class="estado">
-  👗 Vestuario
-  <p id="vestuario">Automático</p>
- </div>
-
+<div class="estado">🌤️ Ambiente<p id="ambiente">Automático</p></div>
+<div class="estado">👗 Vestuario<p id="vestuario">Automático</p></div>
 </div>
-
 </section>
-
 <section class="panel">
-
 <div class="estrellas">✦ 🌘 ✦</div>
-
-<a class="boton-lunar" href="../ciclo-lunar/index.html">
-
- <strong>🌙 Mi ciclo lunar</strong>
-
- <small>
-  Calendario y registro personal
- </small>
-
-</a>
-
-</section> 
- <section class="panel">
-
-<h2>✧ Mis actividades lunares ✧</h2>
-
-<div class="grid">
-
- <button class="actividad" data-id="descansar">
-  🌙 Descansar en el sillón
- </button>
-
- <button class="actividad" data-id="leer">
-  📖 Leer un libro
- </button>
-
- <button class="actividad" data-id="infusion">
-  🍵 Tomar una infusión
- </button>
-
- <button class="actividad" data-id="manta">
-  🧸 Acurrucarse con una manta
- </button>
-
- <button class="actividad" data-id="musica">
-  🎧 Escuchar música
- </button>
-
- <button class="actividad" data-id="escribir">
-  ✍️ Escribir en su diario
- </button>
-
- <button class="actividad" data-id="autocuidado">
-  💜 Momento de autocuidado
- </button>
-
- <button class="actividad" data-id="calendario">
-  🌘 Consultar su calendario
- </button>
-
-</div>
-
-<p class="estado">
- Lumi podrá elegir sus propias actividades.
-</p>
-
+<a class="boton-lunar" href="../ciclo-lunar/index.html"><strong>🌙 Mi ciclo lunar</strong><small>Calendario y registro personal</small></a>
 </section>
-
-<section class="panel" id="diario-panel">
-
-<h2>💌 Mi pequeño diario lunar</h2>
-
-<div class="diario">
-
- <p id="mensaje-lumi">
-  Mi refugio lunar es un lugar para descansar,
-  disfrutar y dedicarme un poquito de tiempo. 💜
- </p>
-
- <div class="estrellas">✧ 🌙 ✧</div>
-
-</div>
-
-</section>
-
 <section class="panel">
-
-<h2>☾ Mi estado actual ☽</h2>
-
-<div class="estado">
- 💜 Emoción
- <p id="emocion">Tranquila</p>
+<h2>✧ Mis actividades lunares ✧</h2>
+<div class="grid">
+<button class="actividad" data-id="descansar">🌙 Descansar en el sillón</button>
+<button class="actividad" data-id="leer">📖 Leer un libro</button>
+<button class="actividad" data-id="infusion">🍵 Tomar una infusión</button>
+<button class="actividad" data-id="manta">🧸 Acurrucarse con una manta</button>
+<button class="actividad" data-id="musica">🎧 Escuchar música</button>
+<button class="actividad" data-id="escribir">✍️ Escribir en su diario</button>
+<button class="actividad" data-id="autocuidado">💜 Momento de autocuidado</button>
+<button class="actividad" data-id="calendario">🌘 Consultar su calendario</button>
 </div>
-
-<div class="estado">
- ✨ Actividad
- <p id="actividad">Habitación vacía</p>
-</div>
-
-<div class="estado">
- 🕒 Hora
- <p id="hora">--:--</p>
- <p id="fecha"></p>
-</div>
-
+<p class="estado">Lumi podrá elegir sus propias actividades.</p>
 </section>
-
+<section class="panel" id="diario-panel">
+<h2>💌 Mi pequeño diario lunar</h2>
+<div class="diario"><p id="mensaje-lumi">Mi refugio lunar es un lugar para descansar, disfrutar y dedicarme un poquito de tiempo. 💜</p><div class="estrellas">✧ 🌙 ✧</div></div>
+</section>
+<section class="panel">
+<h2>☾ Mi estado actual ☽</h2>
+<div class="estado">💜 Emoción<p id="emocion">Tranquila</p></div>
+<div class="estado">✨ Actividad<p id="actividad">Habitación vacía</p></div>
+<div class="estado">🕒 Hora<p id="hora">--:--</p><p id="fecha"></p></div>
+</section>
 <nav class="navegacion">
-
- <a class="boton" href="../index.html">
-  🏠 Volver a casa
- </a>
-
- <button id="encontrar" type="button">
-  📍 Encontrar a Lumi
- </button>
-
- <button id="ver-diario" type="button">
-  📖 Mi diario
- </button>
-
+<a class="boton" href="../index.html">🏠 Volver a casa</a>
+<button id="encontrar" type="button">📍 Encontrar a Lumi</button>
+<button id="ver-diario" type="button">📖 Mi diario</button>
 </nav>
-
-<footer class="pie">
- ☾ Casa-Lumi · Mi refugio bajo las estrellas 💜
-</footer>
-
+<footer class="pie">☾ Casa-Lumi · Mi refugio bajo las estrellas 💜</footer>
 </main>
 <script>
 "use strict";
-
-const $ = id => document.getElementById(id);
-
-const actividades = {
- descansar: {
-  nombre: "Descansar en el sillón",
-  mensaje: "Disfrutando de un momento de tranquilidad."
- },
- leer: {
-  nombre: "Leer un libro",
-  mensaje: "Un libro y un rincón mágico. 💜"
- },
- infusion: {
-  nombre: "Tomar una infusión",
-  mensaje: "Disfrutando de una bebida calentita."
- },
- manta: {
-  nombre: "Acurrucarse con una manta",
-  mensaje: "Qué agradable estar cómoda y abrigada."
- },
- musica: {
-  nombre: "Escuchar música",
-  mensaje: "Disfrutando de mis melodías favoritas."
- },
- escribir: {
-  nombre: "Escribir en su diario",
-  mensaje: "Guardando mis pensamientos del día."
- },
- autocuidado: {
-  nombre: "Momento de autocuidado",
-  mensaje: "Dedicarme tiempo también es importante."
- },
- calendario: {
-  nombre: "Consultar su calendario",
-  mensaje: "Organizando mis días bajo la luna."
- }
+const $=id=>document.getElementById(id);
+const actividades={
+ descansar:{nombre:"Descansar en el sillón",mensaje:"Disfrutando de un momento de tranquilidad."},
+ leer:{nombre:"Leer un libro",mensaje:"Un libro y un rincón mágico. 💜"},
+ infusion:{nombre:"Tomar una infusión",mensaje:"Disfrutando de una bebida calentita."},
+ manta:{nombre:"Acurrucarse con una manta",mensaje:"Qué agradable estar cómoda y abrigada."},
+ musica:{nombre:"Escuchar música",mensaje:"Disfrutando de mis melodías favoritas."},
+ escribir:{nombre:"Escribir en su diario",mensaje:"Guardando mis pensamientos del día."},
+ autocuidado:{nombre:"Momento de autocuidado",mensaje:"Dedicarme tiempo también es importante."},
+ calendario:{nombre:"Consultar su calendario",mensaje:"Organizando mis días bajo la luna."}
 };
+let actividadActual="";
+let fondoAnterior="";
+let solicitudFondo=0;
 
-let actividadActual = "";
-let fondoAnterior = "";
-
+/* HORARIOS DE VERANO E INVIERNO PARA LOS FONDOS (hora local de Chile).
+   Verano: septiembre-marzo; invierno: abril-agosto.
+   No cambia la hora del teléfono ni su zona horaria. */
 function obtenerAmbiente(){
+ const fecha=new Date();
+ const mes=fecha.getMonth()+1;
+ const minutos=fecha.getHours()*60+fecha.getMinutes();
+ const verano=mes>=9||mes<=3;
+ const inicioDia=verano?6*60+45:7*60;
+ const inicioNoche=verano?20*60+30:18*60+15;
+ if(minutos<inicioDia||minutos>=inicioNoche)return "noche";
+ return minutos<12*60?"dia":"tarde";
+}
 
- const hora = new Date().getHours();
-
- if(hora >= 6 && hora < 12){
-  return "dia";
- }
-
- if(hora >= 12 && hora < 20){
-  return "tarde";
- }
-
- return "noche";
+/* CALENDARIO ANUAL: las celebraciones se repiten automáticamente. */
+const celebraciones=[
+ {nombre:"Año Nuevo",archivo:"ano-nuevo",desde:[12,26],hasta:[1,1]},
+ {nombre:"San Valentín",archivo:"san-valentin",desde:[2,14],hasta:[2,14]},
+ {nombre:"Glorias Navales",archivo:"glorias-navales",desde:[5,21],hasta:[5,21]},
+ {nombre:"San Pedro",archivo:"san-pedro",desde:[6,29],hasta:[6,29]},
+ {nombre:"La Tirana",archivo:"la-tirana",desde:[7,16],hasta:[7,16]},
+ {nombre:"Natalicio de O'Higgins",archivo:"ohiggins",desde:[8,20],hasta:[8,20]},
+ {nombre:"Ayquina",archivo:"ayquina",desde:[9,8],hasta:[9,8]},
+ {nombre:"Fiestas Patrias",archivo:"fiestas-patrias",desde:[9,18],hasta:[9,19]},
+ {nombre:"Halloween",archivo:"halloween",desde:[10,31],hasta:[10,31]},
+ {nombre:"Todos los Santos",archivo:"todos-los-santos",desde:[11,1],hasta:[11,1]},
+ {nombre:"Inmaculada Concepción",archivo:"inmaculada",desde:[12,8],hasta:[12,8]},
+ {nombre:"Navidad",archivo:"navidad",desde:[12,1],hasta:[12,25]}
+];
+function obtenerCelebracion(fecha=new Date()){
+ const hoy=(fecha.getMonth()+1)*100+fecha.getDate();
+ return celebraciones.find(evento=>{
+  const inicio=evento.desde[0]*100+evento.desde[1];
+  const fin=evento.hasta[0]*100+evento.hasta[1];
+  return inicio<=fin?(hoy>=inicio&&hoy<=fin):(hoy>=inicio||hoy<=fin);
+ })||null;
+}
+function rutaFondo(tipo,ambiente){
+ return `../assets/sala/sala-${tipo}-${ambiente}.png`;
+}
+function existeImagen(ruta){
+ return new Promise(resolve=>{
+  const imagen=new Image();
+  imagen.onload=()=>resolve(true);
+  imagen.onerror=()=>resolve(false);
+  imagen.src=ruta;
+ });
 }
 
 function obtenerVestuario(){
-
  try{
-
-  const estado = JSON.parse(
-   localStorage.getItem("casaLumi4.autonomia") || "{}"
-  );
-
-  return {
-   traje: estado.vestuario || "primavera",
-   nombre: estado.nombreVestuario || "Primavera"
-  };
-
+  const estado=JSON.parse(localStorage.getItem("casaLumi4.autonomia")||"{}");
+  return {traje:estado.vestuario||"primavera",nombre:estado.nombreVestuario||"Primavera"};
  }catch{
-
-  return {
-   traje: "primavera",
-   nombre: "Primavera"
-  };
-
+  return {traje:"primavera",nombre:"Primavera"};
  }
-
 }
 
-function actualizarFondo(){
-
- const ambiente = obtenerAmbiente();
-
- $("ambiente").textContent = {
-  dia: "Día",
-  tarde: "Tarde",
-  noche: "Noche"
- }[ambiente];
-
- const ruta =
-  "../assets/sala/sala-vacia-" +
-  ambiente + ".png";
-
- if(fondoAnterior === ruta)return;
-
- fondoAnterior = ruta;
-
- $("fondo").onload = () => {
-  $("fondo").hidden = false;
-  $("aviso").hidden = true;
+async function actualizarFondo(){
+ const ambiente=obtenerAmbiente();
+ const celebracion=obtenerCelebracion();
+ const fondo=$("fondo");
+ const solicitud=++solicitudFondo;
+ $("ambiente").textContent={dia:"Día",tarde:"Tarde",noche:"Noche"}[ambiente];
+ let ruta=rutaFondo("vacia",ambiente);
+ if(celebracion){
+  const especial=rutaFondo(celebracion.archivo,ambiente);
+  if(await existeImagen(especial))ruta=especial;
+ }
+ if(solicitud!==solicitudFondo)return;
+ if(fondoAnterior===ruta&&fondo.complete&&fondo.naturalWidth>0)return;
+ fondoAnterior=ruta;
+ fondo.onload=()=>{
+  fondo.hidden=false;
+  $("aviso").hidden=true;
  };
-
- $("fondo").onerror = () => {
-  $("fondo").hidden = true;
-  $("aviso").hidden = false;
-  $("aviso").textContent =
-   "Fondo pendiente de conectar.";
+ fondo.onerror=()=>{
+  fondo.hidden=true;
+  $("aviso").hidden=false;
+  $("aviso").textContent="Fondo pendiente de conectar.";
  };
-
- $("fondo").src = ruta;
-
+ fondo.alt=celebracion?`Sala de estar lunar · ${celebracion.nombre} · ${ambiente}`:`Sala de estar lunar · ${ambiente}`;
+ fondo.src=ruta;
 }
 
 function mostrarActividad(id){
-
- const datos = actividades[id];
-
+ const datos=actividades[id];
  if(!datos)return;
-
- actividadActual = id;
-
- $("actividad").textContent = datos.nombre;
-
- $("estadoLumi").textContent =
-  "Lumi: " + datos.nombre;
-
- $("mensaje-lumi").textContent =
-  datos.mensaje + " 🌙";
-
- document.querySelectorAll("[data-id]")
- .forEach(boton => {
-
-  boton.classList.toggle(
-   "activa",
-   boton.dataset.id === id
-  );
-
+ actividadActual=id;
+ $("actividad").textContent=datos.nombre;
+ $("estadoLumi").textContent="Lumi: "+datos.nombre;
+ $("mensaje-lumi").textContent=datos.mensaje+" 🌙";
+ document.querySelectorAll("[data-id]").forEach(boton=>{
+  boton.classList.toggle("activa",boton.dataset.id===id);
  });
-
  actualizarImagen();
-
 }
-
 function actualizarImagen(){
-
- const imagen = $("lumi");
-
- imagen.hidden = true;
-
- if(actividadActual !== "musica"){
+ const imagen=$("lumi");
+ imagen.hidden=true;
+ if(actividadActual!=="musica"){
   imagen.removeAttribute("src");
   return;
  }
-
- const ropa = obtenerVestuario().traje;
- const ambiente = obtenerAmbiente();
-
- imagen.onload = () => {
-
-  if(actividadActual === "musica"){
-   imagen.hidden = false;
-  }
-
- };
-
- imagen.onerror = () => {
-  imagen.hidden = true;
- };
-
- imagen.src =
-  "../assets/sala/escuchando-musica-" +
-  ropa + "-" + ambiente + ".png";
-
+ const ropa=obtenerVestuario().traje;
+ const ambiente=obtenerAmbiente();
+ const ruta=`../assets/sala/escuchando-musica-${ropa}-${ambiente}.png`;
+ imagen.onload=()=>{if(actividadActual==="musica")imagen.hidden=false;};
+ imagen.onerror=()=>{imagen.hidden=true;};
+ if(imagen.getAttribute("src")!==ruta)imagen.src=ruta;
+ else if(imagen.complete&&imagen.naturalWidth>0)imagen.hidden=false;
 }
-
 function actualizarReloj(){
-
- const ahora = new Date();
-
- $("hora").textContent =
-  ahora.toLocaleTimeString("es-CL",{
-   hour:"2-digit",
-   minute:"2-digit",
-   hour12:false
-  });
-
- $("fecha").textContent =
-  ahora.toLocaleDateString("es-CL",{
-   weekday:"long",
-   day:"numeric",
-   month:"long"
-  });
-
+ const ahora=new Date();
+ $("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});
+ $("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
 }
-
+let ultimoAmbiente="";
 function actualizarTodo(){
-
  actualizarReloj();
+ const ambiente=obtenerAmbiente();
+ if(ambiente!==ultimoAmbiente){
+  ultimoAmbiente=ambiente;
+  actualizarImagen();
+ }
  actualizarFondo();
-
- $("vestuario").textContent =
-  obtenerVestuario().nombre;
-
+ $("vestuario").textContent=obtenerVestuario().nombre;
 }
-
-document.querySelectorAll("[data-id]")
-.forEach(boton => {
-
- boton.addEventListener("click",()=>{
-
-  mostrarActividad(boton.dataset.id);
-
- });
-
+document.querySelectorAll("[data-id]").forEach(boton=>{
+ boton.addEventListener("click",()=>mostrarActividad(boton.dataset.id));
 });
-
-$("encontrar").onclick = () => {
-
- document.querySelector(".escena")
- .scrollIntoView({
-  behavior:"smooth",
-  block:"center"
- });
-
-};
-
-$("ver-diario").onclick = () => {
-
- $("diario-panel").scrollIntoView({
-  behavior:"smooth",
-  block:"center"
- });
-
-};
-
+$("encontrar").onclick=()=>document.querySelector(".escena").scrollIntoView({behavior:"smooth",block:"center"});
+$("ver-diario").onclick=()=>$("diario-panel").scrollIntoView({behavior:"smooth",block:"center"});
 actualizarTodo();
-
 setInterval(actualizarTodo,30000);
-
-window.addEventListener("storage",()=>{
- actualizarTodo();
- actualizarImagen();
-});
-
+window.addEventListener("storage",()=>{actualizarTodo();actualizarImagen();});
 </script>
-
+<script src="../app.js"></script>
+<script>
+(()=>{
+ "use strict";
+ const rutas={
+  dormitorio:"../dormitorio/index.html",bano:"../bano/index.html",
+  cocina:"../cocina/index.html",patio:"../patio/index.html",
+  lavanderia:"../lavanderia/index.html",escritorio:"../escritorio/index.html",
+  sala:"../musica/index.html",musica:"../musica/index.html"
+ };
+ const acciones={
+  "Descansar en sillón":"descansar","Descansar en el sillón":"descansar",
+  "Leer un libro":"leer","Tomar una infusión":"infusion",
+  "Acurrucarse con una manta":"manta","Escuchar música":"musica",
+  "Escribir en su diario":"escribir","Momento de autocuidado":"autocuidado",
+  "Consultar su calendario":"calendario"
+ };
+ function sincronizar(estado){
+  if(!estado)return;
+  const aqui=estado.habitacion==="sala"||estado.habitacion==="musica";
+  $("emocion").textContent=estado.emocion||"Tranquila";
+  $("vestuario").textContent=estado.nombreVestuario||"Primavera";
+  if(!aqui){
+   actividadActual="";
+   $("lumi").hidden=true;
+   $("lumi").removeAttribute("src");
+   $("actividad").textContent="Habitación vacía";
+   $("estadoLumi").textContent="Lumi está en otra habitación.";
+   $("mensaje-lumi").textContent="Puedes encontrarme en otro rincón de casa. 💜";
+   document.querySelectorAll("[data-id]").forEach(boton=>boton.classList.remove("activa"));
+   return;
+  }
+  const id=acciones[estado.actividad];
+  if(id)mostrarActividad(id);
+  else{
+   actividadActual="";
+   $("lumi").hidden=true;
+   $("lumi").removeAttribute("src");
+   $("actividad").textContent=estado.actividad||"Habitación tranquila";
+   $("estadoLumi").textContent="Lumi está en su sala lunar.";
+  }
+ }
+ window.addEventListener("casaLumi:estado",evento=>sincronizar(evento.detail));
+ $("encontrar").onclick=()=>{
+  const estado=window.CasaLumi?.obtenerEstado();
+  if(!estado){alert("Autonomía pendiente de conectar.");return;}
+  if(estado.habitacion==="sala"||estado.habitacion==="musica"){
+   document.querySelector(".escena").scrollIntoView({behavior:"smooth",block:"center"});
+   return;
+  }
+  const ruta=rutas[estado.habitacion];
+  if(ruta)window.location.href=ruta;
+ };
+ document.querySelectorAll("[data-id]").forEach(boton=>{
+  boton.disabled=true;
+  boton.title="Lumi elige sus actividades autónomamente.";
+ });
+ if(window.CasaLumi)sincronizar(window.CasaLumi.obtenerEstado());
+})();
+</script>
 </body>
 </html>
-<script src="../app.js"></script>
-
-<script>
-(() => {
- "use strict";
-
- const rutas = {
-  dormitorio: "../dormitorio/index.html",
-  bano: "../bano/index.html",
-  cocina: "../cocina/index.html",
-  patio: "../patio/index.html",
-  lavanderia: "../lavanderia/index.html",
-  escritorio: "../escritorio/index.html",
-  sala: "../musica/index.html",
-  musica: "../musica/index.html"
- };
-
- const acciones = {
-  "Descansar en sillón": "descansar",
-  "Descansar en el sillón": "descansar",
-  "Leer un libro": "leer",
-  "Tomar una infusión": "infusion",
-  "Acurrucarse con una manta": "manta",
-  "Escuchar música": "musica",
-  "Escribir en su diario": "escribir",
-  "Momento de autocuidado": "autocuidado",
-  "Consultar su calendario": "calendario"
- };
-
- function sincronizar(estado){
-
-  if(!estado)return;
-
-  const aqui =
-   estado.habitacion === "sala" ||
-   estado.habitacion === "musica";
-
-  $("emocion").textContent =
-   estado.emocion || "Tranquila";
-
-  $("vestuario").textContent =
-   estado.nombreVestuario || "Primavera";
-
-  if(!aqui){
-
-   actividadActual = "";
-
-   $("lumi").hidden = true;
-   $("lumi").removeAttribute("src");
-
-   $("actividad").textContent =
-    "Habitación vacía";
-
-   $("estadoLumi").textContent =
-    "Lumi está en otra habitación.";
-
-   $("mensaje-lumi").textContent =
-    "Puedes encontrarme en otro rincón de casa. 💜";
-
-   document.querySelectorAll("[data-id]")
-   .forEach(boton=>{
-    boton.classList.remove("activa");
-   });
-
-   return;
-
-  }
-
-  const id = acciones[estado.actividad];
-
-  if(id){
-
-   mostrarActividad(id);
-
-  }else{
-
-   actividadActual = "";
-
-   $("lumi").hidden = true;
-   $("lumi").removeAttribute("src");
-
-   $("actividad").textContent =
-    estado.actividad;
-
-   $("estadoLumi").textContent =
-    "Lumi está en su sala lunar.";
-
-  }
-
- }
-
- window.addEventListener(
-  "casaLumi:estado",
-  evento => sincronizar(evento.detail)
- );
-
- $("encontrar").onclick = () => {
-
-  const estado =
-   window.CasaLumi?.obtenerEstado();
-
-  if(!estado){
-
-   alert("Autonomía pendiente de conectar.");
-   return;
-
-  }
-
-  if(
-   estado.habitacion === "sala" ||
-   estado.habitacion === "musica"
-  ){
-
-   document.querySelector(".escena")
-   .scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-   });
-
-   return;
-
-  }
-
-  const ruta = rutas[estado.habitacion];
-
-  if(ruta){
-
-   window.location.href = ruta;
-
-  }
-
- };
-
- document.querySelectorAll("[data-id]")
- .forEach(boton=>{
-
-  boton.disabled = true;
-
-  boton.title =
-   "Lumi elige sus actividades autónomamente.";
-
- });
-
- if(window.CasaLumi){
-
-  sincronizar(
-   window.CasaLumi.obtenerEstado()
-  );
-
- }
-
-})();
-   </script>
