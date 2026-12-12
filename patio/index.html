@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,520 +5,163 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#160b25">
 <title>Patio Jardín | Casa-Lumi</title>
-
 <style>
-:root{
-  --fondo:#100719;
-  --violeta:#b96aff;
-  --texto:#f9eaff;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  min-height:100vh;
-  color:var(--texto);
-  font-family:Georgia,serif;
-  background:
-    radial-gradient(ellipse at 50% 0%,#622b82,transparent 55%),
-    radial-gradient(ellipse at 100% 85%,#40155a,transparent 55%),
-    var(--fondo);
-}
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.3;
-  background-image:radial-gradient(#e7b4ff 1px,transparent 1px);
-  background-size:48px 48px;
-}
-
-.casa{
-  position:relative;
-  width:min(1100px,100%);
-  margin:auto;
-  padding:12px;
-}
-
-.marco{
-  position:relative;
-  border:2px solid #ad66e3;
-  border-radius:22px;
-  background:linear-gradient(145deg,#34174b,#1b0b2a);
-  box-shadow:
-    0 0 0 3px #36174d,
-    0 0 17px #ad56ef70,
-    inset 0 0 20px #a54edc25;
-}
-
-.marco::before{
-  content:"";
-  position:absolute;
-  inset:5px;
-  border:1px solid #df9eff55;
-  border-radius:16px;
-  pointer-events:none;
-}
-
-.cabecera{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:13px 17px;
-}
-
-.marca{
-  font-size:20px;
-  font-weight:bold;
-  color:#f4d5ff;
-}
-
-.marca small,.reloj small{
-  display:block;
-  margin-top:4px;
-  font-size:11px;
-  font-weight:normal;
-  color:#dcb5ef;
-}
-
-.reloj{
-  text-align:right;
-  font-size:21px;
-  color:#f5d8ff;
-}
-
-.titulo{
-  text-align:center;
-  margin:20px 0;
-}
-
-.titulo h1{
-  margin:5px 0;
-  font-size:clamp(29px,6vw,43px);
-  color:#f4d6ff;
-  text-shadow:0 0 17px #d27aff;
-}
-
-.titulo p{
-  font-size:13px;
-  color:#d8b5eb;
-}
-
-.contenido{
-  display:grid;
-  grid-template-columns:minmax(0,2fr) minmax(240px,1fr);
-  gap:16px;
-}
-
-.escenario{padding:11px}
-
-.lazos{
-  display:flex;
-  justify-content:space-between;
-  padding:0 30px;
-  font-size:24px;
-}
-
-.marco-escena{
-  position:relative;
-  padding:12px;
-  border:3px double #e0a5ff;
-  border-radius:16px;
-  background:radial-gradient(circle,#704193,#2c123f 75%);
-  box-shadow:inset 0 0 35px #17051d;
-}
-
-.jardin{
-  position:relative;
-  min-height:260px;
-  overflow:hidden;
-  border-radius:12px;
-  background:#1b0c2b;
-}
-
-.fondo-patio{
-  display:block;
-  width:100%;
-  height:auto;
-  border-radius:12px;
-}
-
-.error-imagen{
-  display:none;
-  padding:45px 15px;
-  text-align:center;
-  color:#f2d4ff;
-  line-height:1.7;
-}
-
-.adorno,.pie-escena{
-  text-align:center;
-  color:#f0c7ff;
-  text-shadow:0 0 12px #d17aff;
-  letter-spacing:4px;
-  padding:12px;
-}
-
-.lateral{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-
-.panel,.diario{
-  padding:20px 17px;
-}
-
-.panel h2,.diario h2{
-  margin:0 0 18px;
-  text-align:center;
-  font-size:21px;
-  color:#f0ccff;
-}
-
-.estado{
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-}
-
-.estado-fila{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  font-size:14px;
-}
-
-.valor{
-  padding:8px 12px;
-  border:1px solid #b779eb;
-  border-radius:20px;
-  background:linear-gradient(145deg,#663582,#3e1c57);
-  color:#ffeaff;
-  text-align:center;
-  font-size:13px;
-}
-
-.diario{
-  flex:1;
-  text-align:center;
-}
-
-.burbuja{
-  padding:20px 14px;
-  border:1px solid #b977eb;
-  border-radius:18px;
-  background:#4c286477;
-  line-height:1.7;
-  font-size:16px;
-}
-
-.navegacion{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:12px;
-  margin:22px 0 14px;
-}
-
-.boton{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:45px;
-  padding:11px 18px;
-  border:2px solid #bd79ef;
-  border-radius:28px;
-  background:linear-gradient(145deg,#61347c,#311542);
-  color:#f9eaff;
-  text-decoration:none;
-  font:inherit;
-  font-size:14px;
-  box-shadow:0 0 12px #b96aff66;
-  cursor:pointer;
-}
-
-.boton:hover{
-  background:#78469b;
-  box-shadow:0 0 19px #ca80ff;
-}
-
-.pie{
-  padding:12px;
-  text-align:center;
-  color:#cba4dd;
-  font-size:12px;
-}
-
-@media(max-width:760px){
-  .marca{font-size:17px}
-  .reloj{font-size:18px}
-  .contenido{grid-template-columns:1fr}
-
-  .navegacion{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:9px;
-  }
-
-  .boton{
-    font-size:12px;
-    padding:10px 7px;
-  }
-}
+:root{--fondo:#100719;--violeta:#b96aff;--texto:#f9eaff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--texto);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#622b82,transparent 55%),radial-gradient(ellipse at 100% 85%,#40155a,transparent 55%),var(--fondo)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#e7b4ff 1px,transparent 1px);background-size:48px 48px}
+.casa{position:relative;width:min(1100px,100%);margin:auto;padding:12px}
+.marco{position:relative;border:2px solid #ad66e3;border-radius:22px;background:linear-gradient(145deg,#34174b,#1b0b2a);box-shadow:0 0 0 3px #36174d,0 0 17px #ad56ef70,inset 0 0 20px #a54edc25}
+.marco::before{content:"";position:absolute;inset:5px;border:1px solid #df9eff55;border-radius:16px;pointer-events:none}
+.cabecera{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px}
+.marca{font-size:20px;font-weight:bold;color:#f4d5ff}.marca small,.reloj small{display:block;margin-top:4px;font-size:11px;font-weight:normal;color:#dcb5ef}
+.reloj{text-align:right;font-size:21px;color:#f5d8ff}.titulo{text-align:center;margin:20px 0}.titulo h1{margin:5px 0;font-size:clamp(29px,6vw,43px);color:#f4d6ff;text-shadow:0 0 17px #d27aff}.titulo p{font-size:13px;color:#d8b5eb}
+.contenido{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px}.escenario{padding:11px}.lazos{display:flex;justify-content:space-between;padding:0 30px;font-size:24px}
+.marco-escena{position:relative;padding:12px;border:3px double #e0a5ff;border-radius:16px;background:radial-gradient(circle,#704193,#2c123f 75%);box-shadow:inset 0 0 35px #17051d}
+.jardin{position:relative;min-height:260px;overflow:hidden;border-radius:12px;background:#1b0c2b}.fondo-patio{display:block;width:100%;height:auto;border-radius:12px}.error-imagen{display:none;padding:45px 15px;text-align:center;color:#f2d4ff;line-height:1.7}
+.adorno,.pie-escena{text-align:center;color:#f0c7ff;text-shadow:0 0 12px #d17aff;letter-spacing:4px;padding:12px}.lateral{display:flex;flex-direction:column;gap:16px}.panel,.diario{padding:20px 17px}
+.panel h2,.diario h2{margin:0 0 18px;text-align:center;font-size:21px;color:#f0ccff}.estado{display:flex;flex-direction:column;gap:13px}.estado-fila{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.valor{padding:8px 12px;border:1px solid #b779eb;border-radius:20px;background:linear-gradient(145deg,#663582,#3e1c57);color:#ffeaff;text-align:center;font-size:13px}
+.diario{flex:1;text-align:center}.burbuja{padding:20px 14px;border:1px solid #b977eb;border-radius:18px;background:#4c286477;line-height:1.7;font-size:16px}
+.navegacion{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 14px}.boton{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:11px 18px;border:2px solid #bd79ef;border-radius:28px;background:linear-gradient(145deg,#61347c,#311542);color:#f9eaff;text-decoration:none;font:inherit;font-size:14px;box-shadow:0 0 12px #b96aff66;cursor:pointer}.boton:hover{background:#78469b;box-shadow:0 0 19px #ca80ff}.pie{padding:12px;text-align:center;color:#cba4dd;font-size:12px}
+@media(max-width:760px){.marca{font-size:17px}.reloj{font-size:18px}.contenido{grid-template-columns:1fr}.navegacion{display:grid;grid-template-columns:1fr 1fr;gap:9px}.boton{font-size:12px;padding:10px 7px}}
 </style>
 </head>
-
 <body>
-
 <div class="casa">
-
-<header class="cabecera marco">
-
-  <div class="marca">
-    ☾ Casa-Lumi 💜
-    <small>Mi pequeño universo mágico</small>
-  </div>
-
-  <div class="reloj">
-    <div id="hora">--:--</div>
-    <small id="fecha">Cargando...</small>
-  </div>
-
-</header>
-
-<div class="titulo">
-  <div>🌹 🎀 🌱 🎀 🌹</div>
-  <h1>Mi Patio Jardín</h1>
-  <p>✧ Un rincón de naturaleza, tranquilidad y magia ✧</p>
-</div>
-
+<header class="cabecera marco"><div class="marca">☾ Casa-Lumi 💜<small>Mi pequeño universo mágico</small></div><div class="reloj"><div id="hora">--:--</div><small id="fecha">Cargando...</small></div></header>
+<div class="titulo"><div>🌹 🎀 🌱 🎀 🌹</div><h1>Mi Patio Jardín</h1><p>✧ Un rincón de naturaleza, tranquilidad y magia ✧</p></div>
 <main class="contenido">
-
-<section class="escenario marco">
-
-  <div class="lazos">
-    <span>🌹</span>
-    <span>🎀 ✦ 🎀</span>
-    <span>🌹</span>
-  </div>
-
-  <div class="marco-escena">
-
-    <div class="jardin" id="escenario">
-
-      <img
-        id="imagen-patio"
-        class="fondo-patio"
-        alt="Patio jardín de Casa-Lumi"
-      >
-
-      <div class="error-imagen" id="error-imagen">
-        🌱 No se pudo cargar el fondo del patio.
-        Revisa los archivos en assets/patio.
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="pie-escena">
-    🌹 ✧ 🌱 ✧ 🌹
-  </div>
-
-</section>
-
-<aside class="lateral">
-
-  <section class="panel marco">
-
-    <h2>🎀 Estado del jardín</h2>
-
-    <div class="estado">
-
-      <div class="estado-fila">
-        <span>🌙 Ambiente</span>
-        <span class="valor" id="ambiente">Cargando...</span>
-      </div>
-
-      <div class="estado-fila">
-        <span>🌱 Escena</span>
-        <span class="valor">Patio vacío</span>
-      </div>
-
-      <div class="estado-fila">
-        <span>✨ Actividad de Lumi</span>
-        <span class="valor" id="actividad">Pendiente de conexión</span>
-      </div>
-
-    </div>
-
-  </section>
-
-  <section class="diario marco" id="diario-panel">
-
-    <h2>💌 Diario del jardín</h2>
-
-    <div class="burbuja">
-      <p id="mensaje">
-        Un pequeño rincón donde florece la magia.
-        🌸💜
-      </p>
-    </div>
-
-    <div class="adorno">
-      ✧ 🌙 ✧
-    </div>
-
-  </section>
-
-</aside>
-
+<section class="escenario marco"><div class="lazos"><span>🌹</span><span>🎀 ✦ 🎀</span><span>🌹</span></div><div class="marco-escena"><div class="jardin" id="escenario"><img id="imagen-patio" class="fondo-patio" alt="Patio jardín de Casa-Lumi"><div class="error-imagen" id="error-imagen">🌱 No se pudo cargar el fondo del patio. Revisa los archivos en assets/patio.</div></div></div><div class="pie-escena">🌹 ✧ 🌱 ✧ 🌹</div></section>
+<aside class="lateral"><section class="panel marco"><h2>🎀 Estado del jardín</h2><div class="estado"><div class="estado-fila"><span>🌙 Ambiente</span><span class="valor" id="ambiente">Cargando...</span></div><div class="estado-fila"><span>🌱 Escena</span><span class="valor">Patio vacío</span></div><div class="estado-fila"><span>✨ Actividad de Lumi</span><span class="valor" id="actividad">Pendiente de conexión</span></div></div></section><section class="diario marco" id="diario-panel"><h2>💌 Diario del jardín</h2><div class="burbuja"><p id="mensaje">Un pequeño rincón donde florece la magia. 🌸💜</p></div><div class="adorno">✧ 🌙 ✧</div></section></aside>
 </main>
-
-<nav class="navegacion">
-
-  <a class="boton" href="../index.html">
-    🏠 Volver a casa
-  </a>
-
-  <button class="boton" id="ver-patio" type="button">
-    🌱 Ver jardín
-  </button>
-<button class="boton" id="encontrar" type="button">
-  📍 Encontrar a Lumi
-</button>
-  <button class="boton" id="diario" type="button">
-    📖 Mi diario
-  </button>
-
-</nav>
-
-<footer class="pie">
-  ☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦
-</footer>
-
+<nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="ver-patio" type="button">🌱 Ver jardín</button><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
+<footer class="pie">☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦</footer>
 </div>
-
 <script>
 "use strict";
-
-/* CASA-LUMI 4
-   PATIO JARDÍN INDEPENDIENTE */
-
+/* CASA-LUMI 4 · PATIO JARDÍN
+   Fondos automáticos sin modificar la autonomía de ../app.js.
+   Si un fondo festivo no existe, se conserva el fondo normal. */
 const $=id=>document.getElementById(id);
-
 const imagenPatio=$("imagen-patio");
 const errorImagen=$("error-imagen");
-
-const fondos={
-  dia:"../assets/patio/patio-vacio-dia.png",
-  tarde:"../assets/patio/patio-vacio-tarde.png",
-  noche:"../assets/patio/patio-vacio-noche.png"
+const base="../assets/patio/";
+const nombresNormales={
+  dia:["patio-vacio-dia.png","patio_vacio_dia.png"],
+  tarde:["patio-vacio-tarde.png","patio_vacio_tarde.png"],
+  noche:["patio-vacio-noche.png","patio_vacio_noche.png"]
 };
-
-function obtenerMomento(hora){
-
-  if(hora>=7 && hora<18){
-    return "dia";
-  }
-
-  if(hora>=18 && hora<21){
-    return "tarde";
-  }
-
-  return "noche";
+const nombresFestivos={
+  "navidad":["navidad","navideño","navideno"],
+  "ano-nuevo":["ano-nuevo","año-nuevo","anio-nuevo"],
+  "san-valentin":["san-valentin","san_valentin"],
+  "glorias-navales":["glorias-navales"],
+  "san-pedro":["san-pedro"],
+  "la-tirana":["la-tirana"],
+  "ohiggins":["ohiggins","o-higgins"],
+  "ayquina":["ayquina"],
+  "fiestas-patrias":["fiestas-patrias"],
+  "halloween":["halloween"],
+  "todos-los-santos":["todos-los-santos"],
+  "inmaculada":["inmaculada"]
+};
+function celebracion(fecha){
+  const mes=fecha.getMonth()+1,dia=fecha.getDate();
+  if(mes===12&&dia<=25)return "navidad";
+  if((mes===12&&dia>=26)||(mes===1&&dia===1))return "ano-nuevo";
+  if(mes===2&&dia===14)return "san-valentin";
+  if(mes===5&&dia===21)return "glorias-navales";
+  if(mes===6&&dia===29)return "san-pedro";
+  if(mes===7&&dia===16)return "la-tirana";
+  if(mes===8&&dia===20)return "ohiggins";
+  if(mes===9&&dia===8)return "ayquina";
+  if(mes===9&&(dia===18||dia===19))return "fiestas-patrias";
+  if(mes===10&&dia===31)return "halloween";
+  if(mes===11&&dia===1)return "todos-los-santos";
+  return null;
 }
-
-function actualizarPatio(){
-
-  const momento=obtenerMomento(
-    new Date().getHours()
-  );
-
-  const archivo=fondos[momento];
-
-  if(imagenPatio.getAttribute("src")!==archivo){
-    imagenPatio.src=archivo;
+function obtenerMomento(fecha){
+  const mes=fecha.getMonth()+1;
+  const verano=mes>=9||mes<=3;
+  const minutos=fecha.getHours()*60+fecha.getMinutes();
+  const inicioDia=verano?6*60+45:7*60;
+  const inicioNoche=verano?20*60+30:18*60+15;
+  if(minutos<inicioDia||minutos>=inicioNoche)return "noche";
+  if(minutos>=12*60)return "tarde";
+  return "dia";
+}
+function candidatosDeFondo(festividad,momento){
+  const archivos=[];
+  if(festividad){
+    for(const nombre of nombresFestivos[festividad]||[festividad]){
+      archivos.push(`patio-${nombre}-${momento}.png`);
+      archivos.push(`patio_${nombre}_${momento}.png`);
+    }
   }
-
-  imagenPatio.alt=
-    "Patio jardín de Casa-Lumi en horario de "+momento;
-
-  const ambientes={
-    dia:"☀️ Día",
-    tarde:"🌇 Tarde",
-    noche:"🌙 Noche"
-  };
-
-  const mensajes={
-    dia:"Las flores reciben la luz de un nuevo día. 🌸",
-    tarde:"El jardín se llena de suaves colores al atardecer. ✨",
-    noche:"Las estrellas iluminan nuestro pequeño jardín mágico. 🌙"
-  };
-
+  archivos.push(...nombresNormales[momento]);
+  if(momento!=="dia")archivos.push(...nombresNormales.dia);
+  return [...new Set(archivos)].map(nombre=>base+nombre);
+}
+const disponibilidad=new Map();
+function probarImagen(ruta){
+  if(disponibilidad.has(ruta))return disponibilidad.get(ruta);
+  const resultado=new Promise(resolve=>{
+    const prueba=new Image();
+    prueba.onload=()=>resolve(true);
+    prueba.onerror=()=>resolve(false);
+    prueba.src=ruta;
+  });
+  disponibilidad.set(ruta,resultado);
+  return resultado;
+}
+let revision=0;
+let claveActual="";
+async function actualizarPatio(){
+  const ahora=new Date();
+  const momento=obtenerMomento(ahora);
+  const festividad=celebracion(ahora);
+  const clave=`${festividad||"normal"}-${momento}`;
+  const ambientes={dia:"☀️ Día",tarde:"🌇 Tarde",noche:"🌙 Noche"};
+  const mensajes={dia:"Las flores reciben la luz de un nuevo día. 🌸",tarde:"El jardín se llena de suaves colores al atardecer. ✨",noche:"Las estrellas iluminan nuestro pequeño jardín mágico. 🌙"};
   $("ambiente").textContent=ambientes[momento];
-  $("mensaje").textContent=mensajes[momento];
+  // No sobreescribir mensajes que pudiera mostrar el sistema autónomo.
+  if(!$("mensaje").dataset.lumiPersonalizado)$("mensaje").textContent=mensajes[momento];
+  if(clave===claveActual)return;
+  claveActual=clave;
+  const estaRevision=++revision;
+  for(const ruta of candidatosDeFondo(festividad,momento)){
+    if(await probarImagen(ruta)){
+      if(estaRevision!==revision)return;
+      if(imagenPatio.getAttribute("src")!==ruta)imagenPatio.src=ruta;
+      imagenPatio.alt=`Patio jardín de Casa-Lumi: ${momento}${festividad?", "+festividad:""}`;
+      imagenPatio.style.display="block";
+      errorImagen.style.display="none";
+      return;
+    }
+  }
+  if(estaRevision!==revision)return;
+  imagenPatio.style.display="none";
+  errorImagen.style.display="block";
 }
-
 imagenPatio.addEventListener("error",()=>{
   imagenPatio.style.display="none";
   errorImagen.style.display="block";
 });
-
 imagenPatio.addEventListener("load",()=>{
   imagenPatio.style.display="block";
   errorImagen.style.display="none";
 });
-
 function actualizarReloj(){
-
   const ahora=new Date();
-
-  $("hora").textContent=
-    ahora.toLocaleTimeString("es-CL",{
-      hour:"2-digit",
-      minute:"2-digit",
-      hour12:false
-    });
-
-  $("fecha").textContent=
-    ahora.toLocaleDateString("es-CL",{
-      weekday:"long",
-      day:"numeric",
-      month:"long"
-    });
+  $("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});
+  $("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
 }
-
-function actualizarTodo(){
-  actualizarReloj();
-  actualizarPatio();
-}
-
-$("ver-patio").addEventListener("click",()=>{
-  $("escenario").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
-});
-
-$("diario").addEventListener("click",()=>{
-  $("diario-panel").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
-});
-
+function actualizarTodo(){actualizarReloj();actualizarPatio();}
+$("ver-patio").addEventListener("click",()=>$("escenario").scrollIntoView({behavior:"smooth",block:"center"}));
+$("encontrar").addEventListener("click",()=>$("escenario").scrollIntoView({behavior:"smooth",block:"center"}));
+$("diario").addEventListener("click",()=>$("diario-panel").scrollIntoView({behavior:"smooth",block:"center"}));
 actualizarTodo();
-
 setInterval(actualizarTodo,30000);
-
 </script>
 <script src="../app.js"></script>
 </body>
