@@ -130,5 +130,5 @@ document.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=
 $("encontrar").addEventListener("click",()=>$("escenario").scrollIntoView({behavior:"smooth",block:"center"}));
 $("ver-actividades").addEventListener("click",()=>$("panel-actividades").scrollIntoView({behavior:"smooth",block:"start"}));
 $("diario").addEventListener("click",()=>$("diario-panel").scrollIntoView({behavior:"smooth",block:"center"}));
-mostrarActividad("leer");actualizarReloj();setInterval(()=>{actualizarReloj();actualizarImagenes();},30000);
+mostrarActividad("leer");actualizarReloj();setInterval(actualizarReloj,30000);
 </script></body></html>
