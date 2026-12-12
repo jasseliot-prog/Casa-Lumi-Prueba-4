@@ -498,36 +498,276 @@ const imagenCocina =
 const errorImagen =
   document.getElementById("error-imagen");
 
-// NOMBRES ESPERADOS DE LAS IMÁGENES
+
+/* =========================================
+   CASA-LUMI · CALENDARIO DE COCINA
+   Celebraciones y fondos automáticos
+   ========================================= */
+
+const RUTA_COCINA = "../assets/cocina/";
+
 const fondos = {
-  dia: "../assets/cocina/cocina-vacia-dia.png",
-  tarde: "../assets/cocina/cocina-vacia-tarde.png",
-  noche: "../assets/cocina/cocina-vacia-noche.png"
+  normal: "vacia",
+  sanValentin: "san-valentin",
+  gloriasNavales: "glorias-navales",
+  sanPedro: "san-pedro",
+  laTirana: "la-tirana",
+  ohiggins: "ohiggins",
+  ayquina: "ayquina",
+  fiestasPatrias: "fiestas-patrias",
+  halloween: "halloween",
+  todosLosSantos: "todos-los-santos",
+  inmaculada: "inmaculada",
+  navidad: "navidad",
+  anoNuevo: "ano-nuevo"
 };
 
-function obtenerMomento(hora){
-  if(hora>=7 && hora<18){
-    return "dia";
+/*
+  CALENDARIO DE CELEBRACIONES
+
+  Las fechas de inicio y término son
+  inclusivas.
+
+  Las celebraciones de un solo día
+  comienzan y terminan ese mismo día.
+
+  Las imágenes que todavía no existan
+  utilizarán el fondo normal.
+*/
+
+const calendarioCocina = [
+  {
+    nombre: "Año Nuevo",
+    clave: "anoNuevo",
+    inicio: [12, 26],
+    fin: [1, 1]
+  },
+  {
+    nombre: "San Valentín",
+    clave: "sanValentin",
+    inicio: [2, 14],
+    fin: [2, 14]
+  },
+  {
+    nombre: "Glorias Navales",
+    clave: "gloriasNavales",
+    inicio: [5, 21],
+    fin: [5, 21]
+  },
+  {
+    nombre: "San Pedro",
+    clave: "sanPedro",
+    inicio: [6, 29],
+    fin: [6, 29]
+  },
+  {
+    nombre: "La Tirana",
+    clave: "laTirana",
+    inicio: [7, 16],
+    fin: [7, 16]
+  },
+  {
+    nombre: "Natalicio de O'Higgins",
+    clave: "ohiggins",
+    inicio: [8, 20],
+    fin: [8, 20]
+  },
+  {
+    nombre: "Ayquina",
+    clave: "ayquina",
+    inicio: [9, 8],
+    fin: [9, 8]
+  },
+  {
+    nombre: "Fiestas Patrias",
+    clave: "fiestasPatrias",
+    inicio: [9, 18],
+    fin: [9, 19]
+  },
+  {
+    nombre: "Halloween",
+    clave: "halloween",
+    inicio: [10, 31],
+    fin: [10, 31]
+  },
+  {
+    nombre: "Todos los Santos",
+    clave: "todosLosSantos",
+    inicio: [11, 1],
+    fin: [11, 1]
+  },
+  {
+    nombre: "Inmaculada Concepción",
+    clave: "inmaculada",
+    inicio: [12, 8],
+    fin: [12, 8]
+  },
+  {
+    nombre: "Navidad",
+    clave: "navidad",
+    inicio: [12, 1],
+    fin: [12, 25]
+  }
+];
+
+/* COMPROBAR RANGOS DE FECHAS */
+
+function fechaEnRango(fecha, inicio, fin) {
+  const actual =
+    (fecha.getMonth() + 1) * 100 +
+    fecha.getDate();
+
+  const desde = inicio[0] * 100 + inicio[1];
+  const hasta = fin[0] * 100 + fin[1];
+
+  if (desde <= hasta) {
+    return actual >= desde && actual <= hasta;
   }
 
-  if(hora>=18 && hora<21){
+  // Rangos que cruzan de diciembre a enero.
+  return actual >= desde || actual <= hasta;
+}
+
+/* CELEBRACIÓN ACTUAL */
+
+function obtenerCelebracion(fecha = new Date()) {
+  for (const evento of calendarioCocina) {
+    if (
+      fechaEnRango(
+        fecha,
+        evento.inicio,
+        evento.fin
+      )
+    ) {
+      return evento;
+    }
+  }
+
+  return {
+    nombre: "Normal",
+    clave: "normal"
+  };
+}
+
+/* HORARIOS SEGÚN TEMPORADA */
+
+function obtenerMomento(hora) {
+  const fecha = new Date();
+  const mes = fecha.getMonth() + 1;
+  const minutos =
+    hora * 60 + fecha.getMinutes();
+
+  const verano = mes >= 9 || mes <= 3;
+
+  const inicioDia = verano ? 405 : 420;
+  const inicioNoche = verano ? 1230 : 1095;
+
+  if (
+    minutos < inicioDia ||
+    minutos >= inicioNoche
+  ) {
+    return "noche";
+  }
+
+  if (minutos >= 720) {
     return "tarde";
   }
 
-  return "noche";
+  return "dia";
 }
 
-function actualizarCocina(){
-  const momento=obtenerMomento(new Date().getHours());
-  const archivo=fondos[momento];
+/* CREAR RUTA DEL FONDO */
 
-  if(imagenCocina.getAttribute("src")!==archivo){
-    imagenCocina.src=archivo;
+function rutaFondoCocina(clave, momento) {
+  const nombre = fondos[clave] || "vacia";
+
+  return (
+    RUTA_COCINA +
+    "cocina-" +
+    nombre +
+    "-" +
+    momento +
+    ".png"
+  );
+}
+
+/* CONTROL DE IMÁGENES DISPONIBLES */
+
+const imagenesComprobadas = new Map();
+
+function comprobarImagen(ruta) {
+  if (imagenesComprobadas.has(ruta)) {
+    return imagenesComprobadas.get(ruta);
   }
 
-  imagenCocina.alt=
-    "Cocina de Casa-Lumi en horario de "+momento;
+  const comprobacion = new Promise(resolve => {
+    const prueba = new Image();
+
+    prueba.onload = () => resolve(true);
+    prueba.onerror = () => resolve(false);
+
+    prueba.src = ruta;
+  });
+
+  imagenesComprobadas.set(ruta, comprobacion);
+
+  return comprobacion;
 }
+
+/* ACTUALIZAR COCINA */
+
+let actualizacionCocina = 0;
+
+async function actualizarCocina() {
+  const version = ++actualizacionCocina;
+
+  const ahora = new Date();
+  const momento = obtenerMomento(
+    ahora.getHours()
+  );
+
+  const celebracion = obtenerCelebracion(ahora);
+
+  const rutaEspecial = rutaFondoCocina(
+    celebracion.clave,
+    momento
+  );
+
+  const rutaNormal = rutaFondoCocina(
+    "normal",
+    momento
+  );
+
+  let archivo = rutaNormal;
+
+  if (celebracion.clave !== "normal") {
+    const existe = await comprobarImagen(
+      rutaEspecial
+    );
+
+    if (version !== actualizacionCocina) {
+      return;
+    }
+
+    if (existe) {
+      archivo = rutaEspecial;
+    }
+  }
+
+  if (
+    imagenCocina.getAttribute("src") !==
+    archivo
+  ) {
+    imagenCocina.src = archivo;
+  }
+
+  imagenCocina.alt =
+    "Cocina de Casa-Lumi · " +
+    celebracion.nombre +
+    " · " +
+    momento;
+}
+
 
 imagenCocina.addEventListener("error",()=>{
   imagenCocina.style.display="none";
