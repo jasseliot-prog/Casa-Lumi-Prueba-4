@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,1001 +5,184 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#160b25">
 <title>Mi Cocina | Casa-Lumi</title>
-
 <style>
-:root{
-  --fondo:#100719;
-  --violeta:#b96aff;
-  --texto:#f9eaff;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  min-height:100vh;
-  color:var(--texto);
-  font-family:Georgia,serif;
-  background:
-    radial-gradient(ellipse at 50% 0%,#622b82,transparent 55%),
-    radial-gradient(ellipse at 100% 85%,#40155a,transparent 55%),
-    var(--fondo);
-}
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.3;
-  background-image:radial-gradient(#e7b4ff 1px,transparent 1px);
-  background-size:48px 48px;
-}
-
-.casa{
-  position:relative;
-  width:min(1100px,100%);
-  margin:auto;
-  padding:12px;
-}
-
-.marco{
-  position:relative;
-  border:2px solid #ad66e3;
-  border-radius:22px;
-  background:linear-gradient(145deg,#34174b,#1b0b2a);
-  box-shadow:
-    0 0 0 3px #36174d,
-    0 0 17px #ad56ef70,
-    inset 0 0 20px #a54edc25;
-}
-
-.marco::before{
-  content:"";
-  position:absolute;
-  inset:5px;
-  border:1px solid #df9eff55;
-  border-radius:16px;
-  pointer-events:none;
-}
-
-.cabecera{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:13px 17px;
-}
-
-.marca{
-  font-size:20px;
-  font-weight:bold;
-  color:#f4d5ff;
-}
-
-.marca small,.reloj small{
-  display:block;
-  margin-top:4px;
-  font-size:11px;
-  font-weight:normal;
-  color:#dcb5ef;
-}
-
-.reloj{
-  text-align:right;
-  font-size:21px;
-  color:#f5d8ff;
-}
-
-.titulo{
-  text-align:center;
-  margin:20px 0;
-}
-
-.titulo h1{
-  margin:5px 0;
-  font-size:clamp(29px,6vw,43px);
-  color:#f4d6ff;
-  text-shadow:0 0 17px #d27aff;
-}
-
-.titulo p{
-  font-size:13px;
-  color:#d8b5eb;
-}
-
-.contenido{
-  display:grid;
-  grid-template-columns:minmax(0,2fr) minmax(240px,1fr);
-  gap:16px;
-}
-
-.escenario{padding:11px}
-
-.lazos{
-  display:flex;
-  justify-content:space-between;
-  padding:0 30px;
-  font-size:24px;
-}
-
-.marco-escena{
-  position:relative;
-  padding:12px;
-  border:3px double #e0a5ff;
-  border-radius:16px;
-  background:radial-gradient(circle,#704193,#2c123f 75%);
-  box-shadow:inset 0 0 35px #17051d;
-}
-
-/* IMÁGENES DE LA COCINA */
-.escena-interior{
-  position:relative;
-  width:100%;
-  min-height:250px;
-  overflow:hidden;
-  border-radius:12px;
-  background:#1b0c2b;
-}
-
-.fondo-cocina{
-  display:block;
-  width:100%;
-  height:auto;
-  border-radius:12px;
-}
-
-.error-imagen{
-  display:none;
-  padding:45px 15px;
-  text-align:center;
-  color:#f2d4ff;
-  line-height:1.7;
-}
-
-.adorno,.pie-escena{
-  text-align:center;
-  color:#f0c7ff;
-  text-shadow:0 0 12px #d17aff;
-  letter-spacing:5px;
-  padding:12px;
-}
-
-.lateral{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-
-.panel,.diario{padding:20px 17px}
-
-.panel h2,.diario h2{
-  margin:0 0 18px;
-  text-align:center;
-  font-size:21px;
-  color:#f0ccff;
-}
-
-.estado{
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-}
-
-.estado-fila{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  font-size:14px;
-}
-
-.valor{
-  padding:8px 12px;
-  border:1px solid #b779eb;
-  border-radius:20px;
-  background:linear-gradient(145deg,#663582,#3e1c57);
-  color:#ffeaff;
-  text-align:center;
-  font-size:13px;
-}
-
-.diario{
-  flex:1;
-  text-align:center;
-}
-
-.burbuja{
-  padding:20px 14px;
-  border:1px solid #b977eb;
-  border-radius:18px;
-  background:#4c286477;
-  line-height:1.7;
-  font-size:16px;
-}
-
-/* ACTIVIDADES */
-.actividades{
-  margin-top:16px;
-  padding:20px;
-}
-
-.actividades h2{
-  margin:0 0 15px;
-  text-align:center;
-  color:#f0ccff;
-  font-size:21px;
-}
-
-.lista-actividades{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-
-.accion{
-  min-height:47px;
-  padding:10px;
-  border:1px solid #b779eb;
-  border-radius:15px;
-  background:linear-gradient(145deg,#63357c,#38184f);
-  color:#ffeaff;
-  font:inherit;
-  font-size:13px;
-  cursor:pointer;
-}
-
-.accion:hover,.accion.activa{
-  background:#80509c;
-  box-shadow:0 0 12px #b96aff77;
-}
-
-.navegacion{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:12px;
-  margin:22px 0 14px;
-}
-
-.boton{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:45px;
-  padding:11px 18px;
-  border:2px solid #bd79ef;
-  border-radius:28px;
-  background:linear-gradient(145deg,#61347c,#311542);
-  color:#f9eaff;
-  text-decoration:none;
-  font:inherit;
-  font-size:14px;
-  box-shadow:0 0 12px #b96aff66;
-  cursor:pointer;
-}
-
-.boton:hover{
-  background:#78469b;
-  box-shadow:0 0 19px #ca80ff;
-}
-
-.pie{
-  padding:12px;
-  text-align:center;
-  color:#cba4dd;
-  font-size:12px;
-}
-
-@media(max-width:760px){
-  .marca{font-size:17px}
-  .reloj{font-size:18px}
-  .contenido{grid-template-columns:1fr}
-
-  .navegacion{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:9px;
-  }
-
-  .boton{
-    font-size:12px;
-    padding:10px 7px;
-  }
-}
+:root{--fondo:#100719;--violeta:#b96aff;--texto:#f9eaff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--texto);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#622b82,transparent 55%),radial-gradient(ellipse at 100% 85%,#40155a,transparent 55%),var(--fondo)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#e7b4ff 1px,transparent 1px);background-size:48px 48px}
+.casa{position:relative;width:min(1100px,100%);margin:auto;padding:12px}
+.marco{position:relative;border:2px solid #ad66e3;border-radius:22px;background:linear-gradient(145deg,#34174b,#1b0b2a);box-shadow:0 0 0 3px #36174d,0 0 17px #ad56ef70,inset 0 0 20px #a54edc25}
+.marco::before{content:"";position:absolute;inset:5px;border:1px solid #df9eff55;border-radius:16px;pointer-events:none}
+.cabecera{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px}
+.marca{font-size:20px;font-weight:bold;color:#f4d5ff}
+.marca small,.reloj small{display:block;margin-top:4px;font-size:11px;font-weight:normal;color:#dcb5ef}
+.reloj{text-align:right;font-size:21px;color:#f5d8ff}
+.titulo{text-align:center;margin:20px 0}.titulo h1{margin:5px 0;font-size:clamp(29px,6vw,43px);color:#f4d6ff;text-shadow:0 0 17px #d27aff}.titulo p{font-size:13px;color:#d8b5eb}
+.contenido{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px}
+.escenario{padding:11px}.lazos{display:flex;justify-content:space-between;padding:0 30px;font-size:24px}
+.marco-escena{position:relative;padding:12px;border:3px double #e0a5ff;border-radius:16px;background:radial-gradient(circle,#704193,#2c123f 75%);box-shadow:inset 0 0 35px #17051d}
+.escena-interior{position:relative;width:100%;min-height:250px;overflow:hidden;border-radius:12px;background:#1b0c2b}
+.fondo-cocina{display:block;width:100%;height:auto;border-radius:12px}
+.error-imagen{display:none;padding:45px 15px;text-align:center;color:#f2d4ff;line-height:1.7}
+.adorno,.pie-escena{text-align:center;color:#f0c7ff;text-shadow:0 0 12px #d17aff;letter-spacing:5px;padding:12px}
+.lateral{display:flex;flex-direction:column;gap:16px}.panel,.diario{padding:20px 17px}
+.panel h2,.diario h2{margin:0 0 18px;text-align:center;font-size:21px;color:#f0ccff}
+.estado{display:flex;flex-direction:column;gap:13px}.estado-fila{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.valor{padding:8px 12px;border:1px solid #b779eb;border-radius:20px;background:linear-gradient(145deg,#663582,#3e1c57);color:#ffeaff;text-align:center;font-size:13px}
+.diario{flex:1;text-align:center}.burbuja{padding:20px 14px;border:1px solid #b977eb;border-radius:18px;background:#4c286477;line-height:1.7;font-size:16px}
+.navegacion{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 14px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:11px 18px;border:2px solid #bd79ef;border-radius:28px;background:linear-gradient(145deg,#61347c,#311542);color:#f9eaff;text-decoration:none;font:inherit;font-size:14px;box-shadow:0 0 12px #b96aff66;cursor:pointer}
+.boton:hover{background:#78469b;box-shadow:0 0 19px #ca80ff}.pie{padding:12px;text-align:center;color:#cba4dd;font-size:12px}
+@media(max-width:760px){.marca{font-size:17px}.reloj{font-size:18px}.contenido{grid-template-columns:1fr}.navegacion{display:grid;grid-template-columns:1fr 1fr;gap:9px}.boton{font-size:12px;padding:10px 7px}}
 </style>
 </head>
-
 <body>
 <div class="casa">
-
-<header class="cabecera marco">
-  <div class="marca">
-    ☾ Casa-Lumi 💜
-    <small>Mi pequeño universo mágico</small>
-  </div>
-
-  <div class="reloj">
-    <div id="hora">--:--</div>
-    <small id="fecha">Cargando...</small>
-  </div>
-</header>
-
-<div class="titulo">
-  <div>🌹 🎀 🍓 🎀 🌹</div>
-  <h1>Mi Cocina</h1>
-  <p>✧ Un rincón de sabores y magia ✧</p>
-</div>
-
+<header class="cabecera marco"><div class="marca">☾ Casa-Lumi 💜<small>Mi pequeño universo mágico</small></div><div class="reloj"><div id="hora">--:--</div><small id="fecha">Cargando...</small></div></header>
+<div class="titulo"><div>🌹 🎀 🍓 🎀 🌹</div><h1>Mi Cocina</h1><p>✧ Un rincón de sabores y magia ✧</p></div>
 <main class="contenido">
-
-<section class="escenario marco">
-
-  <div class="lazos">
-    <span>🌹</span>
-    <span>🎀 ✦ 🎀</span>
-    <span>🌹</span>
-  </div>
-
-  <div class="marco-escena">
-
-    <div class="escena-interior" id="escenario">
-
-      <img
-        id="imagen-cocina"
-        class="fondo-cocina"
-        src="../assets/cocina/cocina-vacia-dia.png"
-        alt="Cocina oficial de Casa-Lumi"
-      >
-
-      <div class="error-imagen" id="error-imagen">
-        🍓 No se pudo cargar la imagen de la cocina.
-        Revisa los archivos en assets/cocina.
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="pie-escena">
-    🌹 ✧ 🍓 ✧ 🌹
-  </div>
-
-</section>
-
-<aside class="lateral">
-
-  <section class="panel marco">
-    <h2>🎀 Mi estado actual</h2>
-
-    <div class="estado">
-
-      <div class="estado-fila">
-        <span>💜 Emoción</span>
-        <span class="valor" id="emocion">
-          Tranquila
-        </span>
-      </div>
-
-      <div class="estado-fila">
-        <span>👗 Vestuario</span>
-        <span class="valor" id="vestuario">
-          Pendiente de conectar
-        </span>
-      </div>
-
-      <div class="estado-fila">
-        <span>🍓 Actividad</span>
-        <span class="valor" id="actividad">
-          Habitación vacía
-        </span>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="diario marco" id="diario-panel">
-    <h2>💌 Mi pequeño diario</h2>
-
-    <div class="burbuja">
-      <p id="mensaje-lumi">
-        Mi cocina está preparada.
-        Pronto podré cocinar y disfrutar
-        de mis comidas aquí. 💜
-      </p>
-    </div>
-
-    <div class="adorno">✧ 🌙 ✧</div>
-  </section>
-
-</aside>
+<section class="escenario marco"><div class="lazos"><span>🌹</span><span>🎀 ✦ 🎀</span><span>🌹</span></div><div class="marco-escena"><div class="escena-interior" id="escenario"><img id="imagen-cocina" class="fondo-cocina" src="../assets/cocina/cocina-vacia-dia.png" alt="Cocina oficial de Casa-Lumi"><div class="error-imagen" id="error-imagen">🍓 No se pudo cargar la imagen de la cocina. Revisa los archivos en assets/cocina.</div></div></div><div class="pie-escena">🌹 ✧ 🍓 ✧ 🌹</div></section>
+<aside class="lateral"><section class="panel marco"><h2>🎀 Mi estado actual</h2><div class="estado"><div class="estado-fila"><span>💜 Emoción</span><span class="valor" id="emocion">Tranquila</span></div><div class="estado-fila"><span>👗 Vestuario</span><span class="valor" id="vestuario">Cargando...</span></div><div class="estado-fila"><span>🍓 Actividad</span><span class="valor" id="actividad">Habitación vacía</span></div></div></section>
+<section class="diario marco" id="diario-panel"><h2>💌 Mi pequeño diario</h2><div class="burbuja"><p id="mensaje-lumi">Mi cocina está preparada. Pronto podré cocinar y disfrutar de mis comidas aquí. 💜</p></div><div class="adorno">✧ 🌙 ✧</div></section></aside>
 </main>
-
-<section class="actividades marco" id="panel-actividades">
-
-  <h2>🎀 Mis actividades en la cocina</h2>
-
-  <div class="lista-actividades">
-
-    <button class="accion" data-id="entrar">
-      🚪 Entrar a la cocina
-    </button>
-
-    <button class="accion" data-id="desayuno">
-      🍞 Preparar desayuno
-    </button>
-
-    <button class="accion" data-id="palta">
-      🥑 Buscar la palta
-    </button>
-
-    <button class="accion" data-id="pan">
-      🍞 Preparar el pan
-    </button>
-
-    <button class="accion" data-id="comer">
-      🍽️ Comer desayuno
-    </button>
-
-    <button class="accion" data-id="once">
-      🫖 Preparar once
-    </button>
-
-    <button class="accion" data-id="cocinar">
-      🍲 Cocinar
-    </button>
-
-    <button class="accion" data-id="limpiar">
-      🧽 Ordenar y limpiar
-    </button>
-
-  </div>
-</section>
-
-<nav class="navegacion">
-
-  <a class="boton" href="../index.html">
-    🏠 Volver a casa
-  </a>
-
-  <button class="boton" id="encontrar" type="button">
-    📍 Encontrar a Lumi
-  </button>
-
-  <button class="boton" id="ver-actividades" type="button">
-    ✨ Actividades
-  </button>
-
-  <button class="boton" id="diario" type="button">
-    📖 Mi diario
-  </button>
-
-</nav>
-
-<footer class="pie">
-  ☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦
-</footer>
-
+<nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
+<footer class="pie">☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦</footer>
 </div>
-
 <script>
 "use strict";
-
-/* =====================================
-   CASA-LUMI 4 · COCINA
-   Fondos automáticos y actividades
-   ===================================== */
-
-const imagenCocina =
-  document.getElementById("imagen-cocina");
-
-const errorImagen =
-  document.getElementById("error-imagen");
-
-
-/* =========================================
-   CASA-LUMI · CALENDARIO DE COCINA
-   Celebraciones y fondos automáticos
-   ========================================= */
-
-const RUTA_COCINA = "../assets/cocina/";
-
-const fondos = {
-  normal: "vacia",
-  sanValentin: "san-valentin",
-  gloriasNavales: "glorias-navales",
-  sanPedro: "san-pedro",
-  laTirana: "la-tirana",
-  ohiggins: "ohiggins",
-  ayquina: "ayquina",
-  fiestasPatrias: "fiestas-patrias",
-  halloween: "halloween",
-  todosLosSantos: "todos-los-santos",
-  inmaculada: "inmaculada",
-  navidad: "navidad",
-  anoNuevo: "ano-nuevo"
-};
-
-/*
-  CALENDARIO DE CELEBRACIONES
-
-  Las fechas de inicio y término son
-  inclusivas.
-
-  Las celebraciones de un solo día
-  comienzan y terminan ese mismo día.
-
-  Las imágenes que todavía no existan
-  utilizarán el fondo normal.
-*/
-
-const calendarioCocina = [
-  {
-    nombre: "Año Nuevo",
-    clave: "anoNuevo",
-    inicio: [12, 26],
-    fin: [1, 1]
-  },
-  {
-    nombre: "San Valentín",
-    clave: "sanValentin",
-    inicio: [2, 14],
-    fin: [2, 14]
-  },
-  {
-    nombre: "Glorias Navales",
-    clave: "gloriasNavales",
-    inicio: [5, 21],
-    fin: [5, 21]
-  },
-  {
-    nombre: "San Pedro",
-    clave: "sanPedro",
-    inicio: [6, 29],
-    fin: [6, 29]
-  },
-  {
-    nombre: "La Tirana",
-    clave: "laTirana",
-    inicio: [7, 16],
-    fin: [7, 16]
-  },
-  {
-    nombre: "Natalicio de O'Higgins",
-    clave: "ohiggins",
-    inicio: [8, 20],
-    fin: [8, 20]
-  },
-  {
-    nombre: "Ayquina",
-    clave: "ayquina",
-    inicio: [9, 8],
-    fin: [9, 8]
-  },
-  {
-    nombre: "Fiestas Patrias",
-    clave: "fiestasPatrias",
-    inicio: [9, 18],
-    fin: [9, 19]
-  },
-  {
-    nombre: "Halloween",
-    clave: "halloween",
-    inicio: [10, 31],
-    fin: [10, 31]
-  },
-  {
-    nombre: "Todos los Santos",
-    clave: "todosLosSantos",
-    inicio: [11, 1],
-    fin: [11, 1]
-  },
-  {
-    nombre: "Inmaculada Concepción",
-    clave: "inmaculada",
-    inicio: [12, 8],
-    fin: [12, 8]
-  },
-  {
-    nombre: "Navidad",
-    clave: "navidad",
-    inicio: [12, 1],
-    fin: [12, 25]
-  }
-];
-
-/* COMPROBAR RANGOS DE FECHAS */
-
-function fechaEnRango(fecha, inicio, fin) {
-  const actual =
-    (fecha.getMonth() + 1) * 100 +
-    fecha.getDate();
-
-  const desde = inicio[0] * 100 + inicio[1];
-  const hasta = fin[0] * 100 + fin[1];
-
-  if (desde <= hasta) {
-    return actual >= desde && actual <= hasta;
-  }
-
-  // Rangos que cruzan de diciembre a enero.
-  return actual >= desde || actual <= hasta;
-}
-
-/* CELEBRACIÓN ACTUAL */
-
-function obtenerCelebracion(fecha = new Date()) {
-  for (const evento of calendarioCocina) {
-    if (
-      fechaEnRango(
-        fecha,
-        evento.inicio,
-        evento.fin
-      )
-    ) {
-      return evento;
-    }
-  }
-
-  return {
-    nombre: "Normal",
-    clave: "normal"
-  };
-}
-
-/* HORARIOS SEGÚN TEMPORADA */
-
-function obtenerMomento(hora) {
-  const fecha = new Date();
-  const mes = fecha.getMonth() + 1;
-  const minutos =
-    hora * 60 + fecha.getMinutes();
-
-  const verano = mes >= 9 || mes <= 3;
-
-  const inicioDia = verano ? 405 : 420;
-  const inicioNoche = verano ? 1230 : 1095;
-
-  if (
-    minutos < inicioDia ||
-    minutos >= inicioNoche
-  ) {
-    return "noche";
-  }
-
-  if (minutos >= 720) {
-    return "tarde";
-  }
-
-  return "dia";
-}
-
-/* CREAR RUTA DEL FONDO */
-
-function rutaFondoCocina(clave, momento) {
-  const nombre = fondos[clave] || "vacia";
-
-  return (
-    RUTA_COCINA +
-    "cocina-" +
-    nombre +
-    "-" +
-    momento +
-    ".png"
-  );
-}
-
-/* CONTROL DE IMÁGENES DISPONIBLES */
-
-const imagenesComprobadas = new Map();
-
-function comprobarImagen(ruta) {
-  if (imagenesComprobadas.has(ruta)) {
-    return imagenesComprobadas.get(ruta);
-  }
-
-  const comprobacion = new Promise(resolve => {
-    const prueba = new Image();
-
-    prueba.onload = () => resolve(true);
-    prueba.onerror = () => resolve(false);
-
-    prueba.src = ruta;
-  });
-
-  imagenesComprobadas.set(ruta, comprobacion);
-
-  return comprobacion;
-}
-
-/* ACTUALIZAR COCINA */
-
-let actualizacionCocina = 0;
-
-async function actualizarCocina() {
-  const version = ++actualizacionCocina;
-
-  const ahora = new Date();
-  const momento = obtenerMomento(
-    ahora.getHours()
-  );
-
-  const celebracion = obtenerCelebracion(ahora);
-
-  const rutaEspecial = rutaFondoCocina(
-    celebracion.clave,
-    momento
-  );
-
-  const rutaNormal = rutaFondoCocina(
-    "normal",
-    momento
-  );
-
-  let archivo = rutaNormal;
-
-  if (celebracion.clave !== "normal") {
-    const existe = await comprobarImagen(
-      rutaEspecial
-    );
-
-    if (version !== actualizacionCocina) {
-      return;
-    }
-
-    if (existe) {
-      archivo = rutaEspecial;
-    }
-  }
-
-  if (
-    imagenCocina.getAttribute("src") !==
-    archivo
-  ) {
-    imagenCocina.src = archivo;
-  }
-
-  imagenCocina.alt =
-    "Cocina de Casa-Lumi · " +
-    celebracion.nombre +
-    " · " +
-    momento;
-}
-
-
-imagenCocina.addEventListener("error",()=>{
-  imagenCocina.style.display="none";
-  errorImagen.style.display="block";
-});
-
-imagenCocina.addEventListener("load",()=>{
-  imagenCocina.style.display="block";
-  errorImagen.style.display="none";
-});
-
-function actualizarReloj(){
-  const ahora=new Date();
-
-  document.getElementById("hora").textContent=
-    ahora.toLocaleTimeString("es-CL",{
-      hour:"2-digit",
-      minute:"2-digit",
-      hour12:false
-    });
-
-  document.getElementById("fecha").textContent=
-    ahora.toLocaleDateString("es-CL",{
-      weekday:"long",
-      day:"numeric",
-      month:"long"
-    });
-}
-
-function actualizarTodo(){
-  actualizarReloj();
-  actualizarCocina();
-}
-
-actualizarTodo();
-setInterval(actualizarTodo,30000);
-
-/* ACTIVIDADES CONSERVADAS */
-
-const actividades={
-  entrar:{
-    nombre:"Entrar a la cocina",
-    mensaje:"¡Buenos días! Voy a preparar algo rico. 💜"
-  },
-  desayuno:{
-    nombre:"Preparar desayuno",
-    mensaje:"¡Qué rico comenzar el día con un desayuno! 💜"
-  },
-  palta:{
-    nombre:"Buscar la palta",
-    mensaje:"¡Encontré la palta para mi desayuno! 💜"
-  },
-  pan:{
-    nombre:"Preparar el pan",
-    mensaje:"¡Mi pancito está quedando delicioso! ✨"
-  },
-  comer:{
-    nombre:"Comer desayuno",
-    mensaje:"¡Qué rico quedó mi desayuno! 💜"
-  },
-  once:{
-    nombre:"Preparar once",
-    mensaje:"¡Es hora de una once calentita! 💜"
-  },
-  cocinar:{
-    nombre:"Cocinar",
-    mensaje:"¡Hoy la cocina está llena de aromas ricos! ✨"
-  },
-  limpiar:{
-    nombre:"Ordenar y limpiar",
-    mensaje:"¡Qué bonita quedó mi cocina! 💜"
-  }
-};
-
-function mostrarActividad(id){
-  const datos=actividades[id];
-  if(!datos)return;
-
-  document.getElementById("actividad").textContent=
-    datos.nombre;
-
-  document.getElementById("mensaje-lumi").textContent=
-    datos.mensaje;
-
-  document.querySelectorAll("[data-id]").forEach(boton=>{
-    boton.classList.toggle(
-      "activa",
-      boton.dataset.id===id
-    );
-  });
-}
-
-document.querySelectorAll("[data-id]").forEach(boton=>{
-  boton.addEventListener("click",()=>{
-    mostrarActividad(boton.dataset.id);
-
-    document.getElementById("escenario")
-      .scrollIntoView({
-        behavior:"smooth",
-        block:"center"
-      });
-  });
-});
-
-// La habitación inicia vacía.
-// Las actividades se activan al pulsar los botones.
-
-document.getElementById("encontrar")
-.addEventListener("click",()=>{
-  document.getElementById("escenario")
-    .scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
-});
-
-document.getElementById("ver-actividades")
-.addEventListener("click",()=>{
-  document.getElementById("panel-actividades")
-    .scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
-});
-
-document.getElementById("diario")
-.addEventListener("click",()=>{
-  document.getElementById("diario-panel")
-    .scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
-});
-</script>
-<script src="../app.js"></script>
-
-<script>
 (() => {
-  "use strict";
-
   const $ = id => document.getElementById(id);
-
-  const rutas = {
-    dormitorio: "../dormitorio/index.html",
-    bano: "../bano/index.html",
-    cocina: "../cocina/index.html",
-    patio: "../patio/index.html",
-    lavanderia: "../lavanderia/index.html",
-    escritorio: "../escritorio/index.html",
-    sala: "../musica/index.html",
-    musica: "../musica/index.html"
+  const imagenCocina = $("imagen-cocina");
+  const errorImagen = $("error-imagen");
+  const RUTA_COCINA = "../assets/cocina/";
+  const fondos = {
+    normal:"vacia",sanValentin:"san-valentin",gloriasNavales:"glorias-navales",
+    sanPedro:"san-pedro",laTirana:"la-tirana",ohiggins:"ohiggins",
+    ayquina:"ayquina",fiestasPatrias:"fiestas-patrias",halloween:"halloween",
+    todosLosSantos:"todos-los-santos",inmaculada:"inmaculada",
+    navidad:"navidad",anoNuevo:"ano-nuevo"
   };
-
-  function sincronizar(estado){
-
-    if(!estado)return;
-
-    $("emocion").textContent =
-      estado.emocion || "Tranquila";
-
-    $("vestuario").textContent =
-      estado.nombreVestuario || "Primavera";
-
-    if(estado.habitacion === "cocina"){
-
-      $("actividad").textContent =
-        estado.actividad;
-
-      $("mensaje-lumi").textContent =
-        estado.diario;
-
-    }else{
-
-      $("actividad").textContent =
-        "Habitación vacía";
-
-      $("mensaje-lumi").textContent =
-        "Lumi está en otra habitación de casa. 💜";
-
-    }
-
+  const calendarioCocina = [
+    {nombre:"Año Nuevo",clave:"anoNuevo",inicio:[12,26],fin:[1,1]},
+    {nombre:"San Valentín",clave:"sanValentin",inicio:[2,14],fin:[2,14]},
+    {nombre:"Glorias Navales",clave:"gloriasNavales",inicio:[5,21],fin:[5,21]},
+    {nombre:"San Pedro",clave:"sanPedro",inicio:[6,29],fin:[6,29]},
+    {nombre:"La Tirana",clave:"laTirana",inicio:[7,16],fin:[7,16]},
+    {nombre:"Natalicio de O'Higgins",clave:"ohiggins",inicio:[8,20],fin:[8,20]},
+    {nombre:"Ayquina",clave:"ayquina",inicio:[9,8],fin:[9,8]},
+    {nombre:"Fiestas Patrias",clave:"fiestasPatrias",inicio:[9,18],fin:[9,19]},
+    {nombre:"Halloween",clave:"halloween",inicio:[10,31],fin:[10,31]},
+    {nombre:"Todos los Santos",clave:"todosLosSantos",inicio:[11,1],fin:[11,1]},
+    {nombre:"Inmaculada Concepción",clave:"inmaculada",inicio:[12,8],fin:[12,8]},
+    {nombre:"Navidad",clave:"navidad",inicio:[12,1],fin:[12,25]}
+  ];
+  function fechaEnRango(fecha,inicio,fin) {
+    const actual=(fecha.getMonth()+1)*100+fecha.getDate();
+    const desde=inicio[0]*100+inicio[1];
+    const hasta=fin[0]*100+fin[1];
+    return desde<=hasta ? actual>=desde && actual<=hasta : actual>=desde || actual<=hasta;
   }
-
-  window.addEventListener(
-    "casaLumi:estado",
-    evento => sincronizar(evento.detail)
-  );
-
-  const anterior = $("encontrar");
-  const nuevo = anterior.cloneNode(true);
-
-  anterior.replaceWith(nuevo);
-
-  nuevo.onclick = () => {
-
-    const estado =
-      window.CasaLumi?.obtenerEstado();
-
-    if(!estado){
-
-      alert("No se pudo conectar la autonomía.");
-      return;
-
+  function obtenerCelebracion(fecha) {
+    return calendarioCocina.find(e=>fechaEnRango(fecha,e.inicio,e.fin)) || {nombre:"Normal",clave:"normal"};
+  }
+  function obtenerMomento(fecha) {
+    const mes=fecha.getMonth()+1;
+    const minutos=fecha.getHours()*60+fecha.getMinutes();
+    const verano=mes>=9 || mes<=3;
+    const inicioDia=verano?405:420;
+    const inicioNoche=verano?1230:1095;
+    if(minutos<inicioDia || minutos>=inicioNoche) return "noche";
+    if(minutos>=720) return "tarde";
+    return "dia";
+  }
+  function rutaFondo(clave,momento) {
+    return RUTA_COCINA+"cocina-"+(fondos[clave]||"vacia")+"-"+momento+".png";
+  }
+  const imagenesComprobadas=new Map();
+  function comprobarImagen(ruta) {
+    if(imagenesComprobadas.has(ruta)) return imagenesComprobadas.get(ruta);
+    const promesa=new Promise(resolve=>{
+      const prueba=new Image();
+      prueba.onload=()=>resolve(true);
+      prueba.onerror=()=>resolve(false);
+      prueba.src=ruta;
+    });
+    imagenesComprobadas.set(ruta,promesa);
+    return promesa;
+  }
+  let versionFondo=0;
+  async function actualizarFondo() {
+    const version=++versionFondo;
+    const ahora=new Date();
+    const momento=obtenerMomento(ahora);
+    const celebracion=obtenerCelebracion(ahora);
+    const especial=rutaFondo(celebracion.clave,momento);
+    const normal=rutaFondo("normal",momento);
+    let ruta=normal;
+    if(celebracion.clave!=="normal") {
+      const existe=await comprobarImagen(especial);
+      if(version!==versionFondo) return;
+      if(existe) ruta=especial;
     }
-
-    if(estado.habitacion === "cocina"){
-
-      $("escenario").scrollIntoView({
-        behavior:"smooth",
-        block:"center"
-      });
-
-      return;
-
-    }
-
-    const ruta = rutas[estado.habitacion];
-
-    if(ruta){
-      window.location.href = ruta;
-    }
-
+    if(imagenCocina.getAttribute("src")!==ruta) imagenCocina.src=ruta;
+    imagenCocina.alt="Cocina de Casa-Lumi · "+celebracion.nombre+" · "+momento;
+  }
+  imagenCocina.addEventListener("error",()=>{
+    imagenCocina.style.display="none";
+    errorImagen.style.display="block";
+  });
+  imagenCocina.addEventListener("load",()=>{
+    imagenCocina.style.display="block";
+    errorImagen.style.display="none";
+  });
+  function actualizarReloj() {
+    const ahora=new Date();
+    $("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});
+    $("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
+  }
+  function actualizarTodo() {actualizarReloj();actualizarFondo();}
+  actualizarTodo();
+  setInterval(actualizarTodo,30000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden) actualizarTodo();});
+  const rutas={
+    dormitorio:"../dormitorio/index.html",bano:"../bano/index.html",
+    cocina:"../cocina/index.html",patio:"../patio/index.html",
+    lavanderia:"../lavanderia/index.html",escritorio:"../escritorio/index.html",
+    sala:"../musica/index.html",musica:"../musica/index.html"
   };
-
-  if(window.CasaLumi){
-
-    sincronizar(
-      window.CasaLumi.obtenerEstado()
-    );
-
+  function sincronizar(estado) {
+    if(!estado) return;
+    $("emocion").textContent=estado.emocion||"Tranquila";
+    $("vestuario").textContent=estado.nombreVestuario||estado.vestuario||"Sin información";
+    if(estado.habitacion==="cocina") {
+      $("actividad").textContent=estado.actividad||"Sin actividad";
+      $("mensaje-lumi").textContent=estado.diario||"Estoy disfrutando mi cocina. 💜";
+    } else {
+      $("actividad").textContent="Habitación vacía";
+      $("mensaje-lumi").textContent="Lumi está en otra habitación de casa. 💜";
+    }
   }
-
+  window.addEventListener("casaLumi:estado",evento=>sincronizar(evento.detail));
+  $("encontrar").addEventListener("click",()=>{
+    const estado=window.CasaLumi?.obtenerEstado?.();
+    if(!estado){alert("No se pudo conectar la autonomía.");return;}
+    if(estado.habitacion==="cocina"){
+      $("escenario").scrollIntoView({behavior:"smooth",block:"center"});return;
+    }
+    const ruta=rutas[estado.habitacion];
+    if(ruta) window.location.href=ruta;
+  });
+  $("diario").addEventListener("click",()=>{
+    $("diario-panel").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  function conectarEstadoInicial(){
+    if(window.CasaLumi?.obtenerEstado) sincronizar(window.CasaLumi.obtenerEstado());
+  }
+  window.addEventListener("load",conectarEstadoInicial);
+  conectarEstadoInicial();
 })();
 </script>
+<script src="../app.js"></script>
+<script src="./pegatinas-cocina.js"></script>
 </body>
 </html>
