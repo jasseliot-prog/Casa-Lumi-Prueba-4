@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,755 +5,77 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#160b25">
 <title>Mi Dormitorio | Casa-Lumi</title>
-
 <style>
-:root{
-  --fondo:#100719;
-  --oscuro:#1d0c2b;
-  --panel:#2c123f;
-  --violeta:#b96aff;
-  --rosa:#f1b8ff;
-  --texto:#f9eaff;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  min-height:100vh;
-  color:var(--texto);
-  font-family:Georgia,serif;
-  background:
-    radial-gradient(ellipse at 50% 0%,#622b82 0%,transparent 55%),
-    radial-gradient(ellipse at 100% 85%,#40155a,transparent 55%),
-    var(--fondo);
-}
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.35;
-  background-image:
-    radial-gradient(#e7b4ff 1px,transparent 1px),
-    radial-gradient(#b66aff 1px,transparent 1px);
-  background-size:48px 48px,79px 79px;
-  background-position:0 0,20px 30px;
-}
-
-.casa{
-  position:relative;
-  width:min(1100px,100%);
-  margin:auto;
-  padding:12px;
-}
-
-.marco{
-  position:relative;
-  isolation:isolate;
-  border:2px solid #ad66e3;
-  border-radius:22px;
-  background:linear-gradient(145deg,#34174b,#1b0b2a);
-  box-shadow:
-    0 0 0 3px #36174d,
-    0 0 17px #ad56ef70,
-    inset 0 0 20px #a54edc25;
-}
-
-.marco::before{
-  content:"";
-  position:absolute;
-  inset:5px;
-  border:1px solid #df9eff55;
-  border-radius:16px;
-  pointer-events:none;
-}
-
-.adorno{
-  color:#f0c7ff;
-  text-shadow:0 0 12px #d17aff;
-  text-align:center;
-  letter-spacing:5px;
-}
-
-.cabecera{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:13px 17px;
-  margin-bottom:14px;
-}
-
-.marca{
-  font-size:20px;
-  font-weight:bold;
-  color:#f4d5ff;
-}
-
-.marca small{
-  display:block;
-  margin-top:4px;
-  font-size:11px;
-  font-weight:normal;
-  color:#dcb5ef;
-}
-
-.reloj{
-  text-align:right;
-  font-size:21px;
-  color:#f5d8ff;
-}
-
-.reloj small{
-  display:block;
-  font-size:11px;
-  margin-top:4px;
-}
-
-.titulo{
-  text-align:center;
-  margin:16px 0 20px;
-}
-
-.titulo .corona{
-  font-size:25px;
-  margin-bottom:3px;
-}
-
-.titulo h1{
-  margin:0;
-  font-size:clamp(29px,6vw,43px);
-  color:#f4d6ff;
-  text-shadow:0 0 17px #d27aff;
-}
-
-.titulo p{
-  margin:8px 0 0;
-  font-size:13px;
-  color:#d8b5eb;
-}
-
-.contenido{
-  display:grid;
-  grid-template-columns:minmax(0,2fr) minmax(240px,1fr);
-  gap:16px;
-}
-
-.escenario{padding:11px}
-
-.marco-escena{
-  position:relative;
-  padding:11px;
-  border:3px double #e0a5ff;
-  border-radius:16px;
-  background:
-    radial-gradient(circle at center,#704193,#2c123f 75%);
-  box-shadow:
-    inset 0 0 35px #17051d,
-    0 0 12px #c47aff55;
-}
-
-.esquinas{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  z-index:2;
-}
-
-.esquinas span{
-  position:absolute;
-  font-size:25px;
-  color:#f5caff;
-  text-shadow:0 0 12px #d78bff;
-}
-
-.esquinas span:nth-child(1){top:4px;left:8px}
-.esquinas span:nth-child(2){top:4px;right:8px}
-.esquinas span:nth-child(3){bottom:4px;left:8px}
-.esquinas span:nth-child(4){bottom:4px;right:8px}
-
-.lazos{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:0 30px;
-  margin-bottom:5px;
-  font-size:24px;
-}
-
-/* FONDOS OFICIALES DEL DORMITORIO */
-.escena-interior{
-  position:relative;
-  width:100%;
-  min-height:250px;
-  overflow:hidden;
-  border-radius:12px;
-  background:#1b0c2b;
-}
-
-.fondo-dormitorio{
-  display:block;
-  width:100%;
-  height:auto;
-  border-radius:12px;
-}
-
-.error-imagen{
-  display:none;
-  padding:50px 15px;
-  text-align:center;
-  color:#f2d4ff;
-  line-height:1.7;
-}
-
-.pie-escena{
-  text-align:center;
-  padding:13px 0 3px;
-  font-size:20px;
-  color:#edbfff;
-}
-
-.lateral{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-
-.panel{
-  padding:20px 17px;
-}
-
-.panel h2{
-  margin:0 0 18px;
-  text-align:center;
-  font-size:21px;
-  color:#f0ccff;
-}
-
-.estado{
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-}
-
-.estado-fila{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  font-size:14px;
-}
-
-.valor{
-  padding:8px 12px;
-  border:1px solid #b779eb;
-  border-radius:20px;
-  background:linear-gradient(145deg,#663582,#3e1c57);
-  color:#ffeaff;
-  text-align:center;
-  font-size:13px;
-}
-
-.diario{
-  padding:20px;
-  flex:1;
-  text-align:center;
-}
-
-.diario h2{
-  margin:0 0 15px;
-  color:#f0ccff;
-  font-size:21px;
-}
-
-.burbuja{
-  padding:20px 14px;
-  border:1px solid #b977eb;
-  border-radius:18px;
-  background:#4c286477;
-  line-height:1.7;
-  font-size:16px;
-}
-
-.navegacion{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:12px;
-  margin:22px 0 14px;
-}
-
-.boton{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  min-height:45px;
-  padding:11px 18px;
-  border:2px solid #bd79ef;
-  border-radius:28px;
-  background:linear-gradient(145deg,#61347c,#311542);
-  color:#f9eaff;
-  text-decoration:none;
-  font:inherit;
-  font-size:14px;
-  box-shadow:0 0 12px #b96aff66;
-  cursor:pointer;
-}
-
-.boton:hover{
-  background:#78469b;
-  box-shadow:0 0 19px #ca80ff;
-}
-
-.pie{
-  padding:12px;
-  text-align:center;
-  color:#cba4dd;
-  font-size:12px;
-}
-
-@media(max-width:760px){
-  .casa{padding:10px}
-  .cabecera{padding:12px}
-  .marca{font-size:17px}
-  .reloj{font-size:18px}
-
-  .contenido{
-    grid-template-columns:1fr;
-    gap:14px;
-  }
-
-  .titulo{margin:15px 0}
-  .escenario{padding:8px}
-  .marco-escena{padding:8px}
-
-  .lateral{
-    display:grid;
-    grid-template-columns:1fr;
-  }
-
-  .panel{padding:16px}
-
-  .navegacion{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:9px;
-  }
-
-  .boton{
-    font-size:12px;
-    padding:10px 7px;
-  }
-}
-
-@media(prefers-reduced-motion:no-preference){
-  .titulo .corona{
-    animation:flotar 4s ease-in-out infinite;
-  }
-
-  @keyframes flotar{
-    0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-5px)}
-  }
-}
+:root{--fondo:#100719;--oscuro:#1d0c2b;--panel:#2c123f;--violeta:#b96aff;--rosa:#f1b8ff;--texto:#f9eaff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--texto);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#622b82 0%,transparent 55%),radial-gradient(ellipse at 100% 85%,#40155a,transparent 55%),var(--fondo)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#e7b4ff 1px,transparent 1px),radial-gradient(#b66aff 1px,transparent 1px);background-size:48px 48px,79px 79px;background-position:0 0,20px 30px}
+.casa{position:relative;width:min(1100px,100%);margin:auto;padding:12px}
+.marco{position:relative;isolation:isolate;border:2px solid #ad66e3;border-radius:22px;background:linear-gradient(145deg,#34174b,#1b0b2a);box-shadow:0 0 0 3px #36174d,0 0 17px #ad56ef70,inset 0 0 20px #a54edc25}
+.marco::before{content:"";position:absolute;inset:5px;border:1px solid #df9eff55;border-radius:16px;pointer-events:none}
+.adorno{color:#f0c7ff;text-shadow:0 0 12px #d17aff;text-align:center;letter-spacing:5px}
+.cabecera{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px;margin-bottom:14px}
+.marca{font-size:20px;font-weight:bold;color:#f4d5ff}.marca small{display:block;margin-top:4px;font-size:11px;font-weight:normal;color:#dcb5ef}
+.reloj{text-align:right;font-size:21px;color:#f5d8ff}.reloj small{display:block;font-size:11px;margin-top:4px}
+.titulo{text-align:center;margin:16px 0 20px}.titulo .corona{font-size:25px;margin-bottom:3px}.titulo h1{margin:0;font-size:clamp(29px,6vw,43px);color:#f4d6ff;text-shadow:0 0 17px #d27aff}.titulo p{margin:8px 0 0;font-size:13px;color:#d8b5eb}
+.contenido{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px}.escenario{padding:11px}
+.marco-escena{position:relative;padding:11px;border:3px double #e0a5ff;border-radius:16px;background:radial-gradient(circle at center,#704193,#2c123f 75%);box-shadow:inset 0 0 35px #17051d,0 0 12px #c47aff55}
+.esquinas{position:absolute;inset:0;pointer-events:none;z-index:2}.esquinas span{position:absolute;font-size:25px;color:#f5caff;text-shadow:0 0 12px #d78bff}.esquinas span:nth-child(1){top:4px;left:8px}.esquinas span:nth-child(2){top:4px;right:8px}.esquinas span:nth-child(3){bottom:4px;left:8px}.esquinas span:nth-child(4){bottom:4px;right:8px}
+.lazos{display:flex;justify-content:space-between;align-items:center;padding:0 30px;margin-bottom:5px;font-size:24px}
+.escena-interior{position:relative;width:100%;min-height:250px;overflow:hidden;border-radius:12px;background:#1b0c2b}.fondo-dormitorio{display:block;width:100%;height:auto;border-radius:12px}.error-imagen{display:none;padding:50px 15px;text-align:center;color:#f2d4ff;line-height:1.7}
+.pie-escena{text-align:center;padding:13px 0 3px;font-size:20px;color:#edbfff}.lateral{display:flex;flex-direction:column;gap:16px}.panel{padding:20px 17px}.panel h2{margin:0 0 18px;text-align:center;font-size:21px;color:#f0ccff}.estado{display:flex;flex-direction:column;gap:13px}.estado-fila{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.valor{padding:8px 12px;border:1px solid #b779eb;border-radius:20px;background:linear-gradient(145deg,#663582,#3e1c57);color:#ffeaff;text-align:center;font-size:13px}
+.diario{padding:20px;flex:1;text-align:center}.diario h2{margin:0 0 15px;color:#f0ccff;font-size:21px}.burbuja{padding:20px 14px;border:1px solid #b977eb;border-radius:18px;background:#4c286477;line-height:1.7;font-size:16px}
+.navegacion{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 14px}.boton{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:45px;padding:11px 18px;border:2px solid #bd79ef;border-radius:28px;background:linear-gradient(145deg,#61347c,#311542);color:#f9eaff;text-decoration:none;font:inherit;font-size:14px;box-shadow:0 0 12px #b96aff66;cursor:pointer}.boton:hover{background:#78469b;box-shadow:0 0 19px #ca80ff}.pie{padding:12px;text-align:center;color:#cba4dd;font-size:12px}
+@media(max-width:760px){.casa{padding:10px}.cabecera{padding:12px}.marca{font-size:17px}.reloj{font-size:18px}.contenido{grid-template-columns:1fr;gap:14px}.titulo{margin:15px 0}.escenario{padding:8px}.marco-escena{padding:8px}.lateral{display:grid;grid-template-columns:1fr}.panel{padding:16px}.navegacion{display:grid;grid-template-columns:1fr 1fr;gap:9px}.boton{font-size:12px;padding:10px 7px}}
+@media(prefers-reduced-motion:no-preference){.titulo .corona{animation:flotar 4s ease-in-out infinite}@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}}
 </style>
 </head>
-
 <body>
 <div class="casa">
-
-<!-- CABECERA -->
-<header class="cabecera marco">
-  <div class="marca">
-    ☾ Casa-Lumi 💜
-    <small>Mi pequeño universo mágico</small>
-  </div>
-
-  <div class="reloj">
-    <div id="hora">--:--</div>
-    <small id="fecha">Cargando...</small>
-  </div>
-</header>
-
-<!-- TÍTULO -->
-<div class="titulo">
-  <div class="corona">🎀 ☾ 🎀</div>
-  <h1>Mi Dormitorio</h1>
-  <p>✧ Mi refugio entre estrellas ✧</p>
-</div>
-
+<header class="cabecera marco"><div class="marca">☾ Casa-Lumi 💜<small>Mi pequeño universo mágico</small></div><div class="reloj"><div id="hora">--:--</div><small id="fecha">Cargando...</small></div></header>
+<div class="titulo"><div class="corona">🎀 ☾ 🎀</div><h1>Mi Dormitorio</h1><p>✧ Mi refugio entre estrellas ✧</p></div>
 <main class="contenido">
-
-  <!-- ESCENARIO -->
-  <section class="escenario marco">
-
-    <div class="lazos">
-      <span>🌹</span>
-      <span>🎀 ✦ 🎀</span>
-      <span>🌹</span>
-    </div>
-
-    <div class="marco-escena">
-
-      <div class="esquinas">
-        <span>✦</span>
-        <span>✦</span>
-        <span>✦</span>
-        <span>✦</span>
-      </div>
-
-      <div class="escena-interior" id="escenario">
-
-        <img
-          id="imagen-dormitorio"
-          class="fondo-dormitorio"
-          src="../assets/dormitorio/dormitorio-vacio-dia.png"
-          alt="Dormitorio oficial de Casa-Lumi"
-        >
-
-        <div class="error-imagen" id="error-imagen">
-          🌙 No se pudo cargar el fondo del dormitorio.
-          Revisa que las imágenes estén en
-          assets/dormitorio.
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="pie-escena">
-      🌹 ✧ ☾ ✧ 🌹
-    </div>
-
-  </section>
-
-  <!-- PANELES -->
-  <aside class="lateral">
-
-    <section class="panel marco">
-      <h2>🎀 Mi estado actual</h2>
-
-      <div class="estado">
-
-        <div class="estado-fila">
-          <span>💜 Emoción</span>
-          <span class="valor" id="emocion">
-            Tranquila
-          </span>
-        </div>
-
-        <div class="estado-fila">
-          <span>👗 Vestuario</span>
-          <span class="valor" id="vestuario">
-            Pendiente de conectar
-          </span>
-        </div>
-
-        <div class="estado-fila">
-          <span>⭐ Actividad</span>
-          <span class="valor" id="actividad">
-            Habitación vacía
-          </span>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="diario marco" id="diario-panel">
-      <h2>💌 Mi pequeño diario</h2>
-
-      <div class="burbuja">
-        <p id="mensaje-lumi">
-          Mi dormitorio está preparado.
-          Pronto podré disfrutar de mis actividades aquí. 💜
-        </p>
-      </div>
-
-      <div class="adorno">✧ 🌹 ✧</div>
-    </section>
-
-  </aside>
-
+<section class="escenario marco"><div class="lazos"><span>🌹</span><span>🎀 ✦ 🎀</span><span>🌹</span></div><div class="marco-escena"><div class="esquinas"><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div><div class="escena-interior" id="escenario"><img id="imagen-dormitorio" class="fondo-dormitorio" src="../assets/dormitorio/dormitorio-vacio-dia.png" alt="Dormitorio oficial de Casa-Lumi"><div class="error-imagen" id="error-imagen">🌙 No se pudo cargar el fondo del dormitorio. Revisa que las imágenes estén en assets/dormitorio.</div></div></div><div class="pie-escena">🌹 ✧ ☾ ✧ 🌹</div></section>
+<aside class="lateral"><section class="panel marco"><h2>🎀 Mi estado actual</h2><div class="estado"><div class="estado-fila"><span>💜 Emoción</span><span class="valor" id="emocion">Tranquila</span></div><div class="estado-fila"><span>👗 Vestuario</span><span class="valor" id="vestuario">Cargando...</span></div><div class="estado-fila"><span>⭐ Actividad</span><span class="valor" id="actividad">Habitación vacía</span></div></div></section>
+<section class="diario marco" id="diario-panel"><h2>💌 Mi pequeño diario</h2><div class="burbuja"><p id="mensaje-lumi">Mi dormitorio está preparado. Pronto podré disfrutar de mis actividades aquí. 💜</p></div><div class="adorno">✧ 🌹 ✧</div></section></aside>
 </main>
-
-<!-- NAVEGACIÓN -->
-<nav class="navegacion">
-
-  <a class="boton" href="../index.html">
-    🏠 Volver a casa
-  </a>
-
-  <button class="boton" id="encontrar" type="button">
-    📍 Encontrar a Lumi
-  </button>
-
-  <button class="boton" id="actividades" type="button">
-    ✨ Actividades
-  </button>
-
-  <button class="boton" id="diario" type="button">
-    📖 Mi diario
-  </button>
-
-</nav>
-
-<footer class="pie">
-  ☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦
-</footer>
-
+<nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="actividades" type="button">✨ Actividades</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
+<footer class="pie">☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦</footer>
 </div>
-
 <script>
 "use strict";
-
-/* =====================================
-   CASA-LUMI 4 · DORMITORIO
-   Cambio automático de fondos
-   ===================================== */
-
-const imagenDormitorio =
-  document.getElementById("imagen-dormitorio");
-
-const errorImagen =
-  document.getElementById("error-imagen");
-
-// RUTAS REALES DEL REPOSITORIO
-const fondos = {
-  dia: "../assets/dormitorio/dormitorio-vacio-dia.png",
-  tarde: "../assets/dormitorio/dormitorio-vacio-tarde.png",
-  noche: "../assets/dormitorio/dormitorio-vacio-noche.png"
-};
-
-// HORARIOS
-// Día:   07:00 a 17:59
-// Tarde: 18:00 a 20:59
-// Noche: 21:00 a 06:59
-
-function obtenerMomento(hora){
-  if(hora>=7 && hora<18){
-    return "dia";
-  }
-
-  if(hora>=18 && hora<21){
-    return "tarde";
-  }
-
-  return "noche";
-}
-
-// CAMBIO AUTOMÁTICO DE ESCENARIO
-function actualizarDormitorio(){
-  const ahora=new Date();
-  const momento=obtenerMomento(ahora.getHours());
-  const archivo=fondos[momento];
-
-  if(imagenDormitorio.getAttribute("src")!==archivo){
-    imagenDormitorio.src=archivo;
-  }
-
-  imagenDormitorio.alt=
-    "Dormitorio de Casa-Lumi durante la "+momento;
-}
-
-// SI FALLA UNA IMAGEN
-imagenDormitorio.addEventListener("error",()=>{
-  imagenDormitorio.style.display="none";
-  errorImagen.style.display="block";
-});
-
-// SI CARGA CORRECTAMENTE
-imagenDormitorio.addEventListener("load",()=>{
-  imagenDormitorio.style.display="block";
-  errorImagen.style.display="none";
-});
-
-// RELOJ
-function actualizarReloj(){
-  const ahora=new Date();
-
-  document.getElementById("hora").textContent=
-    ahora.toLocaleTimeString("es-CL",{
-      hour:"2-digit",
-      minute:"2-digit",
-      hour12:false
-    });
-
-  document.getElementById("fecha").textContent=
-    ahora.toLocaleDateString("es-CL",{
-      weekday:"long",
-      day:"numeric",
-      month:"long"
-    });
-}
-
-// ACTUALIZACIÓN GENERAL
-// El reloj se actualiza aquí.
-// Los fondos los controla fondos-dormitorio.js.
-
-function actualizarTodo(){
-  actualizarReloj();
-}
-
-actualizarTodo();
-setInterval(actualizarTodo,30000);
-
-// ENCONTRAR A LUMI
-document.getElementById("encontrar")
-.addEventListener("click",()=>{
-  document.getElementById("escenario")
-    .scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
-
-  alert(
-    "El dormitorio está conectado. La ubicación autónoma de Lumi se integrará próximamente."
-  );
-});
-
-// ACTIVIDADES
-document.getElementById("actividades")
-.addEventListener("click",()=>{
-  alert(
-    "Las actividades autónomas del dormitorio todavía están pendientes de conexión."
-  );
-});
-
-// DIARIO
-document.getElementById("diario")
-.addEventListener("click",()=>{
-  document.getElementById("diario-panel")
-    .scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
-});
-</script>
-<script src="../app.js"></script>
-
-<script>
 (() => {
- "use strict";
+  const $ = id => document.getElementById(id);
+  const rutas = {dormitorio:"../dormitorio/index.html",bano:"../bano/index.html",cocina:"../cocina/index.html",patio:"../patio/index.html",lavanderia:"../lavanderia/index.html",escritorio:"../escritorio/index.html",sala:"../musica/index.html",musica:"../musica/index.html"};
+  function actualizarReloj(){const ahora=new Date();$("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});$("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});}
+  actualizarReloj();setInterval(actualizarReloj,30000);
+  const imagen=$("imagen-dormitorio");
+  imagen.addEventListener("error",()=>{imagen.style.display="none";$("error-imagen").style.display="block";});
+  imagen.addEventListener("load",()=>{imagen.style.display="block";$("error-imagen").style.display="none";});
+  function pijama(estado){const ropa=String(estado.nombreVestuario||estado.vestuario||"").toLowerCase();if(ropa.includes("pijama")&&ropa.includes("invierno"))return "Pijama de invierno";if(ropa.includes("pijama")&&ropa.includes("verano"))return "Pijama de verano";const mes=new Date().getMonth()+1;return mes>=9||mes<=3?"Pijama de verano":"Pijama de invierno";}
+  function sincronizar(estado){if(!estado)return;$("emocion").textContent=estado.emocion||"Tranquila";$("vestuario").textContent=pijama(estado);if(estado.habitacion==="dormitorio"){$("actividad").textContent=estado.actividad||"Descansando";$("mensaje-lumi").textContent=estado.diario||"Estoy en mi dormitorio. 💜";}else{$("actividad").textContent="Habitación vacía";$("mensaje-lumi").textContent="Lumi está en otra habitación de casa. 💜";}}
+  window.addEventListener("casaLumi:estado",evento=>sincronizar(evento.detail));
+  $("encontrar").addEventListener("click",()=>{const estado=window.CasaLumi?.obtenerEstado?.();if(!estado){alert("No se pudo conectar la autonomía.");return;}if(estado.habitacion==="dormitorio"){$("escenario").scrollIntoView({behavior:"smooth",block:"center"});return;}const ruta=rutas[estado.habitacion];if(ruta)window.location.href=ruta;else alert("No se encontró la habitación actual de Lumi.");});
+  $("actividades").addEventListener("click",()=>{alert("Actividades del dormitorio (automáticas):
 
- const $ = id => document.getElementById(id);
+🌙 Dormir
+📖 Leer
+🧺 Ordenar
+💜 Descansar
+🌅 Despertar
+👗 Cambiarse de pijama
+🛏️ Hacer la cama
 
- const rutas = {
-  dormitorio: "../dormitorio/index.html",
-  bano: "../bano/index.html",
-  cocina: "../cocina/index.html",
-  patio: "../patio/index.html",
-  lavanderia: "../lavanderia/index.html",
-  escritorio: "../escritorio/index.html",
-  sala: "../musica/index.html",
-  musica: "../musica/index.html"
- };
-
- function sincronizar(estado){
-
-  if(!estado)return;
-
-  $("emocion").textContent =
-   estado.emocion || "Tranquila";
-
-  $("vestuario").textContent =
-   estado.nombreVestuario || "Primavera";
-
-  if(estado.habitacion === "dormitorio"){
-
-   $("actividad").textContent =
-    estado.actividad;
-
-   $("mensaje-lumi").textContent =
-    estado.diario;
-
-  }else{
-
-   $("actividad").textContent =
-    "Habitación vacía";
-
-   $("mensaje-lumi").textContent =
-    "Lumi está en otra habitación de casa. 💜";
-
-  }
-
- }
-
- window.addEventListener(
-  "casaLumi:estado",
-  evento => sincronizar(evento.detail)
- );
-
- const anterior = $("encontrar");
- const nuevo = anterior.cloneNode(true);
-
- anterior.replaceWith(nuevo);
-
- nuevo.onclick = () => {
-
-  const estado =
-   window.CasaLumi?.obtenerEstado();
-
-  if(!estado){
-
-   alert("No se pudo conectar la autonomía.");
-   return;
-
-  }
-
-  if(estado.habitacion === "dormitorio"){
-
-   $("escenario").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-   });
-
-   return;
-
-  }
-
-  const ruta = rutas[estado.habitacion];
-
-  if(ruta){
-   window.location.href = ruta;
-  }
-
- };
-
- const actividadesAnterior = $("actividades");
-
- const actividadesNuevo =
-  actividadesAnterior.cloneNode(true);
-
- actividadesAnterior.replaceWith(
-  actividadesNuevo
- );
-
- actividadesNuevo.onclick = () => {
-
-  alert(
-   "Actividades autónomas del dormitorio:\n\n" +
-   "🌙 Dormir\n" +
-   "💜 Descansar\n" +
-   "👗 Cambiarse de ropa"
-  );
-
- };
-
- if(window.CasaLumi){
-
-  sincronizar(
-   window.CasaLumi.obtenerEstado()
-  );
-
- 
-
-  
+Lumi elige sola cuándo realizarlas.");});
+  $("diario").addEventListener("click",()=>$("diario-panel").scrollIntoView({behavior:"smooth",block:"center"}));
+  function iniciar(){if(window.CasaLumi?.obtenerEstado)sincronizar(window.CasaLumi.obtenerEstado());}
+  window.addEventListener("load",iniciar);
+  iniciar();
 })();
 </script>
+<script src="../app.js"></script>
 <script src="./fondos-dormitorio.js"></script>
+<script src="./pegatinas-dormitorio.js"></script>
 </body>
 </html>
+
