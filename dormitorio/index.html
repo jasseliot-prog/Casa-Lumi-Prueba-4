@@ -39,37 +39,71 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
 <aside class="lateral"><section class="panel marco"><h2>🎀 Mi estado actual</h2><div class="estado"><div class="estado-fila"><span>💜 Emoción</span><span class="valor" id="emocion">Tranquila</span></div><div class="estado-fila"><span>👗 Vestuario</span><span class="valor" id="vestuario">Cargando...</span></div><div class="estado-fila"><span>⭐ Actividad</span><span class="valor" id="actividad">Habitación vacía</span></div></div></section>
 <section class="diario marco" id="diario-panel"><h2>💌 Mi pequeño diario</h2><div class="burbuja"><p id="mensaje-lumi">Mi dormitorio está preparado. Pronto podré disfrutar de mis actividades aquí. 💜</p></div><div class="adorno">✧ 🌹 ✧</div></section></aside>
 </main>
-<nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="actividades" type="button">✨ Actividades</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
+<nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
 <footer class="pie">☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦</footer>
 </div>
 <script>
 "use strict";
 (() => {
   const $ = id => document.getElementById(id);
-  const rutas = {dormitorio:"../dormitorio/index.html",bano:"../bano/index.html",cocina:"../cocina/index.html",patio:"../patio/index.html",lavanderia:"../lavanderia/index.html",escritorio:"../escritorio/index.html",sala:"../musica/index.html",musica:"../musica/index.html"};
-  function actualizarReloj(){const ahora=new Date();$("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});$("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});}
-  actualizarReloj();setInterval(actualizarReloj,30000);
+  const rutas = {
+    dormitorio:"../dormitorio/index.html",
+    bano:"../bano/index.html",
+    cocina:"../cocina/index.html",
+    patio:"../patio/index.html",
+    lavanderia:"../lavanderia/index.html",
+    escritorio:"../escritorio/index.html",
+    // Ajustar esta ruta cuando se confirme la carpeta de Sala de estar lunar.
+    sala:null,
+    musica:"../musica/index.html"
+  };
+  function actualizarReloj(){
+    const ahora=new Date();
+    $("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});
+    $("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
+  }
+  actualizarReloj();
+  setInterval(actualizarReloj,30000);
   const imagen=$("imagen-dormitorio");
   imagen.addEventListener("error",()=>{imagen.style.display="none";$("error-imagen").style.display="block";});
   imagen.addEventListener("load",()=>{imagen.style.display="block";$("error-imagen").style.display="none";});
-  function pijama(estado){const ropa=String(estado.nombreVestuario||estado.vestuario||"").toLowerCase();if(ropa.includes("pijama")&&ropa.includes("invierno"))return "Pijama de invierno";if(ropa.includes("pijama")&&ropa.includes("verano"))return "Pijama de verano";const mes=new Date().getMonth()+1;return mes>=9||mes<=3?"Pijama de verano":"Pijama de invierno";}
-  function sincronizar(estado){if(!estado)return;$("emocion").textContent=estado.emocion||"Tranquila";$("vestuario").textContent=pijama(estado);if(estado.habitacion==="dormitorio"){$("actividad").textContent=estado.actividad||"Descansando";$("mensaje-lumi").textContent=estado.diario||"Estoy en mi dormitorio. 💜";}else{$("actividad").textContent="Habitación vacía";$("mensaje-lumi").textContent="Lumi está en otra habitación de casa. 💜";}}
+  function pijama(estado){
+    const ropa=String(estado.nombreVestuario||estado.vestuario||"").toLowerCase();
+    if(ropa.includes("pijama")&&ropa.includes("invierno"))return "Pijama de invierno";
+    if(ropa.includes("pijama")&&ropa.includes("verano"))return "Pijama de verano";
+    const mes=new Date().getMonth()+1;
+    return mes>=9||mes<=3?"Pijama de verano":"Pijama de invierno";
+  }
+  function sincronizar(estado){
+    if(!estado)return;
+    if(estado.habitacion==="dormitorio"){
+      $("emocion").textContent=estado.emocion||"Tranquila";
+      $("vestuario").textContent=pijama(estado);
+      $("actividad").textContent=estado.actividad||"Descansando";
+      $("mensaje-lumi").textContent=estado.diario||"Estoy en mi dormitorio. 💜";
+    }else{
+      $("emocion").textContent="—";
+      $("vestuario").textContent="—";
+      $("actividad").textContent="Habitación vacía";
+      $("mensaje-lumi").textContent="Lumi está en otra habitación de casa. 💜";
+    }
+  }
   window.addEventListener("casaLumi:estado",evento=>sincronizar(evento.detail));
-  $("encontrar").addEventListener("click",()=>{const estado=window.CasaLumi?.obtenerEstado?.();if(!estado){alert("No se pudo conectar la autonomía.");return;}if(estado.habitacion==="dormitorio"){$("escenario").scrollIntoView({behavior:"smooth",block:"center"});return;}const ruta=rutas[estado.habitacion];if(ruta)window.location.href=ruta;else alert("No se encontró la habitación actual de Lumi.");});
-  $("actividades").addEventListener("click",()=>{alert("Actividades del dormitorio (automáticas):
-
-🌙 Dormir
-📖 Leer
-🧺 Ordenar
-💜 Descansar
-🌅 Despertar
-👗 Cambiarse de pijama
-🛏️ Hacer la cama
-
-Lumi elige sola cuándo realizarlas.");});
+  $("encontrar").addEventListener("click",()=>{
+    const estado=window.CasaLumi?.obtenerEstado?.();
+    if(!estado){alert("No se pudo conectar la autonomía.");return;}
+    if(estado.habitacion==="dormitorio"){
+      $("escenario").scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    const ruta=rutas[estado.habitacion];
+    if(ruta)window.location.href=ruta;
+    else alert("La ruta de la habitación actual de Lumi aún necesita configurarse.");
+  });
   $("diario").addEventListener("click",()=>$("diario-panel").scrollIntoView({behavior:"smooth",block:"center"}));
   function iniciar(){if(window.CasaLumi?.obtenerEstado)sincronizar(window.CasaLumi.obtenerEstado());}
   window.addEventListener("load",iniciar);
+  window.addEventListener("pageshow",iniciar);
   iniciar();
 })();
 </script>
@@ -78,4 +112,3 @@ Lumi elige sola cuándo realizarlas.");});
 <script src="./pegatinas-dormitorio.js"></script>
 </body>
 </html>
-
