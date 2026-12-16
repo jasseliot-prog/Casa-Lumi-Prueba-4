@@ -32,152 +32,124 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;ba
 <div class="titulo"><div>🌹 🎀 🌱 🎀 🌹</div><h1>Mi Patio Jardín</h1><p>✧ Un rincón de naturaleza, tranquilidad y magia ✧</p></div>
 <main class="contenido">
 <section class="escenario marco"><div class="lazos"><span>🌹</span><span>🎀 ✦ 🎀</span><span>🌹</span></div><div class="marco-escena"><div class="jardin" id="escenario"><img id="imagen-patio" class="fondo-patio" alt="Patio jardín de Casa-Lumi"><div class="error-imagen" id="error-imagen">🌱 No se pudo cargar el fondo del patio. Revisa los archivos en assets/patio.</div></div></div><div class="pie-escena">🌹 ✧ 🌱 ✧ 🌹</div></section>
-<aside class="lateral"><section class="panel marco"><h2>🎀 Estado del jardín</h2><div class="estado"><div class="estado-fila"><span>🌙 Ambiente</span><span class="valor" id="ambiente">Cargando...</span></div><div class="estado-fila"><span>🌱 Escena</span><span class="valor">Patio vacío</span></div><div class="estado-fila"><span>✨ Actividad de Lumi</span><span class="valor" id="actividad">Pendiente de conexión</span></div></div></section><section class="diario marco" id="diario-panel"><h2>💌 Diario del jardín</h2><div class="burbuja"><p id="mensaje">Un pequeño rincón donde florece la magia. 🌸💜</p></div><div class="adorno">✧ 🌙 ✧</div></section></aside>
+<aside class="lateral"><section class="panel marco"><h2>🎀 Estado del jardín</h2><div class="estado"><div class="estado-fila"><span>🌙 Ambiente</span><span class="valor" id="ambiente">Cargando...</span></div><div class="estado-fila"><span>🌱 Escena</span><span class="valor" id="escena-estado">Patio vacío</span></div><div class="estado-fila"><span>💜 Emoción de Lumi</span><span class="valor" id="emocion">—</span></div><div class="estado-fila"><span>👗 Vestuario</span><span class="valor" id="vestuario">—</span></div><div class="estado-fila"><span>✨ Actividad de Lumi</span><span class="valor" id="actividad">Habitación vacía</span></div></div></section><section class="diario marco" id="diario-panel"><h2>💌 Diario del jardín</h2><div class="burbuja"><p id="mensaje">Lumi está en otra habitación de casa. 💜</p></div><div class="adorno">✧ 🌙 ✧</div></section></aside>
 </main>
 <nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="ver-patio" type="button">🌱 Ver jardín</button><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
 <footer class="pie">☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦</footer>
 </div>
 <script>
 "use strict";
-/* CASA-LUMI 4 · PATIO JARDÍN
-   Fondos automáticos sin modificar la autonomía de ../app.js.
-   Si un fondo festivo no existe, se conserva el fondo normal. */
+/* Fondos y estado del patio. Lulú conserva su sistema independiente. */
+(() => {
 const $=id=>document.getElementById(id);
 const imagenPatio=$("imagen-patio");
 const errorImagen=$("error-imagen");
 const base="../assets/patio/";
-const nombresNormales={
-  dia:["patio-vacio-dia.png","patio_vacio_dia.png"],
-  tarde:["patio-vacio-tarde.png","patio_vacio_tarde.png"],
-  noche:["patio-vacio-noche.png","patio_vacio_noche.png"]
-};
-const nombresFestivos={
-  "navidad":["navidad","navideño","navideno"],
-  "ano-nuevo":["ano-nuevo","año-nuevo","anio-nuevo"],
-  "san-valentin":["san-valentin","san_valentin"],
-  "glorias-navales":["glorias-navales"],
-  "san-pedro":["san-pedro"],
-  "la-tirana":["la-tirana"],
-  "ohiggins":["ohiggins","o-higgins"],
-  "ayquina":["ayquina"],
-  "fiestas-patrias":["fiestas-patrias"],
-  "halloween":["halloween"],
-  "todos-los-santos":["todos-los-santos"],
-  "inmaculada":["inmaculada"]
-};
+const nombresNormales={dia:["patio-vacio-dia.png","patio_vacio_dia.png"],tarde:["patio-vacio-tarde.png","patio_vacio_tarde.png"],noche:["patio-vacio-noche.png","patio_vacio_noche.png"]};
+const nombresFestivos={"navidad":["navidad","navideño","navideno"],"ano-nuevo":["ano-nuevo","año-nuevo","anio-nuevo"],"san-valentin":["san-valentin","san_valentin"],"glorias-navales":["glorias-navales"],"san-pedro":["san-pedro"],"la-tirana":["la-tirana"],"ohiggins":["ohiggins","o-higgins"],"ayquina":["ayquina"],"fiestas-patrias":["fiestas-patrias"],"halloween":["halloween"],"todos-los-santos":["todos-los-santos"],"inmaculada":["inmaculada"]};
 function celebracion(fecha){
-  const mes=fecha.getMonth()+1,dia=fecha.getDate();
-  if(mes===12&&dia<=25)return "navidad";
-  if((mes===12&&dia>=26)||(mes===1&&dia===1))return "ano-nuevo";
-  if(mes===2&&dia===14)return "san-valentin";
-  if(mes===5&&dia===21)return "glorias-navales";
-  if(mes===6&&dia===29)return "san-pedro";
-  if(mes===7&&dia===16)return "la-tirana";
-  if(mes===8&&dia===20)return "ohiggins";
-  if(mes===9&&dia===8)return "ayquina";
-  if(mes===9&&(dia===18||dia===19))return "fiestas-patrias";
-  if(mes===10&&dia===31)return "halloween";
-  if(mes===11&&dia===1)return "todos-los-santos";
-  if(mes===12&&dia===8)return "inmaculada";
-  return null;
+ const mes=fecha.getMonth()+1,dia=fecha.getDate();
+ if(mes===12&&dia<=25)return "navidad";
+ if((mes===12&&dia>=26)||(mes===1&&dia===1))return "ano-nuevo";
+ if(mes===2&&dia===14)return "san-valentin";
+ if(mes===5&&dia===21)return "glorias-navales";
+ if(mes===6&&dia===29)return "san-pedro";
+ if(mes===7&&dia===16)return "la-tirana";
+ if(mes===8&&dia===20)return "ohiggins";
+ if(mes===9&&dia===8)return "ayquina";
+ if(mes===9&&(dia===18||dia===19))return "fiestas-patrias";
+ if(mes===10&&dia===31)return "halloween";
+ if(mes===11&&dia===1)return "todos-los-santos";
+ if(mes===12&&dia===8)return "inmaculada";
+ return null;
 }
 function obtenerMomento(fecha){
-  const mes=fecha.getMonth()+1;
-  const verano=mes>=9||mes<=3;
-  const minutos=fecha.getHours()*60+fecha.getMinutes();
-  const inicioDia=verano?6*60+45:7*60;
-  const inicioNoche=verano?20*60+30:18*60+15;
-  if(minutos<inicioDia||minutos>=inicioNoche)return "noche";
-  if(minutos>=12*60)return "tarde";
-  return "dia";
+ const mes=fecha.getMonth()+1,verano=mes>=9||mes<=3,minutos=fecha.getHours()*60+fecha.getMinutes();
+ const inicioDia=verano?405:420,inicioNoche=verano?1230:1095;
+ return minutos<inicioDia||minutos>=inicioNoche?"noche":minutos>=720?"tarde":"dia";
 }
 function candidatosDeFondo(festividad,momento){
-  const archivos=[];
-  if(festividad){
-    for(const nombre of nombresFestivos[festividad]||[festividad]){
-      const versiones=[nombre,nombre.replaceAll("-","_")];
-      for(const variante of versiones){
-        // Diferentes convenciones de nombres ya utilizadas en Casa-Lumi.
-        archivos.push(`patio-${variante}-${momento}.png`);
-        archivos.push(`patio_${variante}_${momento}.png`);
-        archivos.push(`patio-${variante}_${momento}.png`);
-        archivos.push(`patio_${variante}-${momento}.png`);
-        archivos.push(`${variante}-${momento}.png`);
-        archivos.push(`${variante}_${momento}.png`);
-        archivos.push(`patio-${momento}-${variante}.png`);
-        archivos.push(`patio_${momento}_${variante}.png`);
-        archivos.push(`patio-${variante}-vacio-${momento}.png`);
-        archivos.push(`patio_${variante}_vacio_${momento}.png`);
-        archivos.push(`patio-vacio-${variante}-${momento}.png`);
-        archivos.push(`patio_vacio_${variante}_${momento}.png`);
-      }
-    }
+ const archivos=[];
+ if(festividad){
+  for(const nombre of nombresFestivos[festividad]||[festividad]){
+   for(const variante of [nombre,nombre.replaceAll("-","_")]){
+    archivos.push(`patio-${variante}-${momento}.png`,`patio_${variante}_${momento}.png`,`patio-${variante}_${momento}.png`,`patio_${variante}-${momento}.png`,`${variante}-${momento}.png`,`${variante}_${momento}.png`,`patio-${momento}-${variante}.png`,`patio_${momento}_${variante}.png`,`patio-${variante}-vacio-${momento}.png`,`patio_${variante}_vacio_${momento}.png`,`patio-vacio-${variante}-${momento}.png`,`patio_vacio_${variante}_${momento}.png`);
+   }
   }
-  archivos.push(...nombresNormales[momento]);
-  if(momento!=="dia")archivos.push(...nombresNormales.dia);
-  return [...new Set(archivos)].map(nombre=>base+nombre);
+ }
+ archivos.push(...nombresNormales[momento]);
+ if(momento!=="dia")archivos.push(...nombresNormales.dia);
+ return [...new Set(archivos)].map(nombre=>base+nombre);
 }
 const disponibilidad=new Map();
 function probarImagen(ruta){
-  if(disponibilidad.has(ruta))return disponibilidad.get(ruta);
-  const resultado=new Promise(resolve=>{
-    const prueba=new Image();
-    prueba.onload=()=>resolve(true);
-    prueba.onerror=()=>resolve(false);
-    prueba.src=ruta;
-  });
-  disponibilidad.set(ruta,resultado);
-  return resultado;
+ if(!disponibilidad.has(ruta))disponibilidad.set(ruta,new Promise(resolve=>{const prueba=new Image();prueba.onload=()=>resolve(true);prueba.onerror=()=>resolve(false);prueba.src=ruta;}));
+ return disponibilidad.get(ruta);
 }
-let revision=0;
-let claveActual="";
+let revision=0,claveActual="";
 async function actualizarPatio(){
-  const ahora=new Date();
-  const momento=obtenerMomento(ahora);
-  const festividad=celebracion(ahora);
-  const clave=`${festividad||"normal"}-${momento}`;
-  const ambientes={dia:"☀️ Día",tarde:"🌇 Tarde",noche:"🌙 Noche"};
-  const mensajes={dia:"Las flores reciben la luz de un nuevo día. 🌸",tarde:"El jardín se llena de suaves colores al atardecer. ✨",noche:"Las estrellas iluminan nuestro pequeño jardín mágico. 🌙"};
-  $("ambiente").textContent=ambientes[momento];
-  // No sobreescribir mensajes que pudiera mostrar el sistema autónomo.
-  if(!$("mensaje").dataset.lumiPersonalizado)$("mensaje").textContent=mensajes[momento];
-  if(clave===claveActual)return;
-  claveActual=clave;
-  const estaRevision=++revision;
-  for(const ruta of candidatosDeFondo(festividad,momento)){
-    if(await probarImagen(ruta)){
-      if(estaRevision!==revision)return;
-      if(imagenPatio.getAttribute("src")!==ruta)imagenPatio.src=ruta;
-      imagenPatio.alt=`Patio jardín de Casa-Lumi: ${momento}${festividad?", "+festividad:""}`;
-      imagenPatio.style.display="block";
-      errorImagen.style.display="none";
-      return;
-    }
+ const ahora=new Date(),momento=obtenerMomento(ahora),festividad=celebracion(ahora),clave=`${festividad||"normal"}-${momento}`;
+ $("ambiente").textContent={dia:"☀️ Día",tarde:"🌇 Tarde",noche:"🌙 Noche"}[momento];
+ if(clave===claveActual)return;
+ claveActual=clave;
+ const estaRevision=++revision;
+ for(const ruta of candidatosDeFondo(festividad,momento)){
+  if(await probarImagen(ruta)){
+   if(estaRevision!==revision)return;
+   if(imagenPatio.getAttribute("src")!==ruta)imagenPatio.src=ruta;
+   imagenPatio.alt=`Patio jardín de Casa-Lumi: ${momento}${festividad?", "+festividad:""}`;
+   imagenPatio.style.display="block";errorImagen.style.display="none";
+   return;
   }
-  if(estaRevision!==revision)return;
-  imagenPatio.style.display="none";
-  errorImagen.style.display="block";
+ }
+ if(estaRevision!==revision)return;
+ imagenPatio.style.display="none";errorImagen.style.display="block";
 }
-imagenPatio.addEventListener("error",()=>{
-  imagenPatio.style.display="none";
-  errorImagen.style.display="block";
-});
-imagenPatio.addEventListener("load",()=>{
-  imagenPatio.style.display="block";
-  errorImagen.style.display="none";
-});
-function actualizarReloj(){
-  const ahora=new Date();
-  $("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});
-  $("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
-}
+imagenPatio.addEventListener("error",()=>{imagenPatio.style.display="none";errorImagen.style.display="block";});
+imagenPatio.addEventListener("load",()=>{imagenPatio.style.display="block";errorImagen.style.display="none";});
+function actualizarReloj(){const ahora=new Date();$("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});$("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});}
 function actualizarTodo(){actualizarReloj();actualizarPatio();}
 $("ver-patio").addEventListener("click",()=>$("escenario").scrollIntoView({behavior:"smooth",block:"center"}));
-$("encontrar").addEventListener("click",()=>$("escenario").scrollIntoView({behavior:"smooth",block:"center"}));
 $("diario").addEventListener("click",()=>$("diario-panel").scrollIntoView({behavior:"smooth",block:"center"}));
-actualizarTodo();
-setInterval(actualizarTodo,30000);
+actualizarTodo();setInterval(actualizarTodo,30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)actualizarTodo();});
+})();
 </script>
 <script src="../app.js"></script>
+<script>
+"use strict";
+(() => {
+ const $=id=>document.getElementById(id);
+ const rutas={dormitorio:"../dormitorio/index.html",bano:"../bano/index.html",cocina:"../cocina/index.html",patio:"../patio/index.html",lavanderia:"../lavanderia/index.html",escritorio:"../escritorio/index.html",sala:"../sala/index.html",musica:"../musica/index.html"};
+ function obtenerEstado(){try{return window.CasaLumi?.obtenerEstado?.()||null;}catch(error){console.warn("Casa-Lumi: no se pudo consultar el estado",error);return null;}}
+ function sincronizar(estado){
+  if(!estado)return;
+  if(estado.habitacion==="patio"){
+   $("escena-estado").textContent="Lumi en el jardín";
+   $("emocion").textContent=estado.emocion||"Tranquila";
+   $("vestuario").textContent=estado.nombreVestuario||estado.vestuario||"Sin información";
+   $("actividad").textContent=estado.actividad||"Disfrutando el jardín";
+   $("mensaje").textContent=estado.diario||"Estoy disfrutando de mi jardín. 💜";
+  }else{
+   $("escena-estado").textContent="Patio vacío";
+   $("emocion").textContent="—";
+   $("vestuario").textContent="—";
+   $("actividad").textContent="Habitación vacía";
+   $("mensaje").textContent="Lumi está en otra habitación de casa. 💜";
+  }
+ }
+ $("encontrar").addEventListener("click",()=>{
+  const estado=obtenerEstado();
+  if(!estado){alert("No se pudo conectar con la autonomía de Lumi.");return;}
+  if(estado.habitacion==="patio"){$("escenario").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  const ruta=rutas[estado.habitacion];
+  if(ruta)window.location.href=ruta;
+  else alert("No se encontró la habitación actual de Lumi.");
+ });
+ window.addEventListener("casaLumi:estado",evento=>sincronizar(evento.detail));
+ sincronizar(obtenerEstado());
+ window.addEventListener("pageshow",()=>sincronizar(obtenerEstado()));
+})();
+</script>
 </body>
 </html>
