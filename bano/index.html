@@ -20,11 +20,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
 .titulo{text-align:center;margin:16px 0 20px}.titulo .corona{font-size:25px;margin-bottom:3px}.titulo h1{margin:0;font-size:clamp(29px,6vw,43px);color:#f4d6ff;text-shadow:0 0 17px #d27aff}.titulo p{margin:8px 0 0;font-size:13px;color:#d8b5eb}
 .contenido{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px}.escenario{padding:11px}
 .marco-escena{position:relative;padding:11px;border:3px double #e0a5ff;border-radius:16px;background:radial-gradient(circle at center,#704193,#2c123f 75%);box-shadow:inset 0 0 35px #17051d,0 0 12px #c47aff55}
-.esquinas{position:absolute;inset:0;pointer-events:none;z-index:2}.esquinas span{position:absolute;font-size:25px;color:#f5caff;text-shadow:0 0 12px #d78bff}.esquinas span:nth-child(1){top:4px;left:8px}.esquinas span:nth-child(2){top:4px;right:8px}.esquinas span:nth-child(3){bottom:4px;left:8px}.esquinas span:nth-child(4){bottom:4px;right:8px}
+.esquinas{position:absolute;inset:0;pointer-events:none;z-index:3}.esquinas span{position:absolute;font-size:25px;color:#f5caff;text-shadow:0 0 12px #d78bff}.esquinas span:nth-child(1){top:4px;left:8px}.esquinas span:nth-child(2){top:4px;right:8px}.esquinas span:nth-child(3){bottom:4px;left:8px}.esquinas span:nth-child(4){bottom:4px;right:8px}
 .lazos{display:flex;justify-content:space-between;align-items:center;padding:0 30px;margin-bottom:5px;font-size:24px}
-/* Mantener los IDs originales para que los fondos y futuras pegatinas funcionen. */
 .escena-interior{position:relative;width:100%;min-height:250px;overflow:hidden;border-radius:12px;background:#1b0c2b}
 .fondo-bano{display:block;width:100%;height:auto;border-radius:12px}
+/* Pegatina superpuesta: conserva la relación espacial del fondo original. */
+.pegatina-bano{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;pointer-events:none}
+[hidden]{display:none!important}
 .error-imagen{display:none;padding:50px 15px;text-align:center;color:#f2d4ff;line-height:1.7}
 .pie-escena{text-align:center;padding:13px 0 3px;font-size:20px;color:#edbfff}
 .lateral{display:flex;flex-direction:column;gap:16px}.panel{padding:20px}.panel h2{margin:0 0 18px;text-align:center;font-size:21px;color:#f0ccff}
@@ -46,6 +48,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
 <div class="marco-escena"><div class="esquinas"><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
 <div class="escena-interior" id="escenario">
 <img id="imagen-bano" class="fondo-bano" src="../assets/bano/bano-vacio-dia.png" alt="Baño oficial de Casa-Lumi">
+<img id="pegatina-lumi" class="pegatina-bano" alt="Lumi realizando su actividad en el baño" hidden>
 <div class="error-imagen" id="error-imagen">🫧 No se pudo cargar el fondo del baño. Revisa los nombres de las imágenes en assets/bano.</div>
 </div></div><div class="pie-escena">🌹 ✧ 🫧 ✧ 🌹</div>
 </section>
@@ -71,6 +74,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
   const $ = id => document.getElementById(id);
   const imagen = $("imagen-bano");
   const error = $("error-imagen");
+  const pegatina = $("pegatina-lumi");
   const rutas = {
     dormitorio:"../dormitorio/index.html",
     bano:"../bano/index.html",
@@ -78,7 +82,24 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
     patio:"../patio/index.html",
     lavanderia:"../lavanderia/index.html",
     escritorio:"../escritorio/index.html",
+    sala:"../musica/index.html",
     musica:"../musica/index.html"
+  };
+
+  // Carpeta que crearemos después de actualizar este index.html.
+  const CARPETA_PEGATINAS = "../assets/bano/pegatinas/";
+  const archivosPegatinas = {
+    verano: {
+      lavar:"bano_pijama_verano_lavar_cara.png",
+      cepillar:"bano_pijama_verano_cepillar_dientes.png",
+      peinar:"bano_pijama_verano_peinarse.png"
+    },
+    invierno: {
+      lavar:"bano_pijama_invierno_lavar_cara.png",
+      cepillar:"bano_pijama_invierno_cepillar_dientes.png",
+      peinar:"bano_pijama_invierno_peinarse.png"
+    },
+    banarse:"bano-banarse.png"
   };
 
   function reloj(){
@@ -99,7 +120,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
 
   function celebracionActual(fecha){
     const mes=fecha.getMonth()+1,dia=fecha.getDate();
-    if(mes===12&&dia<=25)return "navidad";
+    if(mes===12&&dia>=1&&dia<=25)return "navidad";
     if((mes===12&&dia>=30)||(mes===1&&dia===1))return "ano-nuevo";
     if(mes===2&&dia===14)return "san-valentin";
     if(mes===5&&dia===21)return "glorias-navales";
@@ -114,19 +135,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
     return null;
   }
 
-  // Si un fondo especial no existe, usamos el fondo normal.
-  // También intentamos la versión de día/noche cuando no existe la de tarde.
-  const candidatos = (fecha) => {
+  function candidatos(fecha){
     const momento=momentoDelDia(fecha);
     const celebracion=celebracionActual(fecha);
     const momentos=momento==="tarde"?["tarde","dia","noche"]:[momento];
-    const rutas=[];
+    const opciones=[];
     if(celebracion){
-      for(const m of momentos)rutas.push(`../assets/bano/bano-${celebracion}-${m}.png`);
+      for(const m of momentos)opciones.push(`../assets/bano/bano-${celebracion}-${m}.png`);
     }
-    for(const m of momentos)rutas.push(`../assets/bano/bano-vacio-${m}.png`);
-    return [...new Set(rutas)];
-  };
+    for(const m of momentos)opciones.push(`../assets/bano/bano-vacio-${m}.png`);
+    return [...new Set(opciones)];
+  }
 
   let listaFondos=[];
   let indiceFondo=0;
@@ -167,8 +186,50 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
     return mes>=9||mes<=3?"Pijama de verano":"Pijama de invierno";
   }
 
+  function accionBano(actividad){
+    const texto=String(actividad||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    if(/banar|bano|ducha|duchar/.test(texto))return "banarse";
+    if(/lavar.*cara|cara|rostro/.test(texto))return "lavar";
+    if(/cepillar|dientes/.test(texto))return "cepillar";
+    if(/peinar|cabello|pelo/.test(texto))return "peinar";
+    return null;
+  }
+
+  let rutaPegatinaActual="";
+  function ocultarPegatina(){
+    pegatina.hidden=true;
+    pegatina.removeAttribute("src");
+    rutaPegatinaActual="";
+  }
+  pegatina.addEventListener("load",()=>{
+    if(pegatina.getAttribute("src")===rutaPegatinaActual)pegatina.hidden=false;
+  });
+  pegatina.addEventListener("error",()=>{
+    pegatina.hidden=true;
+    console.warn("Pegatina pendiente de subir:",rutaPegatinaActual);
+  });
+  function actualizarPegatina(estado){
+    if(!estado||estado.habitacion!=="bano"){
+      ocultarPegatina();
+      return;
+    }
+    const accion=accionBano(estado.actividad);
+    if(!accion){
+      ocultarPegatina();
+      return;
+    }
+    const estacion=pijama(estado).includes("invierno")?"invierno":"verano";
+    const archivo=accion==="banarse"?archivosPegatinas.banarse:archivosPegatinas[estacion][accion];
+    const ruta=CARPETA_PEGATINAS+archivo;
+    if(ruta===rutaPegatinaActual)return;
+    rutaPegatinaActual=ruta;
+    pegatina.hidden=true;
+    pegatina.src=ruta;
+  }
+
   function sincronizar(estado){
     if(!estado)return;
+    actualizarPegatina(estado);
     if(estado.habitacion==="bano"){
       $("emocion").textContent=estado.emocion||"Tranquila";
       $("vestuario").textContent=pijama(estado);
@@ -190,12 +251,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
       $("escenario").scrollIntoView({behavior:"smooth",block:"center"});
       return;
     }
-    // La Sala de estar lunar tiene una ruta distinta a la sala musical de respaldo.
-    // No la redirigimos erróneamente a música.
-    if(estado.habitacion==="sala"){
-      alert("Lumi está en la Sala de estar lunar. Falta confirmar la ruta de esa sala.");
-      return;
-    }
     const ruta=rutas[estado.habitacion];
     if(ruta)location.href=ruta;
     else alert("No se encontró la ruta de la habitación actual de Lumi.");
@@ -215,3 +270,4 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
 <script src="../app.js"></script>
 </body>
 </html>
+
