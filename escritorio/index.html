@@ -26,9 +26,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;ba
 .estado{display:flex;flex-direction:column;gap:13px}.estado-fila{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
 .valor{padding:8px 12px;border:1px solid #b779eb;border-radius:20px;background:linear-gradient(145deg,#663582,#3e1c57);color:#ffeaff;text-align:center;font-size:13px}
 .diario{flex:1;text-align:center}.burbuja{padding:20px 14px;border:1px solid #b977eb;border-radius:18px;background:#4c286477;line-height:1.7;font-size:16px}
-.actividades{margin-top:16px;padding:20px}.actividades h2{margin:0 0 15px;text-align:center;color:#f0ccff;font-size:21px}
-.lista-actividades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.accion{min-height:47px;padding:10px;border:1px solid #b779eb;border-radius:15px;background:linear-gradient(145deg,#63357c,#38184f);color:#ffeaff;font:inherit;font-size:13px;cursor:pointer}.accion:hover,.accion.activa{background:#80509c;box-shadow:0 0 12px #b96aff77}
 .navegacion{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 14px}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:11px 18px;border:2px solid #bd79ef;border-radius:28px;background:linear-gradient(145deg,#61347c,#311542);color:#f9eaff;text-decoration:none;font:inherit;font-size:14px;box-shadow:0 0 12px #b96aff66;cursor:pointer}.boton:hover{background:#78469b;box-shadow:0 0 19px #ca80ff}
 .pie{padding:12px;text-align:center;color:#cba4dd;font-size:12px}
@@ -41,20 +38,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;ba
 <div class="titulo"><div>🌹 🎀 🖥️ 🎀 🌹</div><h1>Mi Escritorio</h1><p>✧ Un rincón para crear, aprender y soñar ✧</p></div>
 <main class="contenido">
 <section class="escenario marco"><div class="lazos"><span>🌹</span><span>🎀 ✦ 🎀</span><span>🌹</span></div><div class="marco-escena"><div class="escena-interior" id="escenario"><img id="imagen-escritorio" class="fondo-escritorio" src="../assets/escritorio/escritorio-vacio-dia.png" alt="Escritorio oficial de Casa-Lumi"><div class="error-imagen" id="error-imagen">🖥️ No se pudo cargar la imagen del escritorio. Revisa los archivos en assets/escritorio.</div></div></div><div class="pie-escena">🌹 ✧ 🖥️ ✧ 🌹</div></section>
-<aside class="lateral"><section class="panel marco"><h2>🎀 Mi estado actual</h2><div class="estado"><div class="estado-fila"><span>💜 Emoción</span><span class="valor" id="emocion">Tranquila</span></div><div class="estado-fila"><span>👗 Vestuario</span><span class="valor" id="vestuario">Pendiente de conectar</span></div><div class="estado-fila"><span>🖥️ Actividad</span><span class="valor" id="actividad">Habitación vacía</span></div></div></section>
-<section class="diario marco" id="diario-panel"><h2>💌 Mi pequeño diario</h2><div class="burbuja"><p id="mensaje-lumi">Mi escritorio está preparado. Pronto podré escribir, dibujar y trabajar en mis proyectos aquí. 💜</p></div><div class="adorno">✧ 🌙 ✧</div></section></aside>
+<aside class="lateral"><section class="panel marco"><h2>🎀 Mi estado actual</h2><div class="estado"><div class="estado-fila"><span>💜 Emoción</span><span class="valor" id="emocion">—</span></div><div class="estado-fila"><span>👗 Vestuario</span><span class="valor" id="vestuario">—</span></div><div class="estado-fila"><span>🖥️ Actividad</span><span class="valor" id="actividad">Habitación vacía</span></div></div></section>
+<section class="diario marco" id="diario-panel"><h2>💌 Mi pequeño diario</h2><div class="burbuja"><p id="mensaje-lumi">Lumi está en otra habitación de casa. 💜</p></div><div class="adorno">✧ 🌙 ✧</div></section></aside>
 </main>
-<section class="actividades marco" id="panel-actividades"><h2>🎀 Mis actividades en el escritorio</h2><div class="lista-actividades"><button class="accion" data-id="notebook">💻 Usar notebook</button><button class="accion" data-id="escribir">✍️ Escribir</button><button class="accion" data-id="dibujar">🎨 Dibujar</button><button class="accion" data-id="estudiar">📚 Estudiar</button><button class="accion" data-id="organizar">📒 Organizar ideas</button><button class="accion" data-id="descansar">☕ Descansar</button></div></section>
-<nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="ver-actividades" type="button">✨ Actividades</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
+<nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
 <footer class="pie">☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦</footer>
 </div>
 <script>
 "use strict";
-/* CASA-LUMI 4 · ESCRITORIO: fondos de temporada y celebraciones.
-   Las imágenes antiguas de actividades NO se usan como fondos.
-   Las pegatinas se conectarán después de prepararlas. */
-const imagenEscritorio=document.getElementById("imagen-escritorio");
-const errorImagen=document.getElementById("error-imagen");
+/* CASA-LUMI 4 · ESCRITORIO: fondos automáticos.
+   No se alteran ni inventan pegatinas: se conectan por separado cuando estén aprobadas. */
+(() => {
+const $=id=>document.getElementById(id);
+const imagenEscritorio=$("imagen-escritorio");
+const errorImagen=$("error-imagen");
 const BASE="../assets/escritorio/";
 const fondosNormales={
   dia:BASE+"escritorio-vacio-dia.png",
@@ -102,8 +99,6 @@ function celebracionActual(fecha){
   if(mes===12&&dia<=25)return "navidad";
   return null;
 }
-/* Navidad usa exactamente los nombres mostrados en GitHub.
-   Otras fiestas solo se mostrarán si existe un archivo compatible. */
 function candidatosDeFondo(celebracion,momento){
   const opciones=[];
   if(celebracion){
@@ -146,34 +141,65 @@ imagenEscritorio.addEventListener("load",()=>{
 });
 function actualizarReloj(){
   const ahora=new Date();
-  document.getElementById("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});
-  document.getElementById("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
+  $("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});
+  $("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
 }
 function actualizarTodo(){actualizarReloj();actualizarEscritorio();}
-actualizarTodo();setInterval(actualizarTodo,30000);
-const actividades={
-  notebook:{nombre:"Usar notebook",mensaje:"Hoy tengo muchas ideas bonitas para crear. 💜"},
-  escribir:{nombre:"Escribir",mensaje:"¡Tengo tantas cositas que escribir! 💜"},
-  dibujar:{nombre:"Dibujar",mensaje:"¡Hoy quiero crear un dibujo mágico! ✨"},
-  estudiar:{nombre:"Estudiar",mensaje:"Cada día puedo descubrir algo interesante. 💜"},
-  organizar:{nombre:"Organizar ideas",mensaje:"¡Mis ideas ya tienen su propio lugar! ✨"},
-  descansar:{nombre:"Descansar",mensaje:"Un descansito también ayuda a crear. 💜"}
-};
-function mostrarActividad(id){
-  const datos=actividades[id];if(!datos)return;
-  document.getElementById("actividad").textContent=datos.nombre;
-  document.getElementById("mensaje-lumi").textContent=datos.mensaje;
-  document.querySelectorAll("[data-id]").forEach(boton=>boton.classList.toggle("activa",boton.dataset.id===id));
-}
-document.querySelectorAll("[data-id]").forEach(boton=>boton.addEventListener("click",()=>{
-  mostrarActividad(boton.dataset.id);
-  document.getElementById("escenario").scrollIntoView({behavior:"smooth",block:"center"});
-}));
-/* No se coloca una pegatina mientras no estén aprobadas y subidas.
-   El botón encontrar no inventa la ubicación de Lumi. */
-document.getElementById("encontrar").addEventListener("click",()=>document.getElementById("escenario").scrollIntoView({behavior:"smooth",block:"center"}));
-document.getElementById("ver-actividades").addEventListener("click",()=>document.getElementById("panel-actividades").scrollIntoView({behavior:"smooth",block:"start"}));
-document.getElementById("diario").addEventListener("click",()=>document.getElementById("diario-panel").scrollIntoView({behavior:"smooth",block:"center"}));
+actualizarTodo();
+setInterval(actualizarTodo,30000);
+})();
+</script>
+<script src="../app.js"></script>
+<script>
+"use strict";
+(() => {
+  const $=id=>document.getElementById(id);
+  const rutas={
+    dormitorio:"../dormitorio/index.html",
+    bano:"../bano/index.html",
+    cocina:"../cocina/index.html",
+    patio:"../patio/index.html",
+    lavanderia:"../lavanderia/index.html",
+    escritorio:"../escritorio/index.html",
+    sala:"../sala/index.html",
+    musica:"../musica/index.html"
+  };
+  function sincronizar(estado){
+    if(!estado)return;
+    if(estado.habitacion==="escritorio"){
+      $("emocion").textContent=estado.emocion||"Tranquila";
+      $("vestuario").textContent=estado.nombreVestuario||estado.vestuario||"Sin información";
+      $("actividad").textContent=estado.actividad||"Descansando";
+      $("mensaje-lumi").textContent=estado.diario||"Estoy en mi escritorio. 💜";
+    }else{
+      $("emocion").textContent="—";
+      $("vestuario").textContent="—";
+      $("actividad").textContent="Habitación vacía";
+      $("mensaje-lumi").textContent="Lumi está en otra habitación de casa. 💜";
+    }
+  }
+  function obtenerEstado(){
+    try{return window.CasaLumi?.obtenerEstado?.()||null;}
+    catch(error){console.warn("Casa-Lumi: no se pudo consultar el estado",error);return null;}
+  }
+  $("encontrar").addEventListener("click",()=>{
+    const estado=obtenerEstado();
+    if(!estado){alert("No se pudo conectar con la autonomía de Lumi.");return;}
+    if(estado.habitacion==="escritorio"){
+      $("escenario").scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    const ruta=rutas[estado.habitacion];
+    if(ruta)window.location.href=ruta;
+    else alert("No se encontró la habitación actual de Lumi.");
+  });
+  $("diario").addEventListener("click",()=>{
+    $("diario-panel").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  window.addEventListener("casaLumi:estado",evento=>sincronizar(evento.detail));
+  sincronizar(obtenerEstado());
+  window.addEventListener("pageshow",()=>sincronizar(obtenerEstado()));
+})();
 </script>
 </body>
 </html>
