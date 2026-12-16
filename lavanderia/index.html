@@ -30,7 +30,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
 .lateral{display:flex;flex-direction:column;gap:16px}.panel{padding:20px 17px}.panel h2{margin:0 0 18px;text-align:center;font-size:21px;color:#f0ccff}
 .estado{display:flex;flex-direction:column;gap:13px}.estado-fila{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.valor{padding:8px 12px;border:1px solid #b779eb;border-radius:20px;background:linear-gradient(145deg,#663582,#3e1c57);color:#ffeaff;text-align:center;font-size:13px}
 .diario{padding:20px;flex:1;text-align:center}.diario h2{margin:0 0 15px;color:#f0ccff;font-size:21px}.burbuja{padding:20px 14px;border:1px solid #b977eb;border-radius:18px;background:#4c286477;line-height:1.7;font-size:16px}
-.acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.accion{min-height:42px;padding:9px;border:1px solid #b779eb;border-radius:14px;background:#54296c;color:#ffeaff;font:inherit;font-size:13px;cursor:pointer}.accion:hover,.accion.activa{background:#73408f;box-shadow:0 0 12px #b96aff77}
 .navegacion{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 14px}.boton{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:45px;padding:11px 18px;border:2px solid #bd79ef;border-radius:28px;background:linear-gradient(145deg,#61347c,#311542);color:#f9eaff;text-decoration:none;font:inherit;font-size:14px;box-shadow:0 0 12px #b96aff66;cursor:pointer}.boton:hover{background:#78469b;box-shadow:0 0 19px #ca80ff}.pie{padding:12px;text-align:center;color:#cba4dd;font-size:12px}
 @media(max-width:760px){.casa{padding:10px}.cabecera{padding:12px}.marca{font-size:17px}.reloj{font-size:18px}.contenido{grid-template-columns:1fr;gap:14px}.titulo{margin:15px 0}.escenario{padding:8px}.marco-escena{padding:8px}.panel{padding:16px}.navegacion{display:grid;grid-template-columns:1fr 1fr;gap:9px}.boton{font-size:12px;padding:10px 7px}}
 @media(prefers-reduced-motion:no-preference){.titulo .corona{animation:flotar 4s ease-in-out infinite}@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}}
@@ -48,23 +47,19 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;b
 <div class="error-imagen" id="error-imagen">🧺 No se pudo cargar el fondo de la lavandería. Revisa los archivos en assets/lavanderia.</div>
 </div></div><div class="pie-escena">🌹 ✧ 🧺 ✧ 🌹</div></section>
 <aside class="lateral"><section class="panel marco"><h2>🎀 Mi estado actual</h2><div class="estado">
-<div class="estado-fila"><span>💜 Emoción</span><span class="valor" id="emocion">Tranquila</span></div>
-<div class="estado-fila"><span>👗 Vestuario</span><span class="valor" id="vestuario">Automático</span></div>
+<div class="estado-fila"><span>💜 Emoción</span><span class="valor" id="emocion">—</span></div>
+<div class="estado-fila"><span>👗 Vestuario</span><span class="valor" id="vestuario">—</span></div>
 <div class="estado-fila"><span>🧺 Actividad</span><span class="valor" id="actividad">Habitación vacía</span></div>
-</div><div class="acciones" id="panel-actividades">
-<button class="accion" data-actividad="Lavar ropa">🫧 Lavar</button>
-<button class="accion" data-actividad="Secar ropa">☀️ Secar</button>
-<button class="accion" data-actividad="Doblar ropa">👕 Doblar</button>
-<button class="accion" data-actividad="Guardar ropa">🧺 Guardar</button>
 </div></section>
-<section class="diario marco" id="diario-panel"><h2>💌 Mi pequeño diario</h2><div class="burbuja"><p id="mensaje-lumi">Mi lavandería está preparada. Pronto podré lavar, secar, doblar y guardar mi ropa. 💜</p></div><div class="adorno">✧ 🫧 ✧</div></section></aside>
+<section class="diario marco" id="diario-panel"><h2>💌 Mi pequeño diario</h2><div class="burbuja"><p id="mensaje-lumi">Lumi está en otra habitación de casa. 💜</p></div><div class="adorno">✧ 🫧 ✧</div></section></aside>
 </main>
-<nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="actividades" type="button">✨ Actividades</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
+<nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
 <footer class="pie">☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦</footer>
 </div>
 <script src="../app.js"></script>
 <script>
 "use strict";
+(() => {
 const $=id=>document.getElementById(id);
 const RUTA="../assets/lavanderia/";
 const mensajes={"Lavar ropa":"¡A preparar la ropa para lavarla! 🫧","Secar ropa":"Ahora toca dejar que la ropa se seque. ☀️","Doblar ropa":"Doblaré cada prenda con calma. 👕","Guardar ropa":"Todo quedará ordenadito en su lugar. 🧺"};
@@ -85,17 +80,16 @@ const celebraciones=[
 ];
 function estaEnRango(fecha,desde,hasta){const x=(fecha.getMonth()+1)*100+fecha.getDate(),a=desde[0]*100+desde[1],b=hasta[0]*100+hasta[1];return a<=b?x>=a&&x<=b:x>=a||x<=b;}
 function celebracionActual(fecha){return celebraciones.find(c=>estaEnRango(fecha,c.desde,c.hasta))||null;}
-// Horarios elegidos para Casa-Lumi, no horarios oficiales del cambio de hora chileno.
 function obtenerMomento(fecha=new Date()){
  const mes=fecha.getMonth()+1,verano=mes>=9||mes<=3,min=fecha.getHours()*60+fecha.getMinutes();
  const amanecer=verano?405:420,anochecer=verano?1230:1095;
  return min<amanecer||min>=anochecer?"noche":min>=720?"tarde":"dia";
 }
-function obtenerEstado(){try{return window.CasaLumi?.obtenerEstado?.()||JSON.parse(localStorage.getItem("casaLumi4.autonomia")||"{}");}catch{return {};}}
-function ropaActual(estado){return {slug:estado.vestuario||"primavera",nombre:estado.nombreVestuario||"Primavera"};}
+function obtenerEstado(){try{return window.CasaLumi?.obtenerEstado?.()||null;}catch(error){console.warn("Casa-Lumi: no se pudo consultar el estado",error);return null;}}
+function ropaActual(estado){return {slug:estado.vestuario||"primavera",nombre:estado.nombreVestuario||estado.vestuario||"Sin información"};}
 const imagenesProbadas=new Map();
 function existeImagen(ruta){if(!imagenesProbadas.has(ruta)){imagenesProbadas.set(ruta,new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=ruta;}));}return imagenesProbadas.get(ruta);}
-let fondoAnterior="",solicitudFondo=0,pegatinaAnterior="",solicitudPegatina=0,actividadActual="",estadoAutonomia=null;
+let fondoAnterior="",solicitudFondo=0,pegatinaAnterior="",solicitudPegatina=0,estadoAutonomia=null;
 async function actualizarLavanderia(){
  const version=++solicitudFondo,ahora=new Date(),momento=obtenerMomento(ahora),fiesta=celebracionActual(ahora);
  const normal=`${RUTA}lavanderia-vacia-${momento}.png`;
@@ -111,65 +105,63 @@ $("imagen-lavanderia").addEventListener("error",()=>{$("imagen-lavanderia").hidd
 $("imagen-lavanderia").addEventListener("load",()=>{$("imagen-lavanderia").hidden=false;$("error-imagen").style.display="none";});
 function actividadId(nombre){
  const n=String(nombre||"").trim().toLowerCase();
- const aliases={
-  "lavar ropa":"lavar","lavar":"lavar",
-  "secar ropa":"secar","secar":"secar",
-  "doblar ropa":"doblar","doblar":"doblar",
-  "guardar ropa":"guardar","guardar":"guardar"
- };
+ const aliases={"lavar ropa":"lavar","lavar":"lavar","secar ropa":"secar","secar":"secar","doblar ropa":"doblar","doblar":"doblar","guardar ropa":"guardar","guardar":"guardar"};
  return aliases[n]||"";
 }
 async function actualizarPegatina(){
- const version=++solicitudPegatina,imagen=$("pegatina-lumi"),estado=estadoAutonomia||obtenerEstado(),ropa=ropaActual(estado).slug,momento=obtenerMomento();
- if(!actividadActual){pegatinaAnterior="";imagen.hidden=true;imagen.removeAttribute("src");return;}
- const id=actividadId(actividadActual);
+ const version=++solicitudPegatina,imagen=$("pegatina-lumi"),estado=estadoAutonomia||obtenerEstado();
+ if(!estado||estado.habitacion!=="lavanderia"){
+  pegatinaAnterior="";imagen.hidden=true;imagen.removeAttribute("src");return;
+ }
+ const id=actividadId(estado.actividad);
  if(!id){pegatinaAnterior="";imagen.hidden=true;imagen.removeAttribute("src");return;}
- // Se buscan pegatinas con nombre: lavar-primavera-dia.png, etc.
+ const ropa=ropaActual(estado).slug,momento=obtenerMomento();
  const ruta=`${RUTA}${id}-${ropa}-${momento}.png`;
  if(pegatinaAnterior===ruta&&imagen.getAttribute("src")===ruta&&!imagen.hidden)return;
  pegatinaAnterior=ruta;
  imagen.hidden=true;
  if(!(await existeImagen(ruta))||version!==solicitudPegatina)return;
  imagen.onload=()=>{if(version===solicitudPegatina)imagen.hidden=false;};
- imagen.onerror=()=>{imagen.hidden=true;};
+ imagen.onerror=()=>{if(version===solicitudPegatina)imagen.hidden=true;};
  imagen.src=ruta;
  if(imagen.complete&&imagen.naturalWidth>0)imagen.hidden=false;
-}
-function mostrarActividad(nombre){
- if(!mensajes[nombre])return;
- actividadActual=nombre;
- $("actividad").textContent=nombre;
- $("mensaje-lumi").textContent=mensajes[nombre];
- document.querySelectorAll("[data-actividad]").forEach(b=>b.classList.toggle("activa",b.dataset.actividad===nombre));
- actualizarPegatina();
 }
 function sincronizar(estado){
  if(!estado||typeof estado!=="object")return;
  estadoAutonomia=estado;
- $("emocion").textContent=estado.emocion||"Tranquila";
- $("vestuario").textContent=ropaActual(estado).nombre;
- if(!estado.habitacion){actualizarPegatina();return;}
  if(estado.habitacion!=="lavanderia"){
-  actividadActual="";$("actividad").textContent="Habitación vacía";
-  $("mensaje-lumi").textContent="Lumi está explorando otra habitación. 💜";
-  document.querySelectorAll("[data-actividad]").forEach(b=>b.classList.remove("activa"));
+  $("emocion").textContent="—";
+  $("vestuario").textContent="—";
+  $("actividad").textContent="Habitación vacía";
+  $("mensaje-lumi").textContent="Lumi está en otra habitación de casa. 💜";
   actualizarPegatina();return;
  }
- const idAutonomo=actividadId(estado.actividad);
- const actividadCanonica=Object.keys(idsActividad).find(n=>idsActividad[n]===idAutonomo);
- if(actividadCanonica)mostrarActividad(actividadCanonica);
- else if(estado.actividad){actividadActual="";$("actividad").textContent=estado.actividad;$("mensaje-lumi").textContent="Lumi está en su lavandería. 💜";actualizarPegatina();}
+ $("emocion").textContent=estado.emocion||"Tranquila";
+ $("vestuario").textContent=ropaActual(estado).nombre;
+ const actividad=estado.actividad||"Descansando";
+ $("actividad").textContent=actividad;
+ const id=actividadId(actividad);
+ const nombre=Object.keys(idsActividad).find(n=>idsActividad[n]===id);
+ $("mensaje-lumi").textContent=estado.diario||mensajes[nombre]||"Lumi está en su lavandería. 💜";
+ actualizarPegatina();
 }
 function actualizarReloj(){const ahora=new Date();$("hora").textContent=ahora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false});$("fecha").textContent=ahora.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});}
-function actualizarTodo(){actualizarReloj();actualizarLavanderia();const estado=obtenerEstado();if(estado&&Object.keys(estado).length)sincronizar(estado);else actualizarPegatina();}
-document.querySelectorAll("[data-actividad]").forEach(b=>b.addEventListener("click",()=>mostrarActividad(b.dataset.actividad)));
-const rutas={dormitorio:"../dormitorio/index.html",bano:"../bano/index.html",cocina:"../cocina/index.html",patio:"../patio/index.html",lavanderia:"../lavanderia/index.html",escritorio:"../escritorio/index.html",sala:"../musica/index.html",musica:"../musica/index.html"};
-$("encontrar").addEventListener("click",()=>{const estado=obtenerEstado();if(estado.habitacion&&estado.habitacion!=="lavanderia"&&rutas[estado.habitacion]){location.href=rutas[estado.habitacion];return;}$("escenario").scrollIntoView({behavior:"smooth",block:"center"});});
-$("actividades").addEventListener("click",()=>$("panel-actividades").scrollIntoView({behavior:"smooth",block:"center"}));
+function actualizarTodo(){actualizarReloj();actualizarLavanderia();const estado=obtenerEstado();if(estado)sincronizar(estado);}
+const rutas={dormitorio:"../dormitorio/index.html",bano:"../bano/index.html",cocina:"../cocina/index.html",patio:"../patio/index.html",lavanderia:"../lavanderia/index.html",escritorio:"../escritorio/index.html",sala:"../sala/index.html",musica:"../musica/index.html"};
+$("encontrar").addEventListener("click",()=>{
+ const estado=obtenerEstado();
+ if(!estado){alert("No se pudo conectar con la autonomía de Lumi.");return;}
+ if(estado.habitacion==="lavanderia"){$("escenario").scrollIntoView({behavior:"smooth",block:"center"});return;}
+ const ruta=rutas[estado.habitacion];
+ if(ruta)location.href=ruta;
+ else alert("No se encontró la habitación actual de Lumi.");
+});
 $("diario").addEventListener("click",()=>$("diario-panel").scrollIntoView({behavior:"smooth",block:"center"}));
 window.addEventListener("casaLumi:estado",e=>sincronizar(e.detail));
 window.addEventListener("storage",actualizarTodo);
+window.addEventListener("pageshow",()=>{const estado=obtenerEstado();if(estado)sincronizar(estado);});
 actualizarTodo();setInterval(actualizarTodo,30000);
+})();
 </script>
 </body>
 </html>
