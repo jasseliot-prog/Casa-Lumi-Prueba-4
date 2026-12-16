@@ -14,8 +14,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;ba
 .marco{position:relative;border:2px solid #ad66e3;border-radius:22px;background:linear-gradient(145deg,#34174b,#1b0b2a);box-shadow:0 0 0 3px #36174d,0 0 17px #ad56ef70,inset 0 0 20px #a54edc25}
 .marco::before{content:"";position:absolute;inset:5px;border:1px solid #df9eff55;border-radius:16px;pointer-events:none}
 .cabecera{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px}
-.marca{font-size:20px;font-weight:bold;color:#f4d5ff}
-.marca small,.reloj small{display:block;margin-top:4px;font-size:11px;font-weight:normal;color:#dcb5ef}
+.marca{font-size:20px;font-weight:bold;color:#f4d5ff}.marca small,.reloj small{display:block;margin-top:4px;font-size:11px;font-weight:normal;color:#dcb5ef}
 .reloj{text-align:right;font-size:21px;color:#f5d8ff}
 .titulo{text-align:center;margin:20px 0}.titulo h1{margin:5px 0;font-size:clamp(29px,6vw,43px);color:#f4d6ff;text-shadow:0 0 17px #d27aff}.titulo p{font-size:13px;color:#d8b5eb}
 .contenido{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px}
@@ -42,8 +41,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;ba
 <div class="titulo"><div>🌹 🎀 🍓 🎀 🌹</div><h1>Mi Cocina</h1><p>✧ Un rincón de sabores y magia ✧</p></div>
 <main class="contenido">
 <section class="escenario marco"><div class="lazos"><span>🌹</span><span>🎀 ✦ 🎀</span><span>🌹</span></div><div class="marco-escena"><div class="escena-interior" id="escenario"><img id="imagen-cocina" class="fondo-cocina" src="../assets/cocina/cocina-vacia-dia.png" alt="Cocina oficial de Casa-Lumi"><div class="error-imagen" id="error-imagen">🍓 No se pudo cargar la imagen de la cocina. Revisa los archivos en assets/cocina.</div></div></div><div class="pie-escena">🌹 ✧ 🍓 ✧ 🌹</div></section>
-<aside class="lateral"><section class="panel marco"><h2>🎀 Mi estado actual</h2><div class="estado"><div class="estado-fila"><span>💜 Emoción</span><span class="valor" id="emocion">Tranquila</span></div><div class="estado-fila"><span>👗 Vestuario</span><span class="valor" id="vestuario">Cargando...</span></div><div class="estado-fila"><span>🍓 Actividad</span><span class="valor" id="actividad">Habitación vacía</span></div></div></section>
-<section class="diario marco" id="diario-panel"><h2>💌 Mi pequeño diario</h2><div class="burbuja"><p id="mensaje-lumi">Mi cocina está preparada. Pronto podré cocinar y disfrutar de mis comidas aquí. 💜</p></div><div class="adorno">✧ 🌙 ✧</div></section></aside>
+<aside class="lateral"><section class="panel marco"><h2>🎀 Mi estado actual</h2><div class="estado"><div class="estado-fila"><span>💜 Emoción</span><span class="valor" id="emocion">—</span></div><div class="estado-fila"><span>👗 Vestuario</span><span class="valor" id="vestuario">—</span></div><div class="estado-fila"><span>🍓 Actividad</span><span class="valor" id="actividad">Habitación vacía</span></div></div></section>
+<section class="diario marco" id="diario-panel"><h2>💌 Mi pequeño diario</h2><div class="burbuja"><p id="mensaje-lumi">Lumi está en otra habitación de casa. 💜</p></div><div class="adorno">✧ 🌙 ✧</div></section></aside>
 </main>
 <nav class="navegacion"><a class="boton" href="../index.html">🏠 Volver a casa</a><button class="boton" id="encontrar" type="button">📍 Encontrar a Lumi</button><button class="boton" id="diario" type="button">📖 Mi diario</button></nav>
 <footer class="pie">☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦</footer>
@@ -118,14 +117,21 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;ba
     const celebracion=obtenerCelebracion(ahora);
     const especial=rutaFondo(celebracion.clave,momento);
     const normal=rutaFondo("normal",momento);
-    let ruta=normal;
-    if(celebracion.clave!=="normal") {
-      const existe=await comprobarImagen(especial);
-      if(version!==versionFondo) return;
-      if(existe) ruta=especial;
+    const candidatos=celebracion.clave==="normal"?[normal]:[especial,normal];
+    if(momento!=="dia")candidatos.push(rutaFondo("normal","dia"));
+    for(const ruta of [...new Set(candidatos)]){
+      if(await comprobarImagen(ruta)){
+        if(version!==versionFondo)return;
+        if(imagenCocina.getAttribute("src")!==ruta)imagenCocina.src=ruta;
+        imagenCocina.alt="Cocina de Casa-Lumi · "+celebracion.nombre+" · "+momento;
+        imagenCocina.style.display="block";
+        errorImagen.style.display="none";
+        return;
+      }
     }
-    if(imagenCocina.getAttribute("src")!==ruta) imagenCocina.src=ruta;
-    imagenCocina.alt="Cocina de Casa-Lumi · "+celebracion.nombre+" · "+momento;
+    if(version!==versionFondo)return;
+    imagenCocina.style.display="none";
+    errorImagen.style.display="block";
   }
   imagenCocina.addEventListener("error",()=>{
     imagenCocina.style.display="none";
@@ -144,45 +150,54 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;ba
   actualizarTodo();
   setInterval(actualizarTodo,30000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden) actualizarTodo();});
+})();
+</script>
+<script src="../app.js"></script>
+<script>
+"use strict";
+(() => {
+  const $=id=>document.getElementById(id);
   const rutas={
     dormitorio:"../dormitorio/index.html",bano:"../bano/index.html",
     cocina:"../cocina/index.html",patio:"../patio/index.html",
     lavanderia:"../lavanderia/index.html",escritorio:"../escritorio/index.html",
-    sala:"../musica/index.html",musica:"../musica/index.html"
+    sala:"../sala/index.html",musica:"../musica/index.html"
   };
-  function sincronizar(estado) {
-    if(!estado) return;
-    $("emocion").textContent=estado.emocion||"Tranquila";
-    $("vestuario").textContent=estado.nombreVestuario||estado.vestuario||"Sin información";
-    if(estado.habitacion==="cocina") {
-      $("actividad").textContent=estado.actividad||"Sin actividad";
-      $("mensaje-lumi").textContent=estado.diario||"Estoy disfrutando mi cocina. 💜";
-    } else {
+  function obtenerEstado(){
+    try{return window.CasaLumi?.obtenerEstado?.()||null;}
+    catch(error){console.warn("Casa-Lumi: no se pudo consultar el estado",error);return null;}
+  }
+  function sincronizar(estado){
+    if(!estado||estado.habitacion!=="cocina"){
+      $("emocion").textContent="—";
+      $("vestuario").textContent="—";
       $("actividad").textContent="Habitación vacía";
       $("mensaje-lumi").textContent="Lumi está en otra habitación de casa. 💜";
+      return;
     }
+    $("emocion").textContent=estado.emocion||"Tranquila";
+    $("vestuario").textContent=estado.nombreVestuario||estado.vestuario||"Sin información";
+    $("actividad").textContent=estado.actividad||"Descansando";
+    $("mensaje-lumi").textContent=estado.diario||"Estoy disfrutando mi cocina. 💜";
   }
   window.addEventListener("casaLumi:estado",evento=>sincronizar(evento.detail));
   $("encontrar").addEventListener("click",()=>{
-    const estado=window.CasaLumi?.obtenerEstado?.();
-    if(!estado){alert("No se pudo conectar la autonomía.");return;}
+    const estado=obtenerEstado();
+    if(!estado){alert("No se pudo conectar con la autonomía de Lumi.");return;}
     if(estado.habitacion==="cocina"){
       $("escenario").scrollIntoView({behavior:"smooth",block:"center"});return;
     }
     const ruta=rutas[estado.habitacion];
-    if(ruta) window.location.href=ruta;
+    if(ruta)window.location.href=ruta;
+    else alert("No se encontró la habitación actual de Lumi.");
   });
   $("diario").addEventListener("click",()=>{
     $("diario-panel").scrollIntoView({behavior:"smooth",block:"center"});
   });
-  function conectarEstadoInicial(){
-    if(window.CasaLumi?.obtenerEstado) sincronizar(window.CasaLumi.obtenerEstado());
-  }
-  window.addEventListener("load",conectarEstadoInicial);
-  conectarEstadoInicial();
+  sincronizar(obtenerEstado());
+  window.addEventListener("pageshow",()=>sincronizar(obtenerEstado()));
 })();
 </script>
-<script src="../app.js"></script>
 <script src="./pegatinas-cocina.js"></script>
 </body>
 </html>
