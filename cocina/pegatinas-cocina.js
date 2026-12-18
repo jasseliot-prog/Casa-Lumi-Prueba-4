@@ -3,8 +3,9 @@
 
 /*
  CASA-LUMI 4
- Pegatinas automáticas de la cocina
- Las imágenes están en assets/cocina/
+ CONECTOR COMPLETO DE PEGATINAS DE COCINA
+ Lee los nombres originales de assets/cocina/
+ Respeta archivos con (1), (2), etc.
 */
 
 (() => {
@@ -13,14 +14,13 @@
   const imagenFondo = document.getElementById("imagen-cocina");
 
   if (!imagenFondo) {
-    console.warn("No se encontró imagen-cocina");
+    console.warn("Casa-Lumi: no se encontró imagen-cocina");
     return;
   }
 
   const escenario = imagenFondo.parentElement;
   if (!escenario) return;
 
-  // No modificar el fondo original.
   if (getComputedStyle(escenario).position === "static") {
     escenario.style.position = "relative";
   }
@@ -41,49 +41,42 @@
       height: "auto",
       objectFit: "contain",
       zIndex: "5",
-      pointerEvents: "none"
+      pointerEvents: "none",
+      display: "none"
     });
 
     escenario.appendChild(pegatina);
   }
 
-  const actividades = {
-    "buscar-fruta": "buscar-fruta",
-    "tomar-agua": "tomar-agua",
-    "comer-galletitas": "comer-galletitas",
-    "tomar-cafe": "tomar-cafe",
-    "tomar-jugo": "tomar-jugo",
-    "abrir-refrigerador": "abrir-refrigerador",
-    "buscar-dulce": "buscar-dulce",
-    "preparar-sandwich": "preparar-sandwich"
-  };
+  // Prefijos exactos de las imágenes existentes.
+  const vestuarios = [
+    "primavera",
+    "verano",
+    "otono",
+    "invierno",
+    "navidad",
+    "halloween",
+    "ano-nuevo",
+    "fiestas-patrias",
+    "san-valentin",
+    "pijama-verano",
+    "pijama-invierno"
+  ];
 
-  const cocinera = {
-    "buscar-fruta": "cocina-cocinera-buscar-fruta(1).png",
-    "cocinar": "cocina-cocinera-cocinar(1).png",
-    "preparar-desayuno": "cocina-cocinera-preparar-desayuno(1).png",
-    "preparar-dulce": "cocina-cocinera-preparar-dulce(1).png",
-    "preparar-once": "cocina-cocinera-preparar-once(1).png",
-    "preparar-sandwich": "cocina-cocinera-preparar-sandwich(1).png",
-    "limpiar-cocina": "cocinera-limpiar-cocina.png"
-  };
+  // Nombres de actividades de las pegatinas.
+  const actividades = [
+    "abrir-refrigerador",
+    "buscar-dulce",
+    "buscar-fruta",
+    "comer-galletitas",
+    "preparar-sandwich",
+    "tomar-agua",
+    "tomar-cafe",
+    "tomar-jugo"
+  ];
 
-  const vestuarios = {
-    "primavera": "primavera",
-    "verano": "verano",
-    "otono": "otono",
-    "invierno": "invierno",
-    "navidad": "navidad",
-    "halloween": "halloween",
-    "ano-nuevo": "ano-nuevo",
-    "año-nuevo": "ano-nuevo",
-    "fiestas-patrias": "fiestas-patrias",
-    "san-valentin": "san-valentin",
-    "pijama-verano": "pijama-verano",
-    "pijama-invierno": "pijama-invierno"
-  };
-
-  const especiales = {
+  // Archivos que llevan números en el nombre.
+  const archivosEspeciales = {
     "verano": {
       "buscar-fruta": "verano-buscar-fruta(2).png",
       "comer-galletitas": "verano-comer-galletitas(2).png",
@@ -91,6 +84,7 @@
       "tomar-cafe": "verano-tomar-cafe(2).png",
       "tomar-jugo": "verano-tomar-jugo(2).png"
     },
+
     "san-valentin": {
       "abrir-refrigerador": "san-valentin-abrir-refrigerador(1).png",
       "buscar-dulce": "san-valentin-buscar-dulce(2).png",
@@ -103,6 +97,17 @@
     }
   };
 
+  // Pegatinas especiales de cocina.
+  const especialesCocina = {
+    "buscar-fruta": "cocina-cocinera-buscar-fruta(1).png",
+    "cocinar": "cocina-cocinera-cocinar(1).png",
+    "preparar-desayuno": "cocina-cocinera-preparar-desayuno(1).png",
+    "preparar-dulce": "cocina-cocinera-preparar-dulce(1).png",
+    "preparar-once": "cocina-cocinera-preparar-once(1).png",
+    "preparar-sandwich": "cocina-cocinera-preparar-sandwich(1).png",
+    "limpiar-cocina": "cocinera-limpiar-cocina.png"
+  };
+
   function normalizar(texto) {
     return String(texto || "")
       .toLowerCase()
@@ -112,98 +117,172 @@
       .replace(/^-|-$/g, "");
   }
 
+  // Reconoce tanto las actividades actuales como sus variantes.
   function reconocerActividad(texto) {
     const a = normalizar(texto);
 
-    if (a.includes("limpiar") || a.includes("ordenar"))
+    if (a.includes("limpiar") || a.includes("ordenar")) {
       return "limpiar-cocina";
+    }
 
-    if (a.includes("desayuno"))
+    if (a.includes("desayuno")) {
       return "preparar-desayuno";
+    }
 
-    if (a.includes("preparar-once"))
-      return "preparar-once";
-
-    if (a.includes("cocinar"))
+    if (a.includes("almuerzo") || a.includes("comida") ||
+        a === "cocinar") {
       return "cocinar";
+    }
 
-    if (a.includes("preparar-dulce"))
+    if (a.includes("preparar-once") || a.includes("tomar-once")) {
+      return "preparar-once";
+    }
+
+    if (a.includes("preparar-dulce")) {
       return "preparar-dulce";
+    }
 
-    if (a.includes("buscar-fruta"))
-      return "buscar-fruta";
-
-    if (a.includes("buscar-dulce"))
-      return "buscar-dulce";
-
-    if (a.includes("sandwich"))
-      return "preparar-sandwich";
-
-    if (a.includes("refrigerador"))
-      return "abrir-refrigerador";
-
-    if (a.includes("galletita"))
-      return "comer-galletitas";
-
-    if (a.includes("tomar-agua"))
-      return "tomar-agua";
-
-    if (a.includes("tomar-cafe"))
-      return "tomar-cafe";
-
-    if (a.includes("tomar-jugo"))
-      return "tomar-jugo";
+    if (a.includes("buscar-fruta")) return "buscar-fruta";
+    if (a.includes("buscar-dulce")) return "buscar-dulce";
+    if (a.includes("sandwich")) return "preparar-sandwich";
+    if (a.includes("refrigerador")) return "abrir-refrigerador";
+    if (a.includes("galletita")) return "comer-galletitas";
+    if (a.includes("tomar-agua")) return "tomar-agua";
+    if (a.includes("tomar-cafe")) return "tomar-cafe";
+    if (a.includes("tomar-jugo")) return "tomar-jugo";
 
     return null;
   }
 
+  // Busca primero una celebración y después el vestuario.
   function reconocerVestuario(estado) {
-    const texto = normalizar(
-      estado.nombreVestuario || estado.vestuario
-    );
+    const textos = [
+      estado.celebracion,
+      estado.nombreVestuario,
+      estado.vestuario,
+      estado.temporada
+    ].map(normalizar);
 
-    if (texto.includes("cocinera")) return "cocinera";
+    if (textos.some(t => t.includes("cocinera"))) {
+      return "cocinera";
+    }
 
-    for (const nombre of Object.keys(vestuarios)) {
-      if (texto === nombre || texto.includes(nombre)) {
-        return vestuarios[nombre];
+    for (const nombre of vestuarios) {
+      if (textos.some(t => t === nombre || t.includes(nombre))) {
+        return nombre;
       }
     }
 
     return null;
   }
 
-  function elegirArchivo(vestuario, actividad) {
+  // Construye los nombres candidatos respetando las variantes.
+  function obtenerArchivos(vestuario, actividad) {
+    const archivos = [];
+
+    if (!actividad) return archivos;
+
     if (vestuario === "cocinera") {
-      return cocinera[actividad] || null;
+      if (especialesCocina[actividad]) {
+        archivos.push(especialesCocina[actividad]);
+      }
+      return archivos;
     }
 
-    if (!actividades[actividad]) return null;
-
-    if (especiales[vestuario]?.[actividad]) {
-      return especiales[vestuario][actividad];
+    // Actividades con imágenes especiales de cocinera.
+    if (actividad === "cocinar") {
+      archivos.push(especialesCocina.cocinar);
+      return archivos;
     }
 
-    return vestuario
-      ? `${vestuario}-${actividades[actividad]}.png`
-      : null;
+    if (actividad === "preparar-desayuno") {
+      archivos.push("cocina-preparar-desayuno.png");
+      archivos.push(especialesCocina["preparar-desayuno"]);
+      return archivos;
+    }
+
+    if (actividad === "preparar-once") {
+      archivos.push("cocina-preparar-once.png");
+      archivos.push(especialesCocina["preparar-once"]);
+      return archivos;
+    }
+
+    if (actividad === "preparar-dulce") {
+      archivos.push(especialesCocina["preparar-dulce"]);
+      return archivos;
+    }
+
+    if (actividad === "limpiar-cocina") {
+      archivos.push(especialesCocina["limpiar-cocina"]);
+      return archivos;
+    }
+
+    if (!actividades.includes(actividad) || !vestuario) {
+      return archivos;
+    }
+
+    // Primero prueba el nombre numerado exacto.
+    const especial = archivosEspeciales[vestuario]?.[actividad];
+
+    if (especial) {
+      archivos.push(especial);
+    }
+
+    // Después prueba el nombre normal.
+    archivos.push(`${vestuario}-${actividad}.png`);
+
+    return [...new Set(archivos)];
   }
 
-  let rutaActual = "";
   let solicitud = 0;
+  let rutaActual = "";
 
   function ocultar() {
     pegatina.hidden = true;
     pegatina.style.display = "none";
   }
 
+  // Comprueba cada archivo hasta encontrar uno existente.
+  function probarArchivos(archivos, version, indice = 0) {
+    if (version !== solicitud) return;
+
+    if (indice >= archivos.length) {
+      rutaActual = "";
+      ocultar();
+
+      console.warn(
+        "Casa-Lumi: no se encontró una pegatina para esta actividad:",
+        archivos
+      );
+
+      return;
+    }
+
+    const ruta = BASE + archivos[indice];
+    const comprobacion = new Image();
+
+    comprobacion.onload = () => {
+      if (version !== solicitud) return;
+
+      rutaActual = ruta;
+      pegatina.src = ruta;
+      pegatina.hidden = false;
+      pegatina.style.display = "block";
+
+      console.info("Casa-Lumi: pegatina cargada:", archivos[indice]);
+    };
+
+    comprobacion.onerror = () => {
+      probarArchivos(archivos, version, indice + 1);
+    };
+
+    comprobacion.src = ruta;
+  }
+
   function actualizar(estado) {
     const version = ++solicitud;
 
-    if (
-      !estado ||
-      normalizar(estado.habitacion) !== "cocina"
-    ) {
+    if (!estado || normalizar(estado.habitacion) !== "cocina") {
       rutaActual = "";
       ocultar();
       return;
@@ -212,42 +291,34 @@
     const actividad = reconocerActividad(estado.actividad);
     const vestuario = reconocerVestuario(estado);
 
-    const archivo = elegirArchivo(vestuario, actividad);
+    const archivos = obtenerArchivos(vestuario, actividad);
 
-    if (!archivo) {
+    if (!archivos.length) {
       rutaActual = "";
       ocultar();
+
+      console.warn(
+        "Casa-Lumi: actividad o vestuario sin correspondencia:",
+        estado.actividad,
+        vestuario
+      );
+
       return;
     }
 
-    const ruta = BASE + archivo;
-
-    if (ruta === rutaActual && pegatina.complete &&
-        pegatina.naturalWidth > 0) {
-      pegatina.style.display = "block";
+    if (
+      rutaActual &&
+      archivos.some(archivo => BASE + archivo === rutaActual) &&
+      pegatina.complete &&
+      pegatina.naturalWidth > 0
+    ) {
       pegatina.hidden = false;
+      pegatina.style.display = "block";
       return;
     }
 
-    rutaActual = ruta;
     ocultar();
-
-    const comprobacion = new Image();
-
-    comprobacion.onload = () => {
-      if (version !== solicitud) return;
-      pegatina.src = ruta;
-      pegatina.style.display = "block";
-      pegatina.hidden = false;
-    };
-
-    comprobacion.onerror = () => {
-      if (version !== solicitud) return;
-      console.warn("Pegatina no encontrada:", ruta);
-      ocultar();
-    };
-
-    comprobacion.src = ruta;
+    probarArchivos(archivos, version);
   }
 
   window.addEventListener("casaLumi:estado", evento => {
@@ -257,4 +328,6 @@
   if (window.CasaLumi?.obtenerEstado) {
     actualizar(window.CasaLumi.obtenerEstado());
   }
+
+  console.info("Casa-Lumi: conector de pegatinas de cocina iniciado.");
 })();
