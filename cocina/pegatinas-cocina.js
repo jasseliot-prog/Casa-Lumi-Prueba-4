@@ -37,7 +37,7 @@
       position: "absolute",
       left: "27%",
       top: "20%",
-      width: "46%",
+      width: "20%",
       height: "auto",
       objectFit: "contain",
       zIndex: "5",
