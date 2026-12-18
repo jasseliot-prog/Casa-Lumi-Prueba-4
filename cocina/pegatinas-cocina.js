@@ -35,9 +35,9 @@
 
     Object.assign(pegatina.style, {
       position: "absolute",
-      left: "32%",
-      top: "30%",
-      width: "34%",
+      left: "27%",
+      top: "20%",
+      width: "46%",
       height: "auto",
       objectFit: "contain",
       zIndex: "5",
@@ -48,7 +48,6 @@
     escenario.appendChild(pegatina);
   }
 
-  // Prefijos exactos de las imágenes existentes.
   const vestuarios = [
     "primavera",
     "verano",
@@ -63,7 +62,6 @@
     "pijama-invierno"
   ];
 
-  // Nombres de actividades de las pegatinas.
   const actividades = [
     "abrir-refrigerador",
     "buscar-dulce",
@@ -75,7 +73,6 @@
     "tomar-jugo"
   ];
 
-  // Archivos que llevan números en el nombre.
   const archivosEspeciales = {
     "verano": {
       "buscar-fruta": "verano-buscar-fruta(2).png",
@@ -97,7 +94,6 @@
     }
   };
 
-  // Pegatinas especiales de cocina.
   const especialesCocina = {
     "buscar-fruta": "cocina-cocinera-buscar-fruta(1).png",
     "cocinar": "cocina-cocinera-cocinar(1).png",
@@ -117,7 +113,6 @@
       .replace(/^-|-$/g, "");
   }
 
-  // Reconoce tanto las actividades actuales como sus variantes.
   function reconocerActividad(texto) {
     const a = normalizar(texto);
 
@@ -154,7 +149,6 @@
     return null;
   }
 
-  // Busca primero una celebración y después el vestuario.
   function reconocerVestuario(estado) {
     const textos = [
       estado.celebracion,
@@ -176,7 +170,6 @@
     return null;
   }
 
-  // Construye los nombres candidatos respetando las variantes.
   function obtenerArchivos(vestuario, actividad) {
     const archivos = [];
 
@@ -189,7 +182,6 @@
       return archivos;
     }
 
-    // Actividades con imágenes especiales de cocinera.
     if (actividad === "cocinar") {
       archivos.push(especialesCocina.cocinar);
       return archivos;
@@ -221,14 +213,12 @@
       return archivos;
     }
 
-    // Primero prueba el nombre numerado exacto.
     const especial = archivosEspeciales[vestuario]?.[actividad];
 
     if (especial) {
       archivos.push(especial);
     }
 
-    // Después prueba el nombre normal.
     archivos.push(`${vestuario}-${actividad}.png`);
 
     return [...new Set(archivos)];
@@ -242,7 +232,6 @@
     pegatina.style.display = "none";
   }
 
-  // Comprueba cada archivo hasta encontrar uno existente.
   function probarArchivos(archivos, version, indice = 0) {
     if (version !== solicitud) return;
 
