@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -99,7 +98,7 @@ h2{
 
 .galeria{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:10px;
 }
 
@@ -111,9 +110,11 @@ h2{
   color:var(--texto);
   cursor:pointer;
   overflow:hidden;
+  font-family:inherit;
 }
 
 .traje img{
+  display:block;
   width:100%;
   aspect-ratio:16/10;
   object-fit:cover;
@@ -161,9 +162,14 @@ footer{
   font-size:13px;
 }
 
+#imagen-closet[hidden],
+#aviso[hidden]{
+  display:none;
+}
+
 @media(min-width:700px){
   .galeria{
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(4,minmax(0,1fr));
   }
 }
 </style>
@@ -183,22 +189,23 @@ footer{
   <section class="panel estado">
     <div>🕰️ <span id="hora">--:--</span></div>
     <div>📅 <span id="fecha">Cargando...</span></div>
-    <div>🌡️ <span id="temperatura">Consultando...</span></div>
+    <div>🌡️ <span id="temperatura">Sin datos</span></div>
   </section>
 
   <section class="panel">
     <h2>💜 Mi vestuario actual</h2>
     <div id="vestuario">Preparando vestuario...</div>
     <p id="descripcion">
-      Lumi elige su ropa según el clima,
-      la hora y las celebraciones.
+      Lumi elige su ropa según el clima, la hora,
+      las celebraciones y la habitación.
     </p>
   </section>
 
   <section class="panel escena">
     <img id="imagen-closet"
-         alt="Lumi frente al espejo del clóset">
-    <div id="aviso" hidden></div>
+         alt="Lumi frente al espejo del clóset"
+         hidden>
+    <div id="aviso" role="status" hidden></div>
   </section>
 
   <section class="panel">
@@ -208,7 +215,7 @@ footer{
       Modo automático activado.
     </p>
 
-    <button class="boton" id="volver-auto">
+    <button class="boton" id="volver-auto" type="button">
       ✨ Ver vestuario actual
     </button>
   </section>
@@ -238,99 +245,120 @@ footer{
   💜 Casa-Lumi 4 · Clóset Mágico
 </footer>
 
+<!-- Primero se carga el controlador de vestuario -->
+<script src="../vestuario.js"></script>
+
+<!-- Después se carga el controlador de autonomía -->
 <script src="../app.js"></script>
 
 <script>
 "use strict";
 
 (() => {
-
   const $ = id => document.getElementById(id);
 
   const CARPETA = "../assets/closet/";
 
+  /* Nombres exactos de las imágenes existentes */
+
   const TRAJES = {
-    "ano-nuevo":"🎆 Año Nuevo",
-    "cocinera":"👩‍🍳 Cocinera",
-    "fiestas-patrias":"🇨🇱 Fiestas Patrias",
-    "halloween":"🎃 Halloween",
-    "invierno":"❄️ Invierno",
-    "navidad":"🎄 Navidad",
-    "otono":"🍂 Otoño",
-    "primavera":"🌸 Primavera",
-    "san-valentin":"💗 San Valentín",
-    "verano":"☀️ Verano",
-    "pijama-invierno":"🌙 Pijama de invierno",
-    "pijama-verano":"🌙 Pijama de verano"
+    "ano-nuevo": {
+      nombre:"🎆 Año Nuevo",
+      imagen:"closet-ano-nuevo.png"
+    },
+    "cocinera": {
+      nombre:"👩‍🍳 Cocinera",
+      imagen:"closet-cocinera.png"
+    },
+    "fiestas-patrias": {
+      nombre:"🇨🇱 Fiestas Patrias",
+      imagen:"closet-fiestas-patrias.png"
+    },
+    "halloween": {
+      nombre:"🎃 Halloween",
+      imagen:"closet-halloween.png"
+    },
+    "invierno": {
+      nombre:"❄️ Invierno",
+      imagen:"dormitorio-vestida-invierno.png"
+    },
+    "navidad": {
+      nombre:"🎄 Navidad",
+      imagen:"closet-navidad.png"
+    },
+    "otono": {
+      nombre:"🍂 Otoño",
+      imagen:"closet-otono.png"
+    },
+    "primavera": {
+      nombre:"🌸 Primavera",
+      imagen:"closet-primavera.png"
+    },
+    "san-valentin": {
+      nombre:"💗 San Valentín",
+      imagen:"closet-san-valentin.png"
+    },
+    "verano": {
+      nombre:"☀️ Verano",
+      imagen:"closet-verano.png"
+    },
+    "pijama-invierno": {
+      nombre:"🌙 Pijama de invierno",
+      imagen:"dormitorio-elegir-ropa-pijama-invierno.png"
+    },
+    "pijama-verano": {
+      nombre:"🌙 Pijama de verano",
+      imagen:"dormitorio-elegir-ropa-pijama-verano.png"
+    }
   };
 
   let trajeActual = null;
   let vistaPrevia = null;
-  let archivos = [];
+  let ultimaImagen = null;
 
-  function normalizar(texto){
-    return texto.toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g,"")
-      .replace(/[^a-z0-9]/g,"");
-  }
+  function cargarImagen(img, clave, principal = false){
+    const traje = TRAJES[clave];
+    if(!traje) return;
 
-  function buscarArchivo(traje){
+    const ruta = CARPETA + traje.imagen;
 
-    const esperado = normalizar("closet-" + traje);
+    if(principal){
+      if(ultimaImagen === ruta) return;
+      ultimaImagen = ruta;
 
-    const exacto = archivos.find(nombre =>
-      normalizar(nombre.replace(/\.[^.]+$/,"")) === esperado
-    );
+      img.hidden = true;
+      $("aviso").hidden = true;
+    }
 
-    if(exacto) return exacto;
-
-    const alternativo = archivos.find(nombre => {
-
-      const base = normalizar(
-        nombre.replace(/\.[^.]+$/,"")
-      );
-
-      if(
-        !traje.startsWith("pijama") &&
-        base.includes("pijama")
-      ) return false;
-
-      return base.includes(normalizar(traje));
-    });
-
-    return alternativo || "closet-" + traje + ".png";
-  }
-
-  function cargarImagen(img,traje,principal=false){
-
-    const nombre = buscarArchivo(traje);
-
-    img.onerror = () => {
-
-      img.onerror = null;
-
+    img.onload = () => {
       if(principal){
-        $("aviso").hidden = false;
-        $("aviso").textContent =
-          "No se encontró la imagen: " + nombre;
+        img.hidden = false;
+        $("aviso").hidden = true;
       }
     };
 
-    img.onload = () => {
-      if(principal) $("aviso").hidden = true;
+    img.onerror = () => {
+      if(principal){
+        img.hidden = true;
+        $("aviso").textContent =
+          "No se pudo cargar: " + traje.imagen;
+        $("aviso").hidden = false;
+      }else{
+        img.alt = traje.nombre + " · Imagen no disponible";
+      }
     };
 
-    img.src = CARPETA + encodeURIComponent(nombre);
+    img.alt = "Lumi · " + traje.nombre;
+    img.src = ruta;
   }
 
-  function mostrarTraje(traje){
+  function mostrarTraje(clave){
+    if(!TRAJES[clave]) return;
 
-    if(!TRAJES[traje]) return;
+    cargarImagen($("imagen-closet"), clave, true);
 
-    cargarImagen($("imagen-closet"),traje,true);
-
-    $("nombre-traje").textContent = TRAJES[traje];
+    $("nombre-traje").textContent =
+      TRAJES[clave].nombre;
 
     $("mensaje-vista").textContent =
       vistaPrevia
@@ -339,21 +367,19 @@ footer{
 
     document.querySelectorAll(".traje")
       .forEach(boton => {
-        boton.classList.toggle(
-          "activo",
-          boton.dataset.traje === traje
-        );
+        const activo = boton.dataset.traje === clave;
+        boton.classList.toggle("activo", activo);
+        boton.setAttribute("aria-pressed", String(activo));
       });
   }
 
   function actualizarEstado(estado){
-
     if(!estado || !TRAJES[estado.traje]) return;
 
     trajeActual = estado.traje;
 
     $("vestuario").textContent =
-      TRAJES[trajeActual];
+      TRAJES[trajeActual].nombre;
 
     $("temperatura").textContent =
       Number.isFinite(estado.temperatura)
@@ -363,76 +389,70 @@ footer{
     mostrarTraje(vistaPrevia || trajeActual);
   }
 
+  function consultarVestuario(){
+    if(window.CasaLumiVestuario?.obtener){
+      actualizarEstado(
+        window.CasaLumiVestuario.obtener()
+      );
+    }
+  }
+
   function crearGaleria(){
-
     const galeria = $("galeria");
-    galeria.innerHTML = "";
+    galeria.replaceChildren();
 
-    Object.entries(TRAJES).forEach(([clave,nombre]) => {
-
+    Object.entries(TRAJES).forEach(([clave, traje]) => {
       const boton = document.createElement("button");
+      boton.type = "button";
       boton.className = "traje";
       boton.dataset.traje = clave;
+      boton.setAttribute("aria-pressed", "false");
 
       const imagen = document.createElement("img");
-      imagen.alt = nombre;
       imagen.loading = "lazy";
-
-      cargarImagen(imagen,clave);
+      cargarImagen(imagen, clave);
 
       const etiqueta = document.createElement("span");
-      etiqueta.textContent = nombre;
+      etiqueta.textContent = traje.nombre;
 
-      boton.append(imagen,etiqueta);
+      boton.append(imagen, etiqueta);
 
-      boton.addEventListener("click",() => {
+      boton.addEventListener("click", () => {
         vistaPrevia = clave;
         mostrarTraje(clave);
-        $("imagen-closet").scrollIntoView({
-          behavior:"smooth",
-          block:"center"
-        });
+
+        $("imagen-closet").closest(".escena")
+          .scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+          });
       });
 
       galeria.appendChild(boton);
     });
   }
 
-  async function detectarArchivos(){
+  function actualizarReloj(){
+    const ahora = new Date();
 
-    try{
+    $("hora").textContent =
+      ahora.toLocaleTimeString("es-CL", {
+        hour:"2-digit",
+        minute:"2-digit",
+        hour12:false
+      });
 
-      const url =
-        "https://api.github.com/repos/" +
-        "jasseliot-prog/Casa-Lumi-Prueba-4/" +
-        "contents/assets/closet";
-
-      const respuesta = await fetch(url);
-
-      if(!respuesta.ok) return;
-
-      const datos = await respuesta.json();
-
-      if(Array.isArray(datos)){
-        archivos = datos
-          .filter(item =>
-            item.type === "file" &&
-            /\.(png|jpg|jpeg|webp)$/i.test(item.name)
-          )
-          .map(item => item.name);
-      }
-
-    }catch(error){
-      console.warn("Usando nombres estándar");
-    }
+    $("fecha").textContent =
+      ahora.toLocaleDateString("es-CL", {
+        weekday:"long",
+        day:"numeric",
+        month:"long"
+      });
   }
 
-  $("volver-auto").addEventListener("click",() => {
+  $("volver-auto").addEventListener("click", () => {
     vistaPrevia = null;
-
-    if(trajeActual){
-      mostrarTraje(trajeActual);
-    }
+    consultarVestuario();
   });
 
   window.addEventListener(
@@ -440,36 +460,39 @@ footer{
     evento => actualizarEstado(evento.detail)
   );
 
-  window.addEventListener("storage",evento => {
+  window.addEventListener(
+    "casaLumi:estado",
+    () => consultarVestuario()
+  );
 
-    if(evento.key === "casaLumi4.vestuario"){
-      try{
-        actualizarEstado(JSON.parse(evento.newValue));
-      }catch(error){}
+  window.addEventListener("storage", evento => {
+    if(
+      evento.key === "casaLumi4.vestuario" ||
+      evento.key === "casaLumi4.autonomia"
+    ){
+      consultarVestuario();
     }
   });
 
-  async function iniciar(){
-
-    crearGaleria();
-
-    if(window.CasaLumiVestuario){
-      actualizarEstado(
-        window.CasaLumiVestuario.obtener()
-      );
+  document.addEventListener("visibilitychange", () => {
+    if(!document.hidden){
+      actualizarReloj();
+      consultarVestuario();
     }
+  });
 
-    await detectarArchivos();
+  crearGaleria();
+  actualizarReloj();
+  consultarVestuario();
 
-    crearGaleria();
+  setInterval(actualizarReloj, 1000);
+  setInterval(consultarVestuario, 30000);
 
-    if(trajeActual){
-      mostrarTraje(vistaPrevia || trajeActual);
-    }
+  if(!window.CasaLumiVestuario){
+    $("aviso").textContent =
+      "No se pudo cargar vestuario.js.";
+    $("aviso").hidden = false;
   }
-
-  iniciar();
-
 })();
 </script>
 
