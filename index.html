@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,76 +9,80 @@
   <title>Casa-Lumi | Mi hogar mágico</title>
 
   <link rel="manifest" href="manifest.json">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="styles.css">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="styles.css">
+
   <script src="app.js" defer></script>
-<script src="decoraciones.js" defer></script>
+  <script src="decoraciones.js" defer></script>
+  <script type="module" src="firebase-sync.js"></script>
+
   <style>
-    .enlaces-legales{
-      display:flex;
-      justify-content:center;
-      flex-wrap:wrap;
-      gap:12px;
-      margin-top:12px;
-      font-size:12px;
+    .enlaces-legales {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 12px;
     }
 
-    .enlaces-legales a{
-      color:#d9b5ef;
-      text-decoration:none;
+    .enlaces-legales a {
+      color: #d9b5ef;
+      text-decoration: none;
     }
 
-    .enlaces-legales a:hover{
-      color:#ffffff;
-      text-decoration:underline;
+    .enlaces-legales a:hover {
+      color: #ffffff;
+      text-decoration: underline;
     }
 
-    .estado-desarrollo{
-      font-size:11px;
-      color:#c6a3dc;
-      margin-top:10px;
-      opacity:.8;
+    .estado-desarrollo {
+      font-size: 11px;
+      color: #c6a3dc;
+      margin-top: 10px;
+      opacity: .8;
     }
   </style>
-
 </head>
 
 <body>
   <div id="bienvenida-app" style="
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  background:#100719;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-">
-  <img
-    src="assets/portadas/bienvenida-lumi.png"
-    alt="Bienvenida a Casa-Lumi"
-    style="width:100%;height:100%;object-fit:contain;"
-  >
-</div>
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #100719;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  ">
+    <img
+      src="assets/portadas/bienvenida-lumi.png"
+      alt="Bienvenida a Casa-Lumi"
+      style="width:100%;height:100%;object-fit:contain;"
+    >
+  </div>
 
-<script>
-  setTimeout(() => {
-    const pantalla = document.getElementById('bienvenida-app');
-    pantalla.style.transition = 'opacity 0.6s';
-    pantalla.style.opacity = '0';
+  <script>
+    setTimeout(() => {
+      const pantalla = document.getElementById('bienvenida-app');
 
-    setTimeout(() => pantalla.remove(), 600);
-  }, 2500);
-</script>
+      if (!pantalla) return;
+
+      pantalla.style.transition = 'opacity 0.6s';
+      pantalla.style.opacity = '0';
+
+      setTimeout(() => pantalla.remove(), 600);
+    }, 2500);
+  </script>
+
   <div class="magia-fondo" aria-hidden="true"></div>
 
   <div class="casa">
 
-    <!-- CABECERA Y RELOJ -->
     <header class="cabecera marco">
       <div class="marca">
         <span class="luna">☾</span>
-
         <div>
           <h1>Casa-Lumi</h1>
           <p>Mi pequeño universo mágico ✨</p>
@@ -92,13 +97,9 @@
 
     <main>
 
-      <!-- PORTADA MÁGICA -->
       <section class="portada marco">
-
         <div class="portada-texto">
-          <p class="etiqueta">
-            ✦ Bienvenida a mi hogar ✦
-          </p>
+          <p class="etiqueta">✦ Bienvenida a mi hogar ✦</p>
 
           <h2>Un rinconcito lleno de magia</h2>
 
@@ -113,7 +114,6 @@
         </div>
 
         <div class="portada-escena">
-
           <div class="escena-estrellas" aria-hidden="true">
             ✧ ☾ ✦
           </div>
@@ -124,18 +124,15 @@
             alt="Portada mágica de Casa-Lumi"
             loading="eager"
           >
-
         </div>
       </section>
 
-      <!-- ESTADO ACTUAL Y DIARIO -->
       <div class="paneles">
 
         <section class="marco panel" id="estado">
           <h2>🌙 Mi estado actual</h2>
 
           <div class="detalle-estado">
-
             <p>
               <strong>Emoción:</strong>
               <span id="emocion">Tranquila</span>
@@ -150,7 +147,6 @@
               <strong>Actividad:</strong>
               <span id="actividad">Disfrutando de casa</span>
             </p>
-
           </div>
         </section>
 
@@ -163,17 +159,11 @@
               Hoy será un día especial.
             </p>
           </div>
-
         </section>
 
       </div>
 
-      <!-- LAS 7 HABITACIONES -->
-      <section
-        class="marco habitaciones"
-        id="habitaciones"
-      >
-
+      <section class="marco habitaciones" id="habitaciones">
         <h2>🏠 Mis habitaciones</h2>
 
         <p class="subtitulo">
@@ -182,120 +172,63 @@
 
         <div class="cuadricula">
 
-          <!-- DORMITORIO -->
-          <a
-            class="tarjeta"
-            href="dormitorio/index.html"
-          >
+          <a class="tarjeta" href="dormitorio/index.html">
             🌙<span>Dormitorio</span>
           </a>
 
-          <!-- BAÑO -->
-          <a
-            class="tarjeta"
-            href="bano/index.html"
-          >
+          <a class="tarjeta" href="bano/index.html">
             🛁<span>Baño</span>
           </a>
 
-          <!-- COCINA -->
-          <a
-            class="tarjeta"
-            href="cocina/index.html"
-          >
+          <a class="tarjeta" href="cocina/index.html">
             🍓<span>Cocina</span>
           </a>
 
-          
-
-          <!-- PATIO JARDÍN -->
-          <a
-            class="tarjeta"
-            href="patio/index.html"
-          >
+          <a class="tarjeta" href="patio/index.html">
             🌷<span>Patio jardín</span>
           </a>
 
-          <!-- LAVANDERÍA -->
-          <a
-            class="tarjeta"
-            href="lavanderia/index.html"
-          >
+          <a class="tarjeta" href="lavanderia/index.html">
             🧺<span>Lavandería</span>
           </a>
-          <!-- SALA DE ESTAR LUNAR -->
-<a
-  class="tarjeta"
-  href="musica/index.html"
->
-  🌘<span>Sala de estar lunar</span>
-</a>
 
-          <!-- MI ESCRITORIO -->
-          <a
-            class="tarjeta"
-            href="escritorio/index.html"
-          >
+          <a class="tarjeta" href="musica/index.html">
+            🌘<span>Sala de estar lunar</span>
+          </a>
+
+          <a class="tarjeta" href="escritorio/index.html">
             🖥️<span>Mi Escritorio</span>
           </a>
 
         </div>
       </section>
 
-      <!-- RINCONES ESPECIALES -->
       <section class="marco habitaciones">
-
         <h2>✨ Mis rincones especiales</h2>
 
         <div class="cuadricula">
 
-          <!-- CLÓSET -->
-          <a
-            class="tarjeta"
-            href="closet/index.html"
-          >
+          <a class="tarjeta" href="closet/index.html">
             👗<span>Clóset mágico</span>
           </a>
 
-          <!-- CALENDARIO -->
-          <a
-            class="tarjeta"
-            href="calendario/index.html"
-          >
+          <a class="tarjeta" href="calendario/index.html">
             📅<span>Calendario</span>
           </a>
 
-          <!-- BUZÓN -->
-          <a
-            class="tarjeta"
-            href="buzon-v2/index.html"
-          >
+          <a class="tarjeta" href="buzon-v2/index.html">
             💌<span>Buzón Mágico</span>
           </a>
 
-          <!-- AFINACIÓN -->
-          <a
-            class="tarjeta"
-            href="afinacion/index.html"
-          >
+          <a class="tarjeta" href="afinacion/index.html">
             🎵<span>Sala de Afinación</span>
           </a>
 
-          <!-- LULÚ -->
-          <a
-            class="tarjeta"
-            href="lulu/index.html"
-          >
+          <a class="tarjeta" href="lulu/index.html">
             🌱<span>Mi Lulú</span>
           </a>
 
-          
-
-          <!-- ASISTENTE -->
-          <a
-            class="tarjeta"
-            href="asistente/index.html"
-          >
+          <a class="tarjeta" href="asistente/index.html">
             ✨<span>Asistente</span>
           </a>
 
@@ -304,17 +237,13 @@
 
     </main>
 
-    <!-- PIE DE PÁGINA -->
     <footer style="text-align:center;">
-
       ☾ Casa-Lumi · Un hogar hecho con magia y cariño ✦
 
-      <!-- ENLACES LEGALES -->
       <nav
         class="enlaces-legales"
         aria-label="Información legal"
       >
-
         <a href="privacidad.html">
           Política de privacidad
         </a>
@@ -324,23 +253,23 @@
         <a href="terminos.html">
           Condiciones del servicio
         </a>
-
       </nav>
 
       <p class="estado-desarrollo">
         Casa-Lumi · Aplicación en desarrollo
       </p>
-
     </footer>
 
   </div>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .catch(console.error);
-    });
-  }
-</script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .catch(console.error);
+      });
+    }
+  </script>
+
 </body>
 </html>
